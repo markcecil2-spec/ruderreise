@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f322b">
+<title>Ruderreise</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="ruderreise.ico">
+<link rel="manifest" href="app.webmanifest">
+<style>
+  :root { --green: #0f322b; --green2: #4f7a26; --bg: #faf7f2; --line: #dde2da; --ink: #13241e; --soft: #55645c; --rest: #9a5a1c; --data: #4f7a26; --chart: #4f7f9b; --water: #a9bfc4; --tint: #edf2e3; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; }
+  nav { background: var(--green); color: #fff; padding: 28px 12px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .logo { padding: 0 14px 26px; font-size: 25px; font-weight: 700; line-height: 1.1; } .logo svg { display: block; width: 92px; margin-bottom: 6px; } .logo small { display: block; font-size: 14px; font-weight: 400; opacity: .8; margin-top: 4px; }
+  nav button { background: none; border: 0; color: #fff; text-align: left; padding: 12px 14px; border-radius: 10px; font-weight: 500; font-size: 17px; display: flex; align-items: center; gap: 14px; z-index: 1; }
+  nav button:hover { background: rgb(255 255 255 / .08); }
+  nav button[aria-current=page] { background: var(--green2); font-weight: 600; }
+  .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 210px; }
+  .ico { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  main { padding: 26px 32px; width: 100%; max-width: 1680px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #d59a3c; outline-offset: 2px; }
+  .btn { font-weight: 600; padding: 12px 20px; border-radius: 11px; border: 1px solid var(--green); background: #fff; color: var(--green); }
+  .btn.main { background: var(--green2); border-color: var(--green2); color: #fff; }
+  .btn:hover:not(:disabled) { filter: brightness(.94); }
+  .btn .ico { width: 20px; height: 20px; vertical-align: -4px; margin-right: 8px; } .btn .play { fill: currentColor; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
+  .grid .card { margin: 0; }
+  .grid { display: grid; gap: 16px; margin-bottom: 16px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  #top { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 20px; min-height: 46px; }
+  #conn { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; } #conn > div { display: flex; align-items: center; gap: 10px; }
+  #conn span:empty { display: none; } #conn span { color: var(--soft); font-size: 15px; max-width: 44ch; } #conn .on span { color: var(--ink); font-weight: 600; } #conn .on span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #5f9a2c; margin-right: 8px; }
+  #conn .btn { padding: 9px 16px; background: #fff; }
+  #tabs { display: flex; gap: 8px; margin-bottom: 18px; } #tabs button { border: 0; background: none; padding: 9px 16px; border-radius: 10px; font-weight: 600; color: var(--soft); } #tabs button[aria-pressed=true] { background: var(--tint); color: var(--ink); }
+  .homeTop { grid-template-columns: minmax(0, 7fr) minmax(300px, 3fr); } .homeLow { grid-template-columns: minmax(0, 13fr) minmax(320px, 10fr); }
+  .hero { position: relative; min-height: 370px; border-radius: 16px; overflow: hidden; color: #fff; background: #12382f center / cover; display: flex; }
+  .hero > div { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: 30px 38px; width: 62%; background: linear-gradient(90deg, rgb(8 30 25 / .9), rgb(8 30 25 / .72) 55%, transparent); }
+  .hero h2 { font-size: clamp(28px, 2.4vw, 44px); line-height: 1.12; margin: 0; } .hero p { margin: 0; font-size: 18px; }
+  .hero .bar { width: min(420px, 90%); background: rgb(255 255 255 / .35); margin: 0; } .hero .bar i { background: #9cc65a; }
+  .hero .btn, .nextUp .btn { font-size: 18px; padding: 14px 26px; }
+  .nextUp { display: flex; flex-direction: column; gap: 16px; } .nextUp h2 { margin: 0; font-size: 21px; } .nextUp .what { display: flex; gap: 16px; align-items: center; } .nextUp .what b { font-size: clamp(19px, 1.2vw, 23px); line-height: 1.2; display: block; } .nextUp .what span { color: var(--soft); }
+  .nextUp .btn { width: 100%; } .nextUp .note { margin: 0; } .nextUp .links { margin-top: auto; }
+  .tile { width: 58px; height: 58px; border-radius: 12px; background: var(--tint); color: var(--green2); display: grid; place-items: center; flex: none; } .tile .ico { width: 32px; height: 32px; } .tile.blue { background: #e3ebee; color: #41687c; } .nextUp .tile { width: 82px; height: 82px; } .nextUp .tile .ico { width: 52px; height: 52px; }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .four .card { display: flex; gap: 18px; align-items: center; } .four span { display: block; } .four b { font-size: clamp(22px, 1.75vw, 32px); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .link { border: 0; background: none; padding: 4px 0; color: var(--green2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .last { display: flex; align-items: center; gap: 16px; width: 100%; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; padding: 11px 4px; } .last:first-child { border-top: 0; } .last:hover { background: var(--bg); } .last .tile { width: 48px; height: 48px; } .last > span:nth-child(2) { flex: 1; min-width: 0; } .last small { display: block; color: var(--soft); font-size: 15px; } .last > b { font-variant-numeric: tabular-nums; }
+  h1 { font-size: clamp(24px, 2vw, 36px); line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+  dialog h1 { font-size: 24px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .modes button { padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+  .modes button[aria-pressed=true] { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 600; }
+  .fields { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+  label { display: grid; gap: 4px; color: var(--soft); font-size: 14px; }
+  input[type=number], select { width: 170px; max-width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: 17px; color: var(--ink); }
+  #ghost { width: 380px; }
+  .note { color: var(--soft); font-size: 14px; max-width: 75ch; margin: 12px 0 0; }
+  #phase { font-size: 22px; font-weight: 700; margin-bottom: 10px; min-height: 33px; }
+  .big { grid-template-columns: 1fr 1fr; }
+  .small { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .stat span, .stat small { display: block; color: var(--soft); }
+  .pbar { display: block; font-style: normal; max-width: 420px; margin: 8px auto 0; } .stat .pbar { margin-left: 0; } .pbar > i { display: block; position: relative; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #3f9b46, #8fbf3f 38%, #e9c43a 62%, #e5762f 80%, #cf2f2a); }
+  .pbar > i > i:first-child { position: absolute; inset-block: -4px; border: 3px solid #fff; border-radius: 9px; box-shadow: 0 0 0 1.5px #10231c, inset 0 0 0 1.5px rgb(16 35 28 / .55); } .pbar > i > i:last-child { position: absolute; top: -8px; width: 6px; height: 32px; margin-left: -3px; border-radius: 3px; background: #10231c; border: 1.5px solid #fff; transition: left .6s; }
+  .pbar em { display: block; font-style: normal; font-size: 15px; font-weight: 600; margin-top: 9px; white-space: normal; } #hudTop .pbar em { font-size: clamp(13px, 1.05vw, 21px); } .pbar.empty > i { display: none; } .pbar i[hidden] { display: none; }
+  .stat b { font-variant-numeric: tabular-nums; line-height: 1.1; font-size: 40px; }
+  .big .stat b { font-size: clamp(64px, 9vw, 165px); }
+  .big:has(#hrTile[hidden]) #distTile { grid-column: 1 / -1; }
+  #live.rest .big .card { background: #fbead6; border-color: var(--rest); }
+  #live.rest #phase { color: var(--rest); }
+  .extra { padding: 12px 18px; }
+  .extra .row { justify-content: space-between; margin-bottom: 8px; }
+  .extra b { font-size: 20px; }
+  #beatTrack { height: 22px; border-radius: 11px; background: #e6ebe1; position: relative; }
+  #beatDot { position: absolute; top: 0; left: 0; width: 60px; height: 22px; border-radius: 11px; background: var(--rest); }
+  #coach.good #beatDot { background: var(--data); }
+  #coach.good #coachMsg { color: var(--data); }
+  .lane { position: relative; height: 34px; background: #e4ecee; border-radius: 8px; margin-top: 6px; overflow: hidden; }
+  .boat { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); transition: left 1s linear; padding: 0 22px 0 12px; line-height: 24px; font-size: 14px; font-weight: 600; color: #fff; background: var(--data); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+  .boat.other { background: #6d6558; }
+  .ride { --n: clamp(44px, 5.4vw, 108px); position: relative; height: calc(100vh - 235px); min-height: 340px; border-radius: 14px; overflow: hidden; margin-bottom: 14px; background: #a9c7d9; color: #fff; }
+  .ride canvas:first-child { display: block; width: 100%; height: 100%; }
+  #lookBox { margin-top: 14px; } #lookBox summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+  .look { display: grid; grid-template-columns: minmax(260px, 460px) 1fr; gap: 22px; margin-top: 14px; align-items: start; }
+  #lookView { width: 100%; height: 440px; border-radius: 12px; background: #b9cfdb; display: block; touch-action: pan-y; cursor: grab; }
+  #lookFields input[type=color] { width: 170px; max-width: 100%; height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+  #rideCanvas { cursor: grab; touch-action: pan-y; } #rideCanvas.held { cursor: grabbing; } #rideBox:fullscreen #rideCanvas { touch-action: none; } #rideMap { pointer-events: none; }
+  .credit { position: absolute; right: 14px; bottom: 2px; font-size: 10px; line-height: 1; opacity: .8; text-shadow: 0 0 3px #000; pointer-events: none; }
+  @media (max-width: 760px) { .look { grid-template-columns: 1fr; } #lookView { height: 320px; } }
+  .hud { position: absolute; background: rgb(28 42 34 / .62); border-radius: 12px; padding: 8px 16px; font-variant-numeric: tabular-nums; }
+  .hud span { display: block; font-size: 14px; }
+  #hudAll { position: absolute; inset: 0 0 auto; pointer-events: none; }
+  #hudTop { display: flex; justify-content: space-around; gap: 4px 20px; padding: 10px 24px 26px; background: linear-gradient(rgb(8 30 25 / .94), rgb(8 30 25 / .84) 78%, transparent); text-align: center; font-variant-numeric: tabular-nums; }
+  #hudTop div { flex: 1; min-width: 0; white-space: nowrap; } #hudTop span { display: block; font-size: clamp(14px, 1.2vw, 24px); font-weight: 600; } #hudTop b { display: block; font-size: var(--n); line-height: 1; letter-spacing: -.02em; }
+  #hudTop .long { font-size: calc(var(--n) * .78); line-height: 1.28; }
+  #live.rest #hudTop { background: linear-gradient(rgb(116 62 12 / .92), rgb(116 62 12 / .7) 70%, transparent); }
+  #hudMid { display: grid; grid-template-columns: 1fr auto 1fr; padding: 0 14px; align-items: start; } #hudMid .hud { position: static; }
+  #hudInfo { grid-column: 2; grid-row: 1; display: grid; justify-items: center; gap: 8px; }
+  .tour .run { display: none !important; }
+  #hudMsg { font-size: clamp(18px, 1.5vw, 28px); font-weight: 700; text-align: center; } #hudNext { font-size: clamp(15px, 1.05vw, 21px); border-radius: 99px; }
+  #hudMsg:empty, #hudNext:empty { display: none; }
+  #rideMap { position: absolute; right: 14px; bottom: 14px; width: 208px; background: rgb(28 42 34 / .62); border-radius: 12px; }
+  .rideBtns { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 6px 8px; background: rgb(8 30 25 / .82); border-radius: 18px; transition: opacity .35s; }
+  .rideBtns button { border: 0; border-radius: 12px; min-width: 74px; padding: 7px 8px 5px; background: none; color: #fff; font-size: 12px; font-weight: 600; display: grid; justify-items: center; gap: 3px; } .rideBtns button[hidden] { display: none; } .rideBtns .ico { width: 24px; height: 24px; margin: 0; }
+  .rideBtns button:hover { background: rgb(255 255 255 / .14); } .rideBtns button:focus-visible { outline: 2px solid #b9d47f; } .rideBtns button:disabled { opacity: .45; } .rideBtns .main { background: #f4f5f1; color: #12332c; margin: 0 6px; min-width: 84px; } .rideBtns .main:hover { background: #fff; }
+  #rideBox.quiet { cursor: none; } #rideBox.quiet #rideCanvas { cursor: none; } #rideBox.quiet .rideBtns { opacity: 0; pointer-events: none; }
+  #rideBox.kino.quiet > :not(#rideCanvas):not(.credit):not(#toast) { opacity: 0; } #rideBox > * { transition: opacity .5s; } #rideBox.kino #rideKino { background: rgb(255 255 255 / .22); }
+  #rideBar { position: absolute; inset: auto 0 0; height: 7px; background: rgb(8 30 25 / .7); } #rideBar[hidden] { display: none; } #rideBar i { display: block; height: 100%; width: 0; background: #b9d47f; transition: width .5s linear; } #rideBar:not([hidden]) ~ .credit, .ride:has(#rideBar:not([hidden])) .credit { bottom: 10px; } .ride:has(#rideBar:not([hidden])) #rideMap { bottom: 22px; }
+  #rideBox:fullscreen.calm .train, #rideBox:fullscreen.calm #rideMap { display: none; }
+  #rideBox:fullscreen { --n: clamp(44px, 7.4vw, 170px); height: 100vh; border-radius: 0; }
+  .rideBtns .full { display: none; } #rideBox:fullscreen .rideBtns .full { display: grid; }
+  #hudStats { display: none; }
+  #rideBox:fullscreen:not(.tour):not(.calm) #hudStats { display: grid; grid-template-columns: auto auto; gap: 4px 20px; justify-self: start; grid-column: 1; grid-row: 1; padding: 12px 18px; align-items: baseline; }
+  #hudStats span { font-size: clamp(15px, 1vw, 22px); } #hudStats b { font-size: clamp(17px, 1.25vw, 28px); text-align: right; line-height: 1.2; }
+  @media (max-width: 760px), (max-height: 600px) {
+    #rideBox:fullscreen:not(.tour):not(.calm) #hudStats { grid-template-columns: repeat(2, auto auto); gap: 2px 10px; padding: 8px 10px; }
+    #hudStats span { font-size: 12px; } #hudStats b { font-size: 15px; }
+  }
+  @media (max-width: 760px) {
+    .ride { --n: 14vw; } #rideBox:fullscreen { --n: 17vw; } #hudTop { display: grid; grid-template-columns: 1fr 1fr; padding: 8px 8px 16px; }
+    #hudTop:has(#hudHrBox[hidden]) .run:nth-child(3) { grid-column: 1 / -1; } #rideBox:fullscreen.calm #hudTop .run:nth-child(3) { grid-column: auto; }
+    #hudMid { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 8px; }
+  }
+  @media (max-height: 600px) { #rideBox:fullscreen { --n: 15vh; } }
+  @media (min-width: 900px) { #live.extras .ride { height: calc(100vh - 330px); } #prefs select { width: 215px; } }
+  #live.riding .big, #live.riding .lane { display: none; }
+  #hudBoard { grid-column: 3; grid-row: 1; justify-self: end; display: grid; grid-template-columns: auto 1fr auto; gap: 3px 14px; padding: 12px 18px; align-items: baseline; } #hudBoard[hidden] { display: none; } #hudBoard span, #hudBoard b { font-size: clamp(15px, 1.1vw, 24px); font-weight: 500; } #hudBoard b { text-align: right; min-width: 4.2em; } #hudBoard .me { font-weight: 800; color: #ffd37a; }
+  #hudCount { position: absolute; inset: 38% 0 auto; text-align: center; font-size: clamp(44px, 9vw, 170px); font-weight: 800; line-height: 1; text-shadow: 0 3px 18px rgb(0 0 0 / .6); pointer-events: none; } #hudCount[hidden] { display: none; }
+  #live.racing #pause, #live.racing #ridePause { display: none !important; }
+  .plain td:nth-child(n) { text-align: left; } .plain td:last-child { text-align: right; } .plain td:only-child { text-align: left; } #lgTable td:first-child, #rList td:first-child, #rTable td:first-child { width: 2.6em; } .plain .me td { font-weight: 700; background: var(--tint); } .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; } .steps span { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); font-size: 14px; } .steps .past { background: var(--tint); } .steps .on { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 600; }
+  #doneBox, #tickBox { width: min(620px, 94vw); } #kList { display: grid; gap: 8px; } #kList .btn { text-align: left; } .unit .link { white-space: nowrap; } .unit > span:last-child { white-space: nowrap; display: flex; gap: 10px; } .unit.done .link { color: var(--soft); font-weight: 400; text-decoration: none; } #oList p { margin: 8px 0; } #oRpe, #rRpe { margin-top: 18px; } .rpe { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0 8px; max-width: 620px; } .rpe button { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 17px; padding: 0; } .rpe button[aria-pressed=true] { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 700; } @media (max-width: 899px) { .rpe { grid-template-columns: repeat(5, 1fr); } }
+  #raceBox { width: min(620px, 94vw); } #rNotes p { font-weight: 600; margin: 10px 0; } #raceBox h2 { margin-top: 18px; } #lgName { font-size: 26px; font-weight: 700; } .modes button:disabled { opacity: .45; cursor: default; }
+  #hudFin { position: absolute; inset: 17% 0 auto; text-align: center; pointer-events: none; text-shadow: 0 3px 18px rgb(0 0 0 / .6); animation: finIn .7s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .6s; } #hudFin[hidden] { display: none; } #hudFin b { display: block; font-size: clamp(44px, 8vw, 150px); line-height: 1.05; font-weight: 800; } #hudFin span { font-size: clamp(24px, 3.4vw, 62px); font-weight: 700; }
+  @keyframes finIn { from { opacity: 0; transform: scale(.6); } } @media (prefers-reduced-motion: reduce) { #hudFin { animation: none; } }
+  .ride.finale #hudAll, .ride.finale #rideMap, .ride.finale #rideBar, .ride.finale .rideBtns button:not(#finSkip) { display: none !important; } .ride:not(.finale) #finSkip { display: none; } #live.finale > :not(#rideBox) { display: none; } #live.finale .ride { height: calc(100vh - 150px); }
+  #raceBox.over { margin-right: 4vw; background: rgb(250 247 241 / .94); animation: finIn .6s ease-out both; } #raceBox.over::backdrop { background: none; } @media (max-width: 899px) { #raceBox.over { margin: auto auto 14px; max-height: 66vh; } }
+  .bar { height: 12px; border-radius: 6px; background: #e6ebe1; overflow: hidden; margin: 8px 0; }
+  .bar i { display: block; height: 100%; background: var(--data); border-radius: 6px; }
+  .sum { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .sum b { font-size: 28px; display: block; line-height: 1.2; }
+  .sum span, .sum small { color: var(--soft); display: block; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--soft); font-weight: 500; font-size: 14px; }
+  th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+  td button { border: 0; background: none; color: var(--green); padding: 6px; text-decoration: underline; }
+  td button.del { color: #8c2f20; }
+  .zone { display: grid; grid-template-columns: 130px 1fr 64px; gap: 14px; align-items: center; padding: 5px 0; } .zone small { display: block; color: var(--soft); font-size: 13px; } .zone b { font-weight: 600; } .zone .bar { margin: 0; } .zone .bar i { background: var(--chart); } .zone > span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; } .zone > span { line-height: 1.25; }
+  .weeks { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+  .unit { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .unit { align-items: baseline; } .unit small { color: var(--soft); font-weight: 400; } .link { border: 0; background: none; color: var(--green2); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 6px 4px; margin: -6px 0; } #unitBox { max-width: 560px; } #unitBox label[hidden] { display: none; }
+  .unit.done { color: var(--soft); }
+  .unit.next { font-weight: 700; }
+  .badges { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .badge { border-style: dashed; background: none; color: var(--soft); }
+  .badge.ok { border: 2px solid var(--green2); background: #fff; color: var(--ink); }
+  .badge b, .badge span { display: block; }
+  .journey { grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr); align-items: start; }
+  #map svg { display: block; margin: 0 auto; max-width: 100%; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; touch-action: pan-y; }
+  .chart text { font-size: 12px; fill: var(--soft); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; padding: 5px 9px; border-radius: 7px; white-space: nowrap; transform: translate(-50%, -100%); }
+  dialog { border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: min(900px, 94vw); background: var(--bg); color: var(--ink); }
+  dialog::backdrop { background: rgb(38 48 31 / .5); }
+  #toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; width: max-content; max-width: 90vw; z-index: 3; }
+  @media (max-width: 899px) {
+    body { display: block; padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+    nav { position: fixed; inset: auto 0 0 0; height: auto; flex-direction: row; gap: 2px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 2; }
+    .logo, .hills { display: none; }
+    nav button { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; text-align: center; font-size: 11px; padding: 6px 0; } nav .ico { width: 23px; height: 23px; }
+    #top { margin-bottom: 12px; } #conn { width: 100%; } #conn { gap: 8px; } #conn .btn { padding: 9px 10px; font-size: 14px; } #conn .btn .ico { margin-right: 5px; }
+    .homeTop, .homeLow { grid-template-columns: minmax(0, 1fr); } .four { grid-template-columns: 1fr 1fr; } .four .card { gap: 10px; padding: 12px; } .four span { font-size: 14px; } .four b { font-size: 20px; } .four .tile { width: 38px; height: 38px; } .four .tile .ico { width: 22px; height: 22px; }
+    .hero { min-height: 300px; background-position: 72% center; } .hero > div { width: 100%; padding: 20px; background: linear-gradient(90deg, rgb(8 30 25 / .86), rgb(8 30 25 / .5)); }
+    main { padding: 12px; }
+    .card { padding: 12px 14px; margin-bottom: 10px; }
+    .grid { gap: 8px; margin-bottom: 8px; }
+    .two, .journey { grid-template-columns: minmax(0, 1fr); }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; }
+    .fields .wide { grid-column: 1 / -1; }
+    input[type=number], select, #ghost { width: 100%; }
+    .small { grid-template-columns: 1fr 1fr; }
+    .small .card { padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+    .small .stat span, .small .stat small { font-size: 13px; line-height: 1.25; }
+    .stat b { font-size: 26px; }
+    .big .stat { padding: 8px 10px; }
+    .big .stat b { font-size: 12.5vw; letter-spacing: -.04em; }
+    .big .stat b.long { font-size: 10.5vw; }
+    .extra { padding: 8px 12px; margin-bottom: 8px; }
+    .extra b { font-size: 18px; }
+    .ride { height: 62vh; margin-bottom: 8px; }
+    .hud { padding: 6px 10px; }
+    #hudMsg { font-size: 15px; }
+    #hudNext { font-size: 13px; } #rideMap, .ride:has(#rideBar:not([hidden])) #rideMap { right: 8px; bottom: 90px; width: 112px; } .rideBtns { bottom: 18px; } .credit { font-size: 8px; right: 8px; } .rideBtns button { min-width: 60px; padding: 7px 4px 5px; font-size: 11px; } .rideBtns .main { min-width: 64px; margin: 0 3px; } .tour .rideBtns { padding: 5px 4px; gap: 0; } .tour .rideBtns button { min-width: 50px; padding: 7px 3px 5px; } .tour .rideBtns .main { min-width: 54px; }
+    .lane { height: 28px; margin-top: 4px; } .boat { top: 2px; }
+    .sum { grid-template-columns: 1fr 1fr; }
+    .sum b { font-size: 22px; }
+    #hudBoard { display: none; } #regatta .modes button { padding: 10px 11px; }
+    thead { display: none; }
+    .plain tr { display: table-row; } .plain td:nth-child(n) { padding: 7px 5px; border-bottom: 1px solid var(--line); font-size: 14px; } .plain td::before { content: none; }
+    table:not(.plain) tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    table:not(.plain) td:nth-child(n) { border: 0; padding: 2px 0; text-align: left; }
+    td::before { content: attr(data-l) ' '; color: var(--soft); font-size: 14px; }
+    td button { padding: 8px 12px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM8 5v14M16 5v14M3 9.500h5M3 14.500h5M16 9.500h5M16 14.500h5"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-stumm" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9.500l5 5M20.500 9.500l-5 5"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v4M8 20h8"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-dumb" viewBox="0 0 24 24"><path d="M3 9v6M6.5 6v12M17.500 6v12M21 9v6M6.500 12h11"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/></symbol><symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol><symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4M10 3h4M18.500 6l1 1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.300-7-11.500a7 7 0 0 1 14 0C19 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></symbol><symbol id="i-beat" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-12 3 9 1.500-2H22"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="2"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></symbol><symbol id="i-row" viewBox="0 0 24 24"><circle cx="13.500" cy="5" r="1.900" fill="currentColor"/><path d="M12 9 8.500 15H14l4.500-3.500M11.500 9.800l5.500 1M2.500 18.500h19M18.500 11.500V16"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol></svg>
+<nav aria-label="Bereiche">
+  <div class="logo"><svg viewBox="0 0 92 30" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 19C22 19 28 5 44 5s22 12 44 12" stroke="#b9d47f"/><path d="M14 26c14 0 20-9 32-9s16 7 32 7" stroke="#7fa9b5"/></svg>Ruderreise<small>Vom Neckar zur Nordsee</small></div>
+  <button data-view="home" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Übersicht</button>
+  <button data-view="train"><svg class="ico" aria-hidden="true"><use href="#i-dumb"/></svg>Training</button>
+  <button data-view="regatta"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg>Rennen</button>
+  <button data-view="journey"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Reise</button>
+  <button data-view="history"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg>Verlauf</button>
+  <button data-view="prefs"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen</button>
+  <svg class="hills" viewBox="0 0 230 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90c40-30 70-40 110-18s80 20 120 36v102H0z" fill="#1c463d"/><path d="M0 140c50-26 90 4 130 2s70-20 100-14v82H0z" fill="#153c33"/><path d="M0 178c40-10 60 8 110 2s80-8 120 0v30H0z" fill="#0c2923"/></svg>
+</nav>
+<main>
+  <header id="top"><h1 id="title"></h1>
+    <div id="conn">
+      <div id="hrBox"><span id="hrText" role="status"></span><button class="btn" id="hrConnect"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Puls verbinden</button></div>
+      <div id="connBox"><span id="connText" role="status"></span><button class="btn" id="connect"><svg class="ico" aria-hidden="true"><use href="#i-bt"/></svg>Rudergerät verbinden</button></div>
+    </div>
+  </header>
+  <div id="tabs" hidden></div>
+
+  <section id="home">
+    <div class="grid homeTop">
+      <div class="hero" id="hero"><div><h2>Deine Reise<br>zur Nordsee</h2><p id="heroText"></p><div class="bar"><i id="heroBar"></i></div><button class="btn main" id="heroGo"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Weiter rudern</button></div></div>
+      <div class="card nextUp"><h2>Dein nächstes Training</h2>
+        <div class="what"><div class="tile blue"><svg class="ico" aria-hidden="true"><use href="#i-row"/></svg></div><div><b id="nextName"></b><span id="nextText"></span></div></div>
+        <button class="btn main" id="nextGo"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Training starten</button>
+        <p class="note" id="nextNote"></p>
+        <div class="row links"><button class="link" data-view="plan">Trainingsplan ansehen</button><button class="link" data-view="train">Anderes Training wählen</button></div>
+      </div>
+    </div>
+    <div class="grid four">
+      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg></div><div><span>Diese Woche</span><b id="wTime"></b></div></div>
+      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><span>Strecke</span><b id="wDist"></b></div></div>
+      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-beat"/></svg></div><div><span>Schläge</span><b id="wStrokes"></b></div></div>
+      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></div><div><span>Wochenziel</span><b id="wCount"></b></div></div>
+    </div>
+    <div class="grid homeLow">
+      <div class="card"><h2>Minuten in dieser Woche</h2><div class="chart" id="cDays"></div></div>
+      <div class="card"><h2>Letzte Trainings</h2><div id="lastList"></div></div>
+    </div>
+  </section>
+
+  <section id="train" hidden>
+    <div id="setup">
+      <div class="card row" id="planHint" style="justify-content:space-between">
+        <span><b id="planTitle"></b><br><span id="planText"></span></span>
+        <button class="btn" id="planLoad">Übernehmen</button>
+      </div>
+      <div class="card">
+        <h2>Neues Training</h2>
+        <div class="modes" id="modes">
+          <button data-mode="free">Frei rudern</button>
+          <button data-mode="time">Zeitziel</button>
+          <button data-mode="dist">Streckenziel</button>
+          <button data-mode="interval">Intervalle</button>
+          <button data-mode="pyramid">Pyramide</button>
+          <button data-mode="hr">Pulstraining</button>
+          <button data-mode="test">Leistungstest</button>
+        </div>
+        <div class="fields" id="fields">
+          <label data-for="time hr">Minuten<input type="number" id="goalMin" min="1" max="300"></label>
+          <label data-for="dist">Meter<input type="number" id="goalM" min="100" max="100000" step="100"></label>
+          <label data-for="interval">Runden<input type="number" id="rounds" min="1" max="50"></label>
+          <label data-for="interval">Rudern (Sekunden)<input type="number" id="work" min="5" max="3600" step="5"></label>
+          <label data-for="interval">Pause (Sekunden)<input type="number" id="rest" min="5" max="3600" step="5"></label>
+          <label>Widerstand am Gerät<select id="level"></select></label>
+          <label data-for="hr">Pulsbereich<select id="hrZone"><option value="0">locker</option><option value="1">Ausdauer</option><option value="2">hart</option></select></label>
+          <label data-for="pyramid">Länge<select id="pyr"></select></label>
+          <label data-for="test">Takt beim Test<select id="testRate"><option value="20">20 pro Minute</option><option value="22">22 pro Minute</option><option value="24">24 pro Minute</option><option value="26">26 pro Minute</option></select></label>
+          <label data-for="free time dist interval pyramid">Taktgeber<select id="target"></select></label>
+          <label class="wide">Fluss für die 3D-Fahrt<select id="river"><option value="neckar">Neckar</option><option value="wild">Wildbachtal</option></select></label>
+          <label class="wide" data-for="free time dist">Gegner<select id="ghost"></select></label>
+        </div>
+        <p id="modeNote" hidden></p>
+        <div class="row"><button class="btn main" id="start"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Training starten</button></div>
+        <p class="note">Strecke, Tempo und Watt berechnet dein Rudergerät nur aus den Schlägen. Kraft und Widerstand fließen nicht ein.</p>
+      </div>
+    </div>
+
+    <div id="live" hidden>
+      <div id="phase" role="status"></div>
+      <div class="ride" id="rideBox" hidden>
+        <canvas id="rideCanvas" role="img" aria-label="Animierte Flussfahrt"></canvas>
+        <canvas id="rideMap" width="416" height="304" aria-hidden="true"></canvas>
+        <div id="hudAll">
+          <div id="hudTop"><div><span id="hudLabel"></span><b id="hudClock"></b></div><div class="train"><span>Schläge pro Minute</span><b id="hudRate"></b></div><div class="run"><span id="hudDistLabel"></span><b id="hudDist"></b></div><div class="run train" id="hudHrBox"><span id="hudHrLabel"></span><b id="hudHr"></b><i class="pbar"><i><i></i><i></i></i><em></em></i></div></div>
+          <div id="hudMid"><div class="hud" id="hudStats"></div><div id="hudInfo"><div class="hud" id="hudMsg"></div><div class="hud" id="hudNext"></div></div><div class="hud" id="hudBoard" hidden></div></div>
+        </div>
+        <div id="hudCount" hidden></div><div id="hudFin" hidden><b>Im Ziel!</b><span id="finTime"></span></div>
+        <div class="credit">LGL, www.lgl-bw.de, dl-de/by-2-0 · © OpenStreetMap-Mitwirkende</div>
+        <div class="rideBtns"><button id="finSkip"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg><span>Zum Ergebnis</span></button><button id="rideView"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span>Ansicht</span></button><button id="rideStats" class="full run"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Werte</span></button><button id="ridePause" class="full run main"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button><button id="tourPause" class="main" hidden><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button><button id="tourTon" hidden aria-pressed="false" title="Taste M"><svg class="ico" aria-hidden="true"><use href="#i-ton"/></svg><span>Ton aus</span></button><button id="rideKino"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><span>Kino</span></button><button id="rideFull"><svg class="ico" aria-hidden="true"><use href="#i-full"/></svg><span>Vollbild</span></button><button id="rideFinish" class="full run"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span>Beenden</span></button><button id="rideEnd" hidden><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span>Beenden</span></button></div>
+        <div id="rideBar" hidden><i></i></div>
+      </div>
+      <div class="grid big">
+        <div class="card stat"><span id="clockLabel">Zeit</span><b id="vClock">0:00</b></div>
+        <div class="card stat"><span>Schläge pro Minute</span><b id="vRate">–</b></div>
+        <div class="card stat" id="distTile"><span id="distLabel">Strecke (m)</span><b id="vDist">0</b></div>
+        <div class="card stat" id="hrTile"><span>Puls</span><b id="vHr">–</b><small id="hrZone"></small><i class="pbar"><i><i></i><i></i></i><em></em></i></div>
+      </div>
+      <div class="card extra" id="coach">
+        <div class="row"><span id="coachTarget"></span><b id="coachMsg"></b></div>
+        <div id="beatTrack"><div id="beatDot"></div></div>
+      </div>
+      <div class="card extra" id="race">
+        <div class="row"><span id="raceLabel"></span><b id="raceMsg"></b></div>
+        <div class="lane"><div class="boat" id="boatMe">Du</div></div>
+        <div class="lane"><div class="boat other" id="boatGhost">Gegner</div></div>
+      </div>
+      <div class="grid small">
+        <div class="card stat"><span>Schläge</span><b id="vStrokes">0</b></div>
+        <div class="card stat"><span>Tempo / 500 m</span><b id="vPace">–</b></div>
+        <div class="card stat"><span>Watt</span><b id="vPower">–</b></div>
+        <div class="card stat"><span>Kalorien</span><b id="vKcal">0</b></div>
+      </div>
+      <p id="journeyLine" style="margin:0 0 12px"></p>
+      <div class="row">
+        <button class="btn" id="pause">Pause</button>
+        <button class="btn main" id="finish">Beenden und speichern</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" hidden>
+    <h2 id="planHead"></h2>
+    <div class="card"><div id="planState"></div><div class="bar"><i id="planBar"></i></div><p id="planFit" style="margin:12px 0"></p>
+      <div class="row"><button class="btn main" id="planGo">Nächste Einheit übernehmen</button><button class="btn" id="planSkip">Einheit überspringen</button><button class="btn" id="planReset">Plan neu beginnen</button></div>
+      <div class="row" style="margin-top:14px"><label>Trainings pro Woche<select id="planDays"><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Schwierigkeit<select id="planHard"><option value="0">Sehr leicht</option><option value="1">Leicht</option><option value="2">Normal</option><option value="3">Schwer</option><option value="4">Sehr schwer</option></select></label><label>An meinen Verlauf anpassen<select id="autoPlan"><option value="on">ja</option><option value="off">nein</option></select></label><button class="btn" id="planOwn" hidden>Eigene Änderungen zurücksetzen</button></div>
+      <p class="note">Die Schwierigkeit ändert Dauer, Runden, Pausen und Takt. Die lockeren Einheiten bleiben immer ruhig. Erledigte Einheiten bleiben abgehakt, selbst geänderte bleiben, wie du sie eingestellt hast.</p>
+      <p class="note">Eine Einheit wird abgehakt, wenn dein Training zu ihr passt, egal wie du es gestartet hast. Mit „Abhaken“ geht es auch von Hand. Ab 4 Trainings pro Woche kommen lockere Einheiten dazu, damit du dich zwischen den harten erholst. Bleib dort wirklich locker und lass mindestens einen Tag pro Woche ganz frei. Bei Beschwerden oder Vorerkrankungen vorher ärztlich abklären.</p>
+    </div>
+    <div class="grid weeks" id="weeks"></div>
+  </section>
+
+  <section id="regatta" hidden>
+    <div class="grid two">
+      <div class="card"><h2>Einzelrennen</h2>
+        <div class="modes" id="rDist" role="group" aria-label="Strecke"></div><div class="modes" id="rFoe" role="group" aria-label="Gegner"></div>
+        <p id="rInfo"></p><button class="btn main" id="rStart"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Rennen starten</button>
+        <p class="note">Es zählt allein deine Schlagzahl, denn dein Gerät rechnet jeden Schlag mit 5 m. Rudere dich vorher ein paar Minuten locker ein. Im Rennen gibt es keine Pause, abbrechen geht immer.</p></div>
+      <div class="card"><h2>Rennserie</h2><div id="lgName"></div><div class="steps" id="lgSteps"></div><p id="lgNext"></p>
+        <table class="plain"><tbody id="lgTable"></tbody></table>
+        <button class="btn main" id="leagueGo" style="margin-top:14px"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Rennen der Serie starten</button>
+        <p class="note">Hier zählen nur Rennen, die du mit diesem Knopf startest, Einzelrennen nicht. Eine Saison hat 3 Rennen: 500, 1.000 und 2.000 m. Punkte gibt es für Platz 1 bis 5: 10, 7, 5, 3, 1. Die ersten zwei steigen auf, der Letzte steigt ab. Ein abgebrochenes Rennen zählt nicht und kann wiederholt werden.</p></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h2>Deine Bestzeiten</h2><table class="plain"><tbody id="rBests"></tbody></table></div>
+      <div class="card"><h2>Letzte Rennen</h2><table class="plain"><tbody id="rLast"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="journey" hidden>
+    <h2 id="jTitle"></h2>
+    <div class="card row" id="tour"><label>Probefahrt ohne Rudern ab<select id="tourFrom" style="min-width:min(270px,70vw)"><option value="0">Plochingen</option><option value="2500">Altbach</option><option value="8500">Esslingen</option><option value="10900">Weinberge bei Mettingen</option><option value="15300">Untertürkheim</option><option value="19000">Bad Cannstatt</option><option value="25200">Max-Eyth-See</option><option value="30500">Remseck</option><option value="34100">Waldbogen (km 34)</option><option value="44300">Marbach</option><option value="60000">Wildbachtal (erfunden, 5 km)</option><option value="62000">Wildbachtal: Burgschlucht</option><option value="63000">Wildbachtal: Inselsee</option><option value="64150">Wildbachtal: Mühlbach</option></select></label><button class="btn main" id="tourGo">Probefahrt starten</button><span class="note" style="margin:0">Dreifaches Tempo, zählt nicht als Training.</span></div>
+    <details class="card" id="lookBox"><summary>So siehst du im Boot aus</summary>
+      <div class="look"><canvas id="lookView" role="img" aria-label="Vorschau deiner Figur"></canvas><div class="fields" id="lookFields"></div></div>
+    </details>
+    <div class="grid journey">
+      <div class="card" id="map"></div>
+      <div class="card"><h2>Stationen</h2><div id="stations"></div>
+        <p class="note">Alle deine Trainings zählen zusammen. Die 3D-Fahrt zeigt den echten Neckar von Plochingen bis Marbach, 46 km. Danach zählt deine Reise weiter, die 3D-Fahrt beginnt wieder in Plochingen. Luftbild, Gelände, Gebäude und Baumhöhen: Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0 (bearbeitet). Brücken, Wege und Bahnlinien: © OpenStreetMap-Mitwirkende. Figur: MakeHuman (CC0).</p></div>
+    </div>
+  </section>
+
+  <section id="success" hidden>
+    <div class="grid two">
+      <div class="card"><h2>Diese Woche</h2><div id="weekState"></div><div class="bar"><i id="weekBar"></i></div></div>
+      <div class="card stat"><h2>Serie</h2><b id="streak"></b><span id="streakText"></span><p class="note">Fürs Wochenziel zählen Trainings ab 5 Minuten.</p></div>
+    </div>
+    <h2>Abzeichen</h2>
+    <div class="grid badges" id="badges"></div>
+  </section>
+
+  <section id="history" hidden>
+    <div class="grid sum" id="sum"></div>
+    <div class="grid two" id="trends">
+      <div class="card"><h2>Minuten pro Woche</h2><div class="chart" id="cWeeks"></div></div>
+      <div class="card"><h2>Ø Schläge pro Minute, letzte Trainings</h2><div class="chart" id="cRates"></div></div>
+    </div>
+    <div class="grid two" id="hearts">
+      <div class="card"><h2>Pulsbereiche, letzte 30 Tage</h2><div id="hZones"></div></div>
+      <div class="card"><h2 id="hTitle">Puls bei gleicher Schlagzahl</h2><div class="chart" id="cHeart"></div><p class="note" id="hNote"></p></div>
+    </div>
+    <div class="grid two" id="loads">
+      <div class="card"><h2>Belastung pro Woche</h2><div class="chart" id="cLoad"></div><p class="note" id="loadNote"></p></div>
+      <div class="card"><h2>Leistungstests</h2><table class="plain"><tbody id="tests"></tbody></table><p class="note">Niedrigerer Puls bei gleichem Takt und eine größere Erholung sprechen für mehr Ausdauer.</p></div>
+    </div>
+    <div class="card">
+      <h2>Trainings</h2>
+      <p id="empty">Noch kein Training gespeichert.</p>
+      <table id="table"><thead><tr><th>Datum</th><th>Art</th><th>Zeit</th><th>Strecke</th><th>Schläge</th><th>Ø pro Minute</th><th>Ø Puls</th><th>Widerstand</th><th>Anstrengung</th><th>kcal</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="prefs" hidden>
+    <div class="grid two">
+      <div class="card"><h2>Ton und Sprache</h2><div class="fields"><label>Sprachansagen<select id="voice"><option value="off">aus</option><option value="0">nur Wichtiges</option><option value="1">jede Minute</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option></select></label><label>Stimme<select id="voiceName"></select></label><label>Vögel, Wind und Regen<select id="nature"><option value="on">leise an</option><option value="off">aus</option></select></label><label>Wassergeräusche<select id="water"><option value="on">an</option><option value="low">leise</option><option value="off">aus</option></select></label><label>Takt-Ton<select id="tick"><option value="on">an</option><option value="off">aus</option></select></label></div><button class="btn" id="voiceTest">Stimme anhören</button></div>
+      <div class="card"><h2>Flussfahrt</h2><div class="fields"><label>Flussfahrt in 3D<select id="ride"><option value="on">an</option><option value="off">aus</option></select></label><label>Grafik<select id="gfx"><option value="auto">automatisch</option><option value="0">niedrig</option><option value="1">mittel</option><option value="2">hoch</option><option value="3">ultra</option></select></label><label>Licht und Wetter<select id="mood"><option value="auto">nach Uhrzeit</option><option value="tag">Sonniger Tag</option><option value="morgen">Morgensonne</option><option value="nebel">Frühnebel</option><option value="abend">Sonnenuntergang</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option></select></label><label>Jahreszeit<select id="season"><option value="sommer">Sommer</option><option value="fruehling">Frühling</option><option value="herbst">Herbst</option></select></label><label>Von allein umschauen<select id="glance"><option value="on">an</option><option value="off">aus</option></select></label></div><p class="note">Selbst umschauen: Maustaste gedrückt halten und ziehen, auf dem Handy mit dem Finger. Auch die Pfeiltasten gehen. Das Mausrad ändert im Vollbild den Abstand, ein Doppelklick stellt alles zurück.</p><p class="note">Wie du im Boot aussiehst, stellst du unter Reise ein.</p></div>
+      <div class="card"><h2>Puls und Wochenziel</h2><div class="fields"><label>Maximalpuls (freiwillig)<input type="number" id="maxHr" min="0" max="230" placeholder="z. B. 180"></label><label>Alter<input type="number" id="age" min="10" max="100" placeholder="z. B. 40"></label><label>Wochenziel<select id="weekGoal"></select></label></div><p class="note">Damit zeigt der Pulsbalken beim Training deinen optimalen Bereich. Ohne Maximalpuls schätzt die App ihn aus deinem Alter. Das ist nur ein Richtwert.</p></div>
+      <div class="card"><h2>Deine Daten</h2><div class="row"><button class="btn" id="export">Sicherung speichern</button><button class="btn" id="import">Sicherung laden</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+        <p class="note">Die Trainings liegen nur in diesem Browser. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen.</p></div>
+    </div>
+  </section>
+</main>
+<dialog id="unitBox" aria-labelledby="uTitle"><form id="unitForm"><h2 id="uTitle"></h2>
+  <div class="fields"><label>Art<select id="uMode"><option value="time">Gleichmäßig</option><option value="interval">Intervalle</option></select></label>
+    <label data-u="time">Minuten<input type="number" id="uMin" min="1" max="300" required></label>
+    <label data-u="interval">Runden<input type="number" id="uRounds" min="1" max="50" required></label><label data-u="interval">Rudern (Sekunden)<input type="number" id="uWork" min="10" max="1800" required></label><label data-u="interval">Pause (Sekunden)<input type="number" id="uRest" min="10" max="1800" required></label>
+    <label>Takt (Schläge pro Minute)<input type="number" id="uTarget" min="16" max="40" placeholder="ohne Takt"></label></div>
+  <div class="row" style="margin-top:18px"><button class="btn main">Speichern</button><button type="button" class="btn" id="uCancel">Abbrechen</button><button type="button" class="btn" id="uReset">Wie im Plan</button></div></form>
+</dialog>
+<dialog id="raceBox" aria-labelledby="rTitle"><h1 id="rTitle"></h1><p id="rSub"></p><table class="plain"><tbody id="rList"></tbody></table><div id="rNotes"></div>
+  <div id="rRpe"></div><div id="rTableBox"><h2>Tabelle der Saison</h2><table class="plain"><tbody id="rTable"></tbody></table></div>
+  <div class="row" style="margin-top:18px"><button class="btn main" id="rAgain"></button><button class="btn" onclick="this.closest('dialog').close()">Schließen</button></div></dialog>
+<dialog id="tickBox" aria-labelledby="kTitle"><h1 id="kTitle"></h1><p id="kText"></p><div id="kList"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="kPlain">Ohne Training abhaken</button><button class="btn" id="kOpen">Wieder offen</button><button class="btn" onclick="this.closest('dialog').close()">Abbrechen</button></div></dialog>
+<dialog id="doneBox" aria-labelledby="oTitle"><h1 id="oTitle"></h1><div id="oList"></div><div id="oRpe"></div>
+  <div class="row" style="margin-top:18px"><button class="btn main" onclick="this.closest('dialog').close()">Fertig</button></div></dialog>
+<dialog id="detail" aria-labelledby="dTitle">
+  <h1 id="dTitle"></h1><p id="dText"></p>
+  <div class="card" id="dRateCard"><h2>Schläge pro Minute</h2><div class="chart" id="cDRate"></div></div>
+  <div class="card" id="dHrCard"><h2>Puls</h2><div class="chart" id="cDHr"></div></div>
+  <div class="card" id="dZoneCard"><h2>Zeit in den Pulsbereichen</h2><div id="dZones"></div></div>
+  <p id="dNone">Für dieses Training gibt es noch keine Kurve, weil es vor dem Einbau dieser Funktion gespeichert wurde.</p>
+  <div class="card" id="dRpe"></div>
+  <div class="row"><button class="btn main" id="dRace">Dagegen antreten</button><button class="btn" id="dClose">Schließen</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const demo = new URLSearchParams(location.search).get('demo'); // ?demo=1: simuliertes Gerät, ?demo=10: zehnfaches Tempo
+const KEY = demo ? 'ruder-demo-' : 'ruder-';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch { return d; } };
+const store = (k, v) => {
+  try { v === null ? localStorage.removeItem(KEY + k) : localStorage.setItem(KEY + k, JSON.stringify(v)); return true; }
+  catch { toast('Speichern hat nicht geklappt. Der Browser lässt es nicht zu.'); return false; }
+};
+const mmss = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
+const num = (n, d = 0) => n.toLocaleString('de-DE', { maximumFractionDigits: d });
+const count = (n, one, many) => num(n) + ' ' + (n === 1 ? one : many);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const svg = (tag, attrs = {}, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; };
+let toastTimer;
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 6000); }
+
+/* ---------- Bluetooth ---------- */
+// FTMS "Rower Data" (0x2AD1). Das Gerät verteilt die Werte auf zwei Pakete pro Sekunde.
+function parseRower(dv) {
+  let p = 2;
+  const flags = dv.getUint16(0, true), out = {};
+  const has = b => (flags >> b) & 1;
+  const u8 = () => dv.getUint8(p++);
+  const u16 = () => { const v = dv.getUint16(p, true); p += 2; return v; };
+  if (!has(0)) { out.rate = u8() / 2; out.strokes = u16(); }
+  if (has(1)) p += 1;
+  if (has(2)) { out.dist = dv.getUint16(p, true) + (dv.getUint8(p + 2) << 16); p += 3; }
+  if (has(3)) out.pace = u16();
+  if (has(4)) p += 2;
+  if (has(5)) { out.power = dv.getInt16(p, true); p += 2; }
+  if (has(6)) p += 2;
+  if (has(7)) p += 2; // Widerstand: sendet das Q1S immer als 0
+  if (has(8)) { const k = u16(); if (k !== 0xFFFF) out.kcal = k; p += 3; }
+  if (has(9)) p += 1;
+  if (has(10)) p += 1;
+  if (has(11)) out.time = u16();
+  return out;
+}
+const parseHr = dv => dv.getUint8(0) & 1 ? dv.getUint16(1, true) : dv.getUint8(1);
+
+// Ein Bluetooth-Sensor mit automatischem Wiederverbinden. onState(verbunden, Text, beschäftigt)
+function sensor({ service, char, filters, name, onValue, onState, reject }) {
+  let dev = null, wanted = false;
+  const listen = e => { try { onValue(e.target.value); } catch (err) { console.warn('Paket nicht lesbar', err); } };
+  async function open() {
+    const c = await (await (await dev.gatt.connect()).getPrimaryService(service)).getCharacteristic(char);
+    c.addEventListener('characteristicvaluechanged', listen);
+    await c.startNotifications();
+    wanted = true;
+    onState(true, name + ' verbunden: ' + (dev.name || 'ohne Namen'), false);
+  }
+  async function lost() {
+    if (!wanted) return;
+    wanted = false;
+    for (let i = 1; i <= 5; i++) {
+      onState(false, name + ' getrennt, neuer Versuch ' + i + ' von 5 …', true);
+      await new Promise(r => setTimeout(r, 2000));
+      try { return await open(); } catch { /* nächster Versuch */ }
+    }
+    onState(false, name + ' getrennt. Bitte neu verbinden.', false);
+  }
+  const self = {
+    get device() { return dev; },
+    async pick() {
+      if (!navigator.bluetooth) return onState(false, 'Dieser Browser kann kein Bluetooth. Bitte Chrome oder Edge benutzen.', false);
+      try {
+        const d = await navigator.bluetooth.requestDevice({ filters, optionalServices: [service] });
+        if (reject?.(d)) return onState(false, 'Das ist das Rudergerät. Bitte den Pulsgurt auswählen.', false);
+        if (d !== dev) { dev = d; dev.addEventListener('gattserverdisconnected', lost); }
+        onState(false, name + ' wird verbunden …', true);
+        await open();
+      } catch (err) {
+        console.warn(err);
+        const none = err.name === 'NotFoundError' && !dev?.gatt.connected;
+        if (!none) dev?.gatt.disconnect();
+        onState(false, none ? 'Kein Gerät ausgewählt' : name + ': Verbindung hat nicht geklappt. Andere Apps schließen, Gerät aufwecken, noch einmal versuchen.', false);
+      }
+    }
+  };
+  return self;
+}
+
+let connected = false, hrOn = false, connBusy = false;
+const rower = sensor({
+  service: 0x1826, char: 0x2AD1, filters: [{ services: [0x1826] }, { namePrefix: 'MRK' }], name: 'Rudergerät',
+  onValue: dv => onData(parseRower(dv)), onState: setConn
+});
+const strap = sensor({
+  service: 0x180d, char: 0x2a37, filters: [{ services: [0x180d] }], name: 'Pulsgurt',
+  reject: d => d === rower.device, onValue: dv => onHr(parseHr(dv)), onState: setHr
+});
+function setConn(on, text, busy) { connected = on; connBusy = !!busy; $('connText').textContent = on ? 'Rudergerät verbunden' : text; $('connBox').className = on ? 'on' : ''; $('connect').hidden = on || busy; }
+function setHr(on, text, busy) { hrOn = on; $('hrText').textContent = on ? 'Puls verbunden' : text; $('hrBox').className = on ? 'on' : ''; $('hrConnect').hidden = on || busy; }
+$('connect').onclick = () => demo ? startDemo() : rower.pick();
+$('hrConnect').onclick = () => demo ? startHrDemo() : strap.pick();
+
+/* ---------- Puls ---------- */
+let hr = 0, hrAt = 0;
+function onHr(v) { if (v < 30 || v > 230) return; hr = v; hrAt = Date.now(); } // alles andere ist ein Messfehler
+const pulse = () => Date.now() - hrAt < 5000 ? hr : 0;
+const ZONES = [['sehr locker', 0, .6], ['locker', .6, .7], ['Ausdauer', .7, .8], ['hart', .8, .9], ['sehr hart', .9, 9]];
+const topHr = () => settings.maxHr || (settings.age ? Math.round(208 - .7 * settings.age) : 0); // ohne eigenen Wert aus dem Alter geschätzt
+const zone = v => v && topHr() ? ZONES.find(z => v / topHr() < z[2])[0] : '';
+/* Pulsbalken: grün (ruhig) nach rot (sehr hart), der helle Rahmen zeigt den optimalen Bereich für das laufende Training */
+function bestHr() { const s = session, iv = s?.iv, m = topHr(); if (!m) return null; const [a, b] = s?.kind === 'hr' ? HRGOAL[s.hrZone].slice(1) : s?.kind === 'test' && iv.working ? [.6, .8] : iv ? iv.working ? [.78, .9] : [.55, .72] : s?.rc ? [.8, .92] : s?.easy ? [.6, .7] : [.65, .8]; return [Math.round(m * a), Math.round(m * b)]; }
+function renderPulseBar() {
+  const v = pulse(), b = bestHr(), m = topHr(), lo = m * .45, at = x => clamp((x - lo) / (m - lo), 0, 1) * 100 + '%';
+  for (const box of document.querySelectorAll('.pbar')) { box.classList.toggle('empty', !b); const [bar, text] = box.children; if (b) { bar.children[0].style.left = at(b[0]); bar.children[0].style.right = 'calc(100% - ' + at(b[1]) + ')'; bar.children[1].hidden = !v; bar.children[1].style.left = at(v); }
+    const rest = session?.iv && !session.iv.working, low = rest ? 'Gut erholt' : (session?.time ?? 0) < 180 ? 'Warm werden' : 'Mehr Gas'; // am Anfang steigt der Puls erst noch
+    text.textContent = !b ? 'Alter in den Einstellungen eintragen' : (v && state === 'run' ? v < b[0] ? low : v > b[1] ? 'Ruhiger' : 'Genau richtig' : 'Optimal') + ' (' + b[0] + '–' + b[1] + ')'; }
+}
+// Zeit je Pulsbereich als Balken, aus Messwerten im Abstand von 5 Sekunden
+function zoneBars(box, h) {
+  const max = topHr(), list = h.filter(Boolean);
+  if (!max) return box.replaceChildren(el('p', { className: 'note', textContent: 'Trag in den Einstellungen dein Alter oder deinen Maximalpuls ein, dann siehst du hier, wie lange du locker oder hart gerudert bist.' }));
+  const sec = ZONES.map(z => list.filter(v => v / max >= z[1] && v / max < z[2]).length * STEP), all = list.length * STEP || 1;
+  box.replaceChildren(...ZONES.map(([name, a, b], i) => el('div', { className: 'zone' }, el('span', {}, el('b', { textContent: name }), el('small', { textContent: i ? b > 1 ? 'ab ' + Math.ceil(max * a) : Math.ceil(max * a) + ' bis ' + (Math.ceil(max * b) - 1) : 'unter ' + Math.ceil(max * b) })),
+    el('div', { className: 'bar' }, el('i', { style: 'width:' + sec[i] / all * 100 + '%' })), el('span', { textContent: mmss(sec[i]) }))));
+}
+
+/* ---------- Pulstraining, Pyramide, Leistungstest ---------- */
+const KINDS = { hr: 'time', pyramid: 'interval', test: 'interval' }; // laufen innen als Zeitziel oder Intervall
+const HRGOAL = [['locker', .6, .7], ['Ausdauer', .7, .8], ['hart', .8, .9]], PYR = { kurz: [1, 2, 3, 2, 1], mittel: [1, 2, 3, 4, 3, 2, 1], lang: [2, 4, 6, 4, 2] }, PYRBEAT = { 1: 28, 2: 26, 3: 24, 4: 22, 6: 20 };
+const TEST_WORK = 600, TEST_REST = 60;
+const pyrSteps = k => PYR[k].map((m, i, a) => ({ work: m * 60, rest: i < a.length - 1 ? Math.max(30, m * 30) : 0, target: PYRBEAT[m] })), stepSum = l => l.reduce((a, x) => a + x.work + x.rest, 0);
+function modeNote() {
+  const m = topHr();
+  if (settings.mode === 'hr') { const z = HRGOAL[settings.hrZone] ?? HRGOAL[1]; return m ? 'Halte deinen Puls zwischen ' + Math.round(m * z[1]) + ' und ' + Math.round(m * z[2]) + '. Bist du darüber oder darunter, sagt dir die Stimme Bescheid. Die ersten 3 Minuten sind zum Aufwärmen.' : 'Trag zuerst in den Einstellungen dein Alter oder deinen Maximalpuls ein.'; }
+  if (settings.mode === 'pyramid') { const l = pyrSteps(settings.pyr); return PYR[settings.pyr].join(' – ') + ' Minuten rudern, die Pause ist immer halb so lang wie die Stufe davor. Zusammen ' + Math.round(stepSum(l) / 60) + ' Minuten. Ohne eigenen Takt gibt die Pyramide ihn vor: kurze Stufen schnell, lange ruhig.'; }
+  if (settings.mode === 'test') return '10 Minuten im gleichen Takt, danach 1 Minute ruhig sitzen. Gemessen wird dein Puls in den letzten 5 Minuten und wie schnell er danach fällt. Nimm immer denselben Takt und denselben Widerstand, dann siehst du über Wochen, ob du fitter wirst.';
+  return '';
+}
+function modeMissing(mode) { // was vor dem Start noch fehlt
+  if (mode === 'hr' && !topHr()) return 'Trag zuerst in den Einstellungen dein Alter oder deinen Maximalpuls ein.';
+  return (mode === 'hr' || mode === 'test') && !hrOn ? 'Verbinde zuerst deinen Puls, oben rechts.' : '';
+}
+function ivStep() { // Vorgaben der laufenden Stufe übernehmen
+  const s = session, iv = s.iv, q = iv.steps?.[iv.round - 1]; if (!q) return; iv.work = q.work; iv.rest = q.rest; if (s.autoBeat) { s.target = q.target; beat = null; $('coachTarget').textContent = 'Takt: ' + s.target + ' pro Minute'; }
+}
+const ivName = iv => iv.steps ? 'Stufe' : 'Runde', secText = n => n < 60 || n % 60 ? n + ' Sekunden' : minutes(n / 60);
+const ivSay = s => s.kind === 'test' ? '10 Minuten mit Takt ' + s.target + '.' : ivName(s.iv) + ' ' + s.iv.round + ' von ' + s.iv.rounds + (s.iv.steps ? '. ' + secText(s.iv.work) + (s.target ? ' mit Takt ' + s.target : '') : '');
+function kindTick(dt) { // viermal pro Sekunde, nur beim Rudern
+  const s = session, v = pulse(); if (!connected) return;
+  if (s.kind === 'hr' && s.time >= 180) {
+    const m = topHr(), z = HRGOAL[s.hrZone], lo = Math.round(m * z[1]), hi = Math.round(m * z[2]); s.off ??= 0; s.offSaid ??= 0; s.offSaid += dt;
+    if (v) { s.hrAll = (s.hrAll ?? 0) + dt; const d = v < lo ? -1 : v > hi ? 1 : 0; if (!d) { s.hrIn = (s.hrIn ?? 0) + dt; s.off = 0; } else { s.off = Math.sign(s.off) === d ? s.off + d * dt : d * dt; if (Math.abs(s.off) > 12 && s.offSaid > 30) { s.offSaid = 0; say('Puls ' + v + '. ' + (d > 0 ? 'Etwas ruhiger rudern.' : 'Du kannst etwas schneller rudern.'), false); } } }
+    else if (s.offSaid > 60) { s.offSaid = 0; say('Ich bekomme gerade keinen Puls.', false); }
+  }
+  if (s.kind === 'test') {
+    const q = s.probe ??= { sum: 0, sec: 0, end: 0 }, iv = s.iv;
+    if (iv.working && iv.left <= TEST_WORK / 2) { q.from ??= s.strokes; if (v) { q.sum += v * dt; q.sec += dt; q.end = v; } }
+  }
+}
+function testResult(s) { // null, wenn die 10 Minuten nicht zu Ende gerudert sind
+  const q = s.probe; if (!q?.done) return null; const rate = (q.strokes - q.from) / (TEST_WORK / 120), drop = q.last ? q.end - q.last : null;
+  return { beat: s.target, rate: Math.round(rate * 10) / 10, hr: q.sec >= 60 ? Math.round(q.sum / q.sec) : 0, drop, ok: q.sec >= TEST_WORK * .4 && Math.abs(rate - s.target) <= 1.5 };
+}
+const sameTest = (a, b) => a.test?.ok && b.test?.ok && a.test.beat === b.test.beat && (a.level || '') === (b.level || '');
+function testText(w) {
+  const t = w.test, old = workouts.find(x => x.date < w.date && sameTest(x, w)); if (!t.hr) return ['Zu wenig Pulswerte, der Test zählt nicht.'];
+  const l = ['Ø Puls in den letzten 5 Minuten: ' + t.hr + ' bei Takt ' + num(t.rate, 1)]; if (t.drop !== null) l.push('Nach 1 Minute Ruhe: ' + (t.drop > 0 ? t.drop + ' Schläge weniger' : 'noch nicht gefallen'));
+  if (!t.ok) l.push('Der Takt lag zu weit weg von ' + t.beat + ' oder es fehlten Pulswerte, deshalb wird der Test nicht verglichen.');
+  else if (old) { const d = t.hr - old.test.hr; l.push('Gegenüber ' + shortDay(old.date) + ': ' + (Math.abs(d) < 3 ? 'praktisch gleich' : Math.abs(d) + ' Schläge ' + (d < 0 ? 'ruhiger, das spricht für mehr Ausdauer' : 'höher. Schlaf, Wärme oder Stress machen viel aus, das ist noch kein Rückschritt')) + '.'); }
+  else l.push('Das ist dein Vergleichswert. Wiederhole den Test in etwa 4 Wochen.');
+  return l;
+}
+
+/* ---------- Wie anstrengend war's? ---------- */
+const RPE = ['', 'sehr leicht', 'leicht', 'eher leicht', 'angenehm', 'etwas anstrengend', 'anstrengend', 'ziemlich hart', 'hart', 'sehr hart', 'alles gegeben'];
+function rpeRow(box, id) {
+  const w = workouts.find(w => w.id === id); box.hidden = !w; if (!w) return;
+  const row = el('div', { className: 'rpe' }, ...RPE.slice(1).map((t, i) => { const b = el('button', { type: 'button', textContent: i + 1, title: t, onclick: () => { w.rpe = w.rpe === i + 1 ? undefined : i + 1; store('workouts', workouts); rpeRow(box, id); renderHistory(); } }); b.setAttribute('aria-pressed', w.rpe === i + 1); b.setAttribute('aria-label', i + 1 + ', ' + t); return b; }));
+  box.replaceChildren(el('h2', { textContent: 'Wie anstrengend war\u2019s?' }), row, el('small', { textContent: w.rpe ? w.rpe + ' von 10: ' + RPE[w.rpe] : '1 = sehr leicht, 10 = alles gegeben' }));
+}
+function showDone(w, msg) {
+  $('oTitle').textContent = msg[0].startsWith('Ziel') ? 'Geschafft!' : 'Training gespeichert'; const l = [w.label + ': ' + mmss(w.time) + ', ' + num(w.strokes) + ' Schläge, Ø ' + num(avgRate(w), 1) + ' pro Minute', ...msg.slice(1)];
+  if (w.hrIn !== undefined) l.push('Im Pulsbereich: ' + w.hrIn + ' % der Zeit nach dem Aufwärmen'); if (w.test) l.push(...testText(w));
+  $('oList').replaceChildren(...l.map(t => el('p', { textContent: t }))); rpeRow($('oRpe'), w.id); $('doneBox').showModal();
+}
+const load7 = w => w.rpe ? w.time / 60 * w.rpe : 0; // Minuten mal Anstrengung
+function renderLoad() {
+  $('loads').hidden = !workouts.length; if (!workouts.length || $('history').hidden) return;
+  const mon = monday(new Date()), weeks = Array.from({ length: 8 }, (_, i) => { const m = weekBack(mon, 7 - i), v = workouts.filter(w => +monday(w.date) === +m).reduce((a, w) => a + load7(w), 0); return { v, m, tip: 'Woche ab ' + shortDay(m) + ': ' + num(v) + ' Punkte' }; }), any = weeks.some(w => w.v), old = weeks.slice(3, 7).map(w => w.v), full = old.filter(Boolean).length >= 3, mean = old.reduce((a, b) => a + b, 0) / 4, now = weeks[7].v;
+  if (any) chart($('cLoad'), weeks, { type: 'bar', max: niceMax(Math.max(100, ...weeks.map(w => w.v))), ticks: [0, 3, 7].map(i => [i, shortDay(weeks[i].m)]) }); else $('cLoad').replaceChildren();
+  $('loadNote').textContent = !any ? 'Gib nach dem Training an, wie anstrengend es war. Dann siehst du hier, wie viel du deinem Körper pro Woche zumutest.' : (full && now > mean * 1.5 ? 'Diese Woche ist deutlich mehr als zuletzt. Mach die nächsten Einheiten locker oder gönn dir einen Ruhetag. ' : '') + 'Punkte = Minuten × Anstrengung. Trainings ohne Angabe zählen nicht mit.';
+  const tests = workouts.filter(w => w.test); $('tests').replaceChildren(...(tests.length ? tests.slice(0, 8).map(w => raceRow(shortDay(w.date), 'Takt ' + w.test.beat + (w.level ? ', Widerstand ' + w.level : ''), w.test.hr ? 'Ø Puls ' + w.test.hr : '–', w.test.ok ? w.test.drop !== null ? 'Erholung ' + (w.test.drop > 0 ? '−' : '') + Math.abs(w.test.drop) : '' : 'zählt nicht')) : [raceRow('Noch kein Test gefahren.')]));
+}
+
+/* ---------- Einstellungen ---------- */
+const FIELDS = ['goalMin', 'goalM', 'rounds', 'work', 'rest'];
+const CHOICES = ['hrZone', 'pyr', 'testRate', 'river', 'level', 'target', 'tick', 'voice', 'ride', 'water', 'gfx', 'glance', 'mood', 'season', 'nature'];
+const settings = { mode: 'free', hrZone: '1', pyr: 'kurz', testRate: '24', river: 'neckar', goalMin: 20, goalM: 2000, rounds: 8, work: 60, rest: 60, level: '', target: '', tick: 'on', voice: '0', voiceName: '', ride: 'on', stats: 'train', water: 'on', gfx: 'auto', glance: 'on', mood: 'auto', season: 'sommer', nature: 'on', maxHr: 0, age: 0, autoPlan: 'on', weekGoal: 3, ...load('settings', {}) };
+if (settings.gfx === 'fast') settings.gfx = '0';
+let planIndex = null; // gesetzt, solange die Eingaben genau einer Planeinheit entsprechen
+$('level').append(new Option('keine Angabe', ''), ...Array.from({ length: 16 }, (_, i) => new Option('Stufe ' + (i + 1), String(i + 1))));
+$('target').append(new Option('aus', ''), ...Array.from({ length: 25 }, (_, i) => new Option(16 + i + ' pro Minute', String(16 + i))));
+$('weekGoal').append(...[1, 2, 3, 4, 5, 6, 7].map(n => new Option(count(n, 'Training', 'Trainings'), n)));
+function fillSettings() {
+  if (!$('pyr').length) $('pyr').replaceChildren(...Object.entries(PYR).map(([k, l]) => new Option({ kurz: 'Kurz', mittel: 'Mittel', lang: 'Lang' }[k] + ' (' + Math.round(stepSum(pyrSteps(k)) / 60) + ' Min.)', k)));
+  for (const id of [...FIELDS, ...CHOICES]) $(id).value = settings[id];
+  $('maxHr').value = settings.maxHr || ''; $('age').value = settings.age || ''; $('autoPlan').value = settings.autoPlan;
+  $('weekGoal').value = settings.weekGoal;
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === settings.mode);
+  for (const l of document.querySelectorAll('[data-for]')) l.hidden = !l.dataset.for.split(' ').includes(settings.mode);
+  $('modeNote').textContent = modeNote(); $('modeNote').hidden = !$('modeNote').textContent;
+}
+function readSettings() {
+  for (const id of FIELDS) { const e = $(id); settings[id] = clamp(Math.round(Number(e.value)) || +e.min, +e.min, +e.max); }
+  for (const id of CHOICES) settings[id] = $(id).value;
+  const m = Math.round(Number($('maxHr').value));
+  settings.maxHr = m >= 100 && m <= 230 ? m : 0; { const a = Math.round(Number($('age').value)); settings.age = a >= 10 && a <= 100 ? a : 0; }
+  store('settings', settings);
+}
+$('modes').onclick = e => { const m = e.target.dataset.mode; if (m) { readSettings(); settings.mode = m; planIndex = null; store('settings', settings); fillSettings(); } };
+$('fields').onchange = e => { if (FIELDS.includes(e.target.id)) planIndex = null; readSettings(); fillSettings(); };
+$('prefs').onchange = () => { readSettings(); fillSettings(); if (ride) { ride.glances = settings.glance === 'on'; dressRide(); } };
+$('voiceName').onchange = e => { settings.voiceName = e.target.value; store('settings', settings); $('voiceTest').click(); };
+$('voiceTest').onclick = () => { if (!('speechSynthesis' in window)) return toast('Dieser Browser kann nicht sprechen.'); speechSynthesis.cancel(); speak('Hallo! Fünf Minuten sind geschafft. Du ruderst sechsundzwanzig Schläge pro Minute. Sieht richtig gut aus!'); };
+$('weekGoal').onchange = e => { settings.weekGoal = +e.target.value; store('settings', settings); renderSuccess(); };
+
+/* ---------- Ton, Sprache, Bildschirm ---------- */
+let audio, wakeLock = null;
+function beepInit() { try { audio ??= new AudioContext(); audio.resume(); } catch { /* ohne Ton */ } }
+function tone(freq, at, len, vol) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = freq; g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.001, at + len);
+  o.connect(g).connect(audio.destination); o.start(at); o.stop(at + len);
+}
+const beep = f => audio && tone(f, audio.currentTime, .5, .3);
+const spoken = []; // nur zum Prüfen im Demo-Modus
+function say(text, important = true) {
+  if (settings.voice === 'off' || !('speechSynthesis' in window)) return;
+  if (demo) spoken.push(text);
+  if (important) speechSynthesis.cancel(); else if (speechSynthesis.speaking) return;
+  speak(text);
+}
+// Natürlich klingende Stimmen zuerst: Edge bringt „Natural“-Stimmen mit, Chrome eine von Google
+const voiceScore = v => /natural|neural/i.test(v.name) ? (/katja|seraphina|amala/i.test(v.name) ? 100 : 90) : /google/i.test(v.name) ? 60 : /katja/i.test(v.name) ? 40 : /stefan|conrad|killian/i.test(v.name) ? 10 : 20;
+const voices = () => 'speechSynthesis' in window ? speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a)) : [];
+function fillVoices() {
+  const list = voices();
+  $('voiceName').replaceChildren(new Option('beste verfügbare', ''), ...list.map(v => new Option(v.name.replace(/^Microsoft |Online \(Natural\) | - German.*$/g, '') + (voiceScore(v) >= 60 ? ' (natürlich)' : ''), v.name)));
+  $('voiceName').value = list.some(v => v.name === settings.voiceName) ? settings.voiceName : '';
+}
+function speak(text) {
+  const list = voices(), v = list.find(v => v.name === settings.voiceName) ?? list[0], spare = list.filter(x => x.localService)[0];
+  const parts = []; for (const t of text.match(/[^.!?]+[.!?]*\s*/g) ?? [text]) parts.length && (parts.at(-1) + t).length < 120 ? parts[parts.length - 1] += t : parts.push(t); // Online-Stimmen brechen lange Texte ab
+  for (const t of parts) {
+    const one = x => { const u = new SpeechSynthesisUtterance(t.trim()); u.lang = 'de-DE'; if (x) u.voice = x; u.rate = x && voiceScore(x) < 60 ? .93 : 1; return u; }, u = one(v);
+    if (v && !v.localService && spare) u.onerror = e => { if (!['canceled', 'interrupted'].includes(e.error)) speechSynthesis.speak(one(spare)); }; // ohne Internet lieber die Windows-Stimme als gar keine
+    speechSynthesis.speak(u);
+  }
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const minutes = n => n === 1 ? 'eine Minute' : n + ' Minuten';
+async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen') ?? null; } catch { /* nicht verfügbar */ } }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state !== 'idle') keepAwake(); });
+
+/* ---------- 3D-Flussfahrt ---------- */
+let ride = null, rideLoad = null, riding = false, tour = null, figureLoad = null;
+const addScript = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => no(new Error(src + ' fehlt')) })));
+const loadFigure = () => figureLoad ??= (async () => { for (const f of ['three.min.js', 'figur.js', 'figurin.js', 'boot.js']) await addScript(f); await Boot.load(); })().catch(err => { figureLoad = null; throw err; });
+function loadRide() {
+  return rideLoad ??= (async () => {
+    await loadFigure();
+    for (const f of ['strecke.js', 'strassen.js', 'optik.js']) await addScript(f);
+    await addScript('traum.js').catch(err => console.warn(err)); // erfundener Fluss, geht auch ohne
+    await addScript('fluss.js');
+    await addScript('ufer.js').then(() => Fluss.prep()).catch(err => console.warn(err)); // ohne ufer.js bleibt das Teststück wie der Rest
+    ride = Fluss.create($('rideCanvas'), $('rideMap'));
+    ride.look(look);
+    ride.onStroke = () => klang?.catch(ride.state.rate);
+    ride.onFinish = () => klang?.finish(ride.state.rate);
+    ride.onFish = () => klang?.fish();
+  })().catch(err => { rideLoad = null; throw err; });
+}
+/* Wasser- und Rudergeräusche (klang.js), im Takt der Figur */
+let klang = null, klangLoad = null;
+async function soundOn() {
+  if (!audio || settings.water === 'off') return;
+  try {
+    const k = await (klangLoad ??= addScript('klang.js').then(() => Klang.create(audio)));
+    if (!riding || settings.water === 'off') return;
+    klang = k; setVolume(); k.start(); k.nature(settings.nature === 'on' && ride ? ride.mood : null);
+  } catch (err) { console.warn(err); klangLoad = null; }
+}
+let muted = false; // nur für die Probefahrt, das Training klingt immer wie eingestellt
+function setVolume() { if (klang) klang.out.gain.value = tour && muted ? 0 : settings.water === 'low' ? .4 : .95; }
+function muteTour() {
+  if (!tour) return; if (settings.water === 'off') return toast('Die Wassergeräusche sind in den Einstellungen ausgeschaltet.');
+  muted = !muted; setVolume(); showTon();
+}
+function showTon() { setBtn('tourTon', muted ? 'stumm' : 'ton', muted ? 'Ton an' : 'Ton aus'); $('tourTon').setAttribute('aria-pressed', muted); }
+function soundOff() { klang?.stop(); klang = null; }
+const soundSpeed = () => klang?.speed(ride.state.rate > 3 ? ride.state.rate / 12 : 0); // 5 m je Schlag
+
+let dressed = '';
+setInterval(() => { if (riding && ride && dressed && !ride.halt && settings.mood === 'auto') dressRide(false, true); }, 60000); // Tageszeit wandert beim Rudern mit
+function dressRide(start, slow) { // Grafikstufe, Licht und Jahreszeit; nur bei Änderungen, das kostet kurz Zeit
+  const g = settings.gfx, m = settings.mood === 'auto' ? ride.moodNow() : settings.mood, k = m + settings.season;
+  klang?.nature(settings.nature === 'on' ? m : null); if (start || dressRide.g !== g) ride.quality(dressRide.g = g); if (k !== dressed) { if (slow) ride.fade(m, settings.season); else ride.sky(m, settings.season); dressed = k; }
+}
+const wild = () => tour ? tour.s >= 60000 : session?.river === 'wild'; // erfundener Fluss: keine Kartendaten, also kein Kartenhinweis
+async function openRide(from, still) { // still(): wird die Fahrt nach dem Laden noch gebraucht?
+  riding = true; $('rideBox').hidden = false; $('rideBox').classList.toggle('tour', !!tour); $('live').classList.toggle('riding', !tour);
+  $('rideBox').querySelector('.credit').hidden = wild(); $('hudMsg').textContent = wild() ? 'Der Fluss wird geladen …' : 'Der Neckar wird geladen …'; soundOn();
+  try {
+    await loadRide();
+    if (!still()) return;
+    $('hudMsg').textContent = '';
+    dressRide(true); ride.glances = settings.glance === 'on';
+    ride.halt = false; ride.jump(from()); ride.start(); if (session) render();
+  } catch (err) {
+    console.warn(err);
+    if (still()) { closeRide(); toast('Die 3D-Flussfahrt lässt sich in diesem Browser nicht anzeigen.'); }
+  }
+}
+function closeRide() {
+  setKino(false); clearInterval(tour?.timer); tour = null; riding = false; ride?.course?.(); ride?.stop(); soundOff();
+  $('rideBox').hidden = true; $('rideEnd').hidden = $('tourPause').hidden = $('tourTon').hidden = true; $('live').classList.remove('riding');
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+function renderStats() { // Zusatzwerte, nur im Vollbild
+  if (!document.fullscreenElement || tour) return;
+  const s = session, st = STATIONS[s.station], at = totalDist() + s.dist, rows = [
+    ['Schläge', $('vStrokes').textContent],
+    ['Ø Schläge pro Minute', s.time >= 10 ? num(avgRate(s), 1) : '–'], ['Tempo pro 500 m', $('vPace').textContent],
+    ['Watt', $('vPower').textContent], ['Kalorien', $('vKcal').textContent]];
+  if (s.mode === 'time' || s.iv) rows.push(['Gerudert', mmss(s.time)]);
+  if (s.ghost) rows.push(['Gegner', (s.race ? 'Im Ziel: ' : '') + leadText(s.race ? s.raceLead : lead())]);
+  if (st) rows.push(['Bis ' + st.name, num((st.km * 1000 - s.baseDist - s.dist) / 1000, 1) + ' km']);
+  rows.push(['Insgesamt gerudert', num(at / 1000, 1) + ' km'], ['Uhrzeit', new Date().toLocaleTimeString('de-DE', { timeStyle: 'short' })]);
+  if (settings.stats === 'train') { const keep = ['Tempo pro 500 m', 'Watt', 'Kalorien']; rows.splice(0, rows.length, ...rows.filter(x => keep.includes(x[0]))); }
+  $('hudStats').replaceChildren(...rows.flatMap(([a, b]) => [el('span', { textContent: a }), el('b', { textContent: b })]));
+}
+document.addEventListener('fullscreenchange', () => { // Meldungen sind im Vollbild nur innerhalb der Fahrt sichtbar
+  (document.fullscreenElement ?? document.body).append($('toast')); if (!document.fullscreenElement) setKino(false); setBtn('rideFull', 'full', document.fullscreenElement ? 'Verkleinern' : 'Vollbild'); wake();
+  if (session) renderStats();
+});
+const ridePos = () => session.rc ? RSTART + session.dist : session.river === 'wild' && Fluss.dream(60000) ? 60005 + session.strokes * M_PER_STROKE % (Fluss.endOf(60000) - 60010) : (session.baseDist + session.strokes * M_PER_STROKE) % Fluss.END;
+function raceBoat(q, rc = session.rc, on = state === 'run' && connected) { const t = rc.t - q.T; return { i: q.i, s: RSTART + (t > 0 ? rc.goal + 25 * (1 - Math.exp(-t / 8)) : rc.t ? q.at(rc.t) : 0), v: on && t <= 0 ? q.v : 0, rate: on && t <= 0 ? q.rate : 0 }; }
+function renderRide(fresh) {
+  const s = session, iv = s.iv, info = [];
+  $('hudLabel').textContent = $('clockLabel').textContent; $('hudClock').textContent = $('vClock').textContent; $('hudRate').textContent = $('vRate').textContent;
+  $('hudClock').classList.toggle('long', $('hudClock').textContent.length > 5); $('hudDist').classList.toggle('long', $('vDist').textContent.length > 5);
+  $('hudDistLabel').textContent = s.mode === 'dist' ? 'Noch Meter' : 'Meter'; $('hudDist').textContent = $('vDist').textContent;
+  $('hudHrBox').hidden = !hrOn; $('hudHr').textContent = $('vHr').textContent; $('hudHrLabel').textContent = ['Puls', zone(pulse())].filter(Boolean).join(', ');
+  renderStats();
+  if (!ride) return;
+  ride.set({ s: ridePos(), rate: fresh && pulling() ? now.rate : 0, lead: s.ghost ? s.race ? s.raceLead : lead() : null, done: s.rc ? s.dist : s.strokes * M_PER_STROKE, field: s.rc ? s.rc.field.map(q => raceBoat(q)) : null });
+  soundSpeed(); if (ride.loading) info.push('Landschaft lädt …');
+  if (iv || s.rc || state !== 'run' || !connected) info.push($('phase').textContent);
+  if (s.ghost && state === 'run') info.push($('raceMsg').textContent);
+  if (s.target && state === 'run' && $('coachMsg').textContent && !(iv && !iv.working)) info.push('Takt ' + s.target + ': ' + $('coachMsg').textContent);
+  $('hudMsg').textContent = info.join(' · '); $('hudNext').textContent = s.rc ? '' : ride.next();
+}
+const SHOW = { calm: 'Entspannt: nur Zeit und Meter', train: 'Training: die wichtigsten Werte', all: 'Alle Werte' };
+function showStats() { if (!SHOW[settings.stats]) settings.stats = settings.stats === 'off' ? 'calm' : 'train'; $('rideBox').classList.toggle('calm', settings.stats === 'calm'); }
+const setBtn = (id, icon, text) => { $(id).querySelector('use').setAttribute('href', '#i-' + icon); $(id).querySelector('span').textContent = text; };
+// Im Vollbild verschwindet die Leiste nach ein paar Sekunden, jede Mausbewegung oder ein Tippen holt sie zurück
+let quietTimer = 0, wasRun = false;
+function wake() {
+  $('rideBox').classList.remove('quiet'); clearTimeout(quietTimer);
+  quietTimer = setTimeout(() => { if (document.fullscreenElement && (state === 'run' || tour) && !$('rideBox').querySelector('.rideBtns :focus-visible')) $('rideBox').classList.add('quiet'); }, 4000);
+}
+for (const e of ['pointermove', 'pointerdown', 'focusin']) $('rideBox').addEventListener(e, wake);
+$('rideStats').onclick = () => { const k = Object.keys(SHOW); settings.stats = k[(k.indexOf(settings.stats) + 1) % k.length]; store('settings', settings); showStats(); if (session) renderStats(); toast(SHOW[settings.stats]); };
+$('ridePause').onclick = () => $('pause').click(); $('rideFinish').onclick = () => finish(false);
+/* Umschauen: ziehen, zwei Finger oder Mausrad für den Abstand, Pfeiltasten */
+{ const c = $('rideCanvas'), down = new Map(); let span = 0;
+  const gap = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  c.onpointerdown = e => { if (!ride || e.button) return; c.setPointerCapture(e.pointerId); down.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (down.size === 2) span = gap(); ride.hold(true); c.classList.add('held'); };
+  c.onpointermove = e => {
+    const p = down.get(e.pointerId); if (!p) return;
+    const k = 2.6 / Math.max(500, c.clientWidth), dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (down.size === 2) { const g = gap(); if (span > 0) ride.near(g / span); span = g; } else ride.turn(-dx * k, dy * k);
+  };
+  c.onpointerup = c.onpointercancel = c.onlostpointercapture = e => { if (down.delete(e.pointerId) && !down.size) { ride.hold(false); c.classList.remove('held'); } };
+  c.ondblclick = () => ride?.forward();
+  $('rideBox').addEventListener('wheel', e => { if (ride && document.fullscreenElement) { e.preventDefault(); ride.near(Math.exp(-e.deltaY * .0012)); } }, { passive: false });
+  addEventListener('keydown', e => { // Bild auf/ab schicken viele kleine Bluetooth-Fernbedienungen
+    if (!riding || !ride || $('rideBox').offsetParent === null && !document.fullscreenElement || e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT/.test(e.target.tagName) || $('detail').open) return;
+    if (tour && e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat) haltTour(); return; }
+    if (tour && e.key.toLowerCase() === 'm') { if (!e.repeat) muteTour(); return; }
+    const full = !!document.fullscreenElement, x = e.repeat ? .11 : .4; if (e.key === 'k' && !e.repeat) { setKino(!ride.kino); wake(); return; }
+    if (e.key === 'ArrowLeft' || full && e.key === 'PageUp') ride.turn(-x); else if (e.key === 'ArrowRight' || full && e.key === 'PageDown') ride.turn(x);
+    else if (full && e.key === 'ArrowDown') { if (!e.repeat) ride.turn(Math.PI); } else if (full && e.key === 'ArrowUp') ride.forward(); else return;
+    e.preventDefault();
+  });
+}
+$('rideView').onclick = () => { setKino(false, true); ride?.nextView(); };
+// Kinomodus: Vollbild ohne Anzeigen, die Kamera wechselt von allein. Eine Mausbewegung holt die Werte kurz zurück.
+function setKino(on, stay) {
+  if (!ride || on === ride.kino) return; if (on && !document.fullscreenElement) $('rideBox').requestFullscreen().catch(() => 0);
+  if (on || !stay) ride.kino = on; else ride.state.kino = false; $('rideBox').classList.toggle('kino', on); setBtn('rideKino', 'film', on ? 'Kino aus' : 'Kino'); if (on) toast('Kinomodus: Maus bewegen zeigt die Werte');
+}
+$('rideKino').onclick = e => { setKino(!ride?.kino); e.currentTarget.blur(); wake(); };
+$('rideFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('rideBox').requestFullscreen().catch(() => toast('Vollbild geht in diesem Browser nicht.'));
+$('tourGo').onclick = () => {
+  endFinale();
+  if (state !== 'idle') return toast('Erst das laufende Training beenden.');
+  if (tour) closeRide();
+  beepInit();
+  const from = +$('tourFrom').value, mine = tour = { s: from, timer: 0 };
+  $('tour').after($('rideBox')); $('rideEnd').hidden = $('tourPause').hidden = $('tourTon').hidden = false; showTon(); setBtn('tourPause', 'pause', 'Pause');
+  $('rideBar').hidden = true; $('hudLabel').textContent = 'Probefahrt'; $('hudClock').textContent = '×3'; $('hudRate').textContent = '26'; $('hudNext').textContent = '';
+  mine.note = 'Probefahrt: Das Boot rudert von allein';
+  openRide(() => mine.s, () => tour === mine).then(() => {
+    if (tour !== mine || !ride) return;
+    $('hudMsg').textContent = mine.note; if (from > Fluss.END && !Fluss.dream(from)) { closeRide(); return toast('Der erfundene Fluss fehlt.'); }
+    let at = performance.now();
+    mine.timer = setInterval(() => { const t = performance.now(), end = Fluss.endOf(from); if (ride.halt) { at = t; return; } mine.s = Math.min(end, mine.s + (t - at) / 1000 * 26 / 60 * 5 * 3); at = t; ride.set({ s: mine.s, rate: mine.s < end ? 26 : 0, boost: 3, done: mine.s - from }); $('hudNext').textContent = ride.next(); $('hudMsg').textContent = ride.loading ? 'Landschaft lädt …' : mine.s >= end ? 'Ziel erreicht' : mine.note; soundSpeed(); }, 200);
+  });
+};
+$('rideEnd').onclick = closeRide;
+function haltTour() { // Probefahrt anhalten: das Bild bleibt stehen, umschauen geht weiter
+  if (!tour?.timer || !ride) return; const on = ride.halt = !ride.halt;
+  setBtn('tourPause', on ? 'play' : 'pause', on ? 'Weiter' : 'Pause'); $('hudMsg').textContent = on ? 'Pause' : tour.note; if (on) klang?.speed(0); else soundSpeed();
+}
+$('tourPause').onclick = haltTour; $('tourTon').onclick = e => { muteTour(); e.currentTarget.blur(); };
+
+/* ---------- Aussehen der Figur ---------- */
+const HAAR = { frau: [['h_zopf', 'Zopf'], ['h_flechte', 'geflochten'], ['h_lang', 'lang'], ['h_bob', 'Bob'], ['h_kurz', 'kurz']] };
+const LOOKS = [
+  ['figur', 'Figur', [['frau', 'Frau'], ['mann', 'Mann']]],
+  ['alter', 'Alter', [[.1, 'jung'], [.6, 'um die 30'], [1, 'um die 45'], [1.7, 'älter']]], ['statur', 'Statur', [[-.8, 'schlank'], [0, 'normal'], [.45, 'kräftig'], [.95, 'sehr kräftig']]], ['muskeln', 'Muskeln', [[.1, 'wenig'], [.45, 'normal'], [.95, 'viel']]],
+  ['haar', 'Haare', [['h_kurz', 'kurz'], ['h_seite', 'Seitenscheitel'], ['h_mittel', 'mittellang'], ['h_locken', 'Locken'], ['h_glatt', 'glatt'], ['h_lang', 'lang'], ['h_zopf', 'Zopf'], ['keine', 'Glatze']]],
+  ['haarfarbe', 'Haarfarbe', [['#1c1512', 'schwarz'], ['#33221a', 'dunkelbraun'], ['#4a3222', 'braun'], ['#7a5636', 'hellbraun'], ['#c79f63', 'blond'], ['#b58d57', 'dunkelblond'], ['#8a3f1e', 'rot'], ['#8d8a86', 'grau'], ['#d8d5cf', 'weiß']]],
+  ['bart', 'Bart', [[0, 'keiner'], [1, 'Dreitagebart'], [2, 'Vollbart']]], ['brille', 'Brille', [[0, 'keine'], [1, 'Brille'], [2, 'Sonnenbrille']]], ['muetze', 'Kappe', [[0, 'keine'], [1, 'ja']]],
+  ['augen', 'Augen', [['augen_blau', 'blau'], ['augen_braun', 'braun'], ['augen_gruen', 'grün'], ['augen_grau', 'grau']]], ['haut', 'Haut', [['#ffffff', 'hell'], ['#f0d3bb', 'leicht gebräunt'], ['#d6ab88', 'gebräunt'], ['#94694c', 'dunkel']]],
+  ['trikot', 'Trikot'], ['streifen', 'Streifen'], ['hose', 'Hose'], ['muetzenfarbe', 'Kappenfarbe']];
+const look = { figur: 'frau', alter: 1, statur: 0, muskeln: .45, haar: 'h_kurz', haarfarbe: '#4a3222', bart: 1, augen: 'augen_blau', haut: '#ffffff', trikot: '#1f5f86', streifen: '#f3efe4', hose: '#16202a', brille: 0, muetze: 0, muetzenfarbe: '#f3efe4', ...load('look', {}) };
+if ((load('look', {}).stand || 0) < 2) Object.assign(look, { stand: 2, figur: 'frau', haar: 'h_zopf', haarfarbe: '#c79f63', alter: .1, muskeln: .45, statur: 0, muetze: 0, brille: 0 }); // Umstellung auf die blonde Ruderin
+HAAR.mann = LOOKS.find(l => l[0] === 'haar')[2];
+function fitLook() { const h = HAAR[look.figur]; if (!h.some(o => o[0] === look.haar)) look.haar = h[0][0]; for (const l of $('lookFields').children) { const k = l.dataset.key; if (k === 'bart') l.hidden = look.figur === 'frau'; if (k === 'haar') { l.lastChild.replaceChildren(...h.map(([v, t]) => new Option(t, v))); l.lastChild.value = look.haar; } } }
+$('lookFields').append(...LOOKS.map(([key, name, opts]) => {
+  const e = opts ? el('select', {}) : el('input', { type: 'color' }); if (opts) e.append(...opts.map(([v, t]) => new Option(t, v))); e.value = look[key];
+  e.onchange = () => { look[key] = typeof look[key] === 'number' ? +e.value : e.value; if (key === 'figur') fitLook(); store('look', look); ride?.look(look); mirrorMe?.dress(); };
+  const l = el('label', {}); l.dataset.key = key; l.append(name, e); return l;
+}));
+fitLook();
+let mirrorMe = null;
+async function openMirror() { // Vorschau: Figur im Boot, mit der Maus drehbar
+  try { await loadFigure(); } catch (err) { console.warn(err); return toast('Die Vorschau lässt sich in diesem Browser nicht anzeigen.'); }
+  if (mirrorMe) return mirrorMe.run();
+  const c = $('lookView'), r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true }), s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .05, 30), sun = new THREE.DirectionalLight(0xfff2e0, 2.6);
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); sun.position.set(1.5, 2.5, 2.5); s.add(sun, new THREE.HemisphereLight(0xe4eef5, 0x8a8a78, 2.2));
+  let me = null, turn = .5, drag = null, active = false;
+  const dress = () => { if (me) { s.remove(me.root); me.dispose(); } me = Boot.make({ hull: 0xf6f3ea, band: 0xb5372a, blade: 0xf6f3ea, tip: 0xb5372a, grip: 0x2b6fa3 }, look); me.pose(.4); s.add(me.root); }; let lt = 0;
+  const frame = () => {
+    if (!$('lookBox').open || $('journey').hidden) { active = false; return; }
+    requestAnimationFrame(frame); const w = c.clientWidth, h = c.clientHeight; if (!w) return; const v = r.getSize(new THREE.Vector2()); if (v.x !== w || v.y !== h) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    { const n = performance.now(); me.live(Math.min(.1, (n - lt) / 1000)); lt = n; me.pose(.4); } if (!drag) turn += .0025; cam.position.set(Math.sin(turn) * 2.3, 1.15, Math.cos(turn) * 2.3 - .2); cam.lookAt(0, .72, -.2); r.render(s, cam);
+  };
+  c.onpointerdown = e => { drag = e.clientX; c.setPointerCapture(e.pointerId); }; c.onpointermove = e => { if (drag !== null) { turn -= (e.clientX - drag) * .01; drag = e.clientX; } }; c.onpointerup = c.onpointercancel = () => { drag = null; };
+  mirrorMe = { dress, run() { if (!active) { active = true; frame(); } } }; dress(); mirrorMe.run();
+}
+$('lookBox').ontoggle = () => { if ($('lookBox').open) openMirror(); };
+
+/* ---------- Taktgeber ---------- */
+// Ein Zug: ein Drittel Durchzug (nach rechts), zwei Drittel Vorrollen (zurück).
+let beat = null;
+const beatActive = () => state === 'run' && session.target && (!session.iv || session.iv.working);
+function runBeat() {
+  if (!beatActive()) { beat = null; return; }
+  const t = performance.now(), period = 60000 / session.target;
+  beat ??= { t0: t, next: 0 };
+  while (beat.t0 + beat.next * period < t + 600) {
+    const at = beat.t0 + beat.next * period;
+    if (settings.tick === 'on' && audio && at >= t - 50) {
+      const a = audio.currentTime + Math.max(0, at - t) / 1000;
+      tone(1000, a, .07, .35); tone(600, a + period / 3000, .05, .15);
+    }
+    beat.next++;
+  }
+}
+function animate() {
+  if (state === 'idle') return;
+  if (beat && beatActive()) {
+    const f = (performance.now() - beat.t0) / (60000 / session.target) % 1, x = f < 1 / 3 ? f * 3 : 1 - (f - 1 / 3) * 1.5;
+    $('beatDot').style.left = `calc(${x} * (100% - 60px))`;
+  }
+  requestAnimationFrame(animate);
+}
+
+/* ---------- Geisterrennen ---------- */
+const STEP = 5, M_PER_STROKE = 5; // Kurven alle 5 Sekunden; das Q1S rechnet 5 m pro Schlag
+function strokesAt(w, t) {
+  if (t >= w.time) return w.strokes;
+  const s = w.track?.s;
+  if (!s?.length) return w.strokes * t / w.time;
+  const i = Math.floor(t / STEP), a = i ? s[Math.min(i, s.length) - 1] : 0;
+  const from = Math.min(i, s.length) * STEP, to = i < s.length ? from + STEP : w.time, b = i < s.length ? s[i] : w.strokes;
+  return a + (b - a) * (to > from ? (t - from) / (to - from) : 1);
+}
+const lead = () => Math.round((session.strokes - strokesAt(session.ghost, session.time)) * M_PER_STROKE);
+const leadText = m => m > 0 ? num(m) + ' m vorne' : m < 0 ? num(-m) + ' m hinten' : 'gleichauf';
+const when = w => new Date(w.date).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+function fillGhosts() {
+  const old = $('ghost').value;
+  $('ghost').replaceChildren(new Option('kein Gegner', ''), ...workouts.filter(w => w.time >= 30).slice(0, 100).map(w => new Option(when(w) + ', ' + mmss(w.time) + ', Ø ' + num(avgRate(w), 1) + ' pro Minute', w.id)));
+  $('ghost').value = old;
+  if ($('ghost').selectedIndex < 0) $('ghost').value = '';
+}
+
+/* ---------- Training ---------- */
+const COUNTERS = ['strokes', 'dist', 'kcal', 'time'], PER_SEC = { strokes: 1.2, dist: 6, kcal: 1, time: 1.5 };
+const last = {}, lastAt = {}, now = { rate: 0, pace: 0, power: 0 };
+let session = null, state = 'idle', lastPacket = 0, lastTick = 0, lastDraft = 0, earlyDist = 0, strokeAt = 0;
+// Das Gerät meldet die Schlagzahl nach dem letzten Zug noch einige Sekunden weiter. Es zählt nur, ob wirklich Schläge kommen.
+const pulling = () => state === 'run' && now.rate > 0 && Date.now() - strokeAt < Math.max(2500, 60000 / now.rate * 1.4 + 700);
+
+function onData(v) {
+  lastPacket = Date.now();
+  for (const k of ['rate', 'pace', 'power']) if (k in v) now[k] = v[k];
+  const delta = {};
+  for (const k of COUNTERS) if (k in v) {
+    // Das Gerät zählt über Trainings hinweg weiter; kleinerer Wert heißt, es wurde zurückgesetzt.
+    // Mehr, als in der vergangenen Zeit möglich ist, ist ein Zählfehler des Geräts und zählt nicht.
+    const d = v[k] >= last[k] ? v[k] - last[k] : v[k], sec = (lastPacket - lastAt[k]) / 1000 * (Number(demo) || 1);
+    delta[k] = k in last && d <= PER_SEC[k] * (sec + 3) ? d : 0;
+    last[k] = v[k]; lastAt[k] = lastPacket;
+  }
+  if (delta.strokes > 0) strokeAt = Date.now();
+  // Die Strecke des ersten Schlags kommt ein Paket vor dem Schlag selbst.
+  if (state === 'ready' && 'dist' in delta) earlyDist = delta.dist;
+  if (state === 'ready' && delta.strokes > 0 && !session.rc) {
+    session.dist = earlyDist;
+    state = 'run'; lastTick = Date.now(); session.date = new Date().toISOString(); beep(880);
+    if (session.iv) say('Los. ' + ivSay(session)); else say('Los geht’s');
+  }
+  if (state === 'run') {
+    for (const k in delta) session[k] += delta[k];
+    if ('time' in delta) sample();
+    follow();
+  }
+  if (state !== 'idle') { checkGoal(); render(); }
+}
+
+function sample() {
+  const t = session.track;
+  while (session.time >= (t.s.length + 1) * STEP) { t.s.push(session.strokes); t.r.push(now.rate); t.h.push(pulse()); }
+}
+
+// Ansagen, Rennergebnis und Reise-Stationen
+function follow() {
+  const s = session;
+  if (s.ghost && !s.race && s.time >= s.ghost.time) {
+    const m = lead();
+    s.race = m > 0 ? 'won' : m < 0 ? 'lost' : 'tie';
+    s.raceLead = m;
+    const t = m > 0 ? 'Gewonnen! Du bist ' + leadText(m) + '.' : m < 0 ? 'Dein Gegner war schneller. Du bist ' + leadText(m) + '.' : 'Unentschieden!';
+    toast(t); say(t.replace(' m ', ' Meter ')); beep(m > 0 ? 1320 : 440);
+  }
+  const st = STATIONS[s.station];
+  if (st && s.baseDist + s.dist >= st.km * 1000) { s.station++; toast('Angekommen: ' + st.name); say('Du bist in ' + st.name + ' angekommen'); }
+  if (s.rc) return; // im Rennen spricht raceTick
+  const mile = Math.floor(s.strokes * M_PER_STROKE / 500);
+  if (mile > (s.mile ?? 0)) { s.mile = mile; toast(num(mile * 500) + ' m geschafft!'); say(mile * 500 + ' Meter geschafft! ' + pick(['Weiter so!', 'Klasse!', 'Stark!']), false); }
+  const every = Number(settings.voice) * 60, left = s.mode === 'time' ? s.goal - s.time : Infinity;
+  if (!s.lastMinute && left <= 60 && s.goal > 120) { s.lastMinute = true; s.spoken = Math.floor(s.time / (every || 60)); say('Nur noch eine Minute. Gleich hast du es geschafft!'); }
+  else if (every && !s.iv && left > 0 && Math.floor(s.time / every) > s.spoken) {
+    s.spoken = Math.floor(s.time / every);
+    const done = minutes(Math.floor(s.time / 60)), parts = [done[0].toUpperCase() + done.slice(1) + ' geschafft'];
+    if (now.rate) parts.push('Du ruderst ' + Math.round(now.rate) + ' Schläge pro Minute');
+    if (pulse()) parts.push('Dein Puls liegt bei ' + pulse());
+    if (s.ghost && !s.race) parts.push('Du bist ' + leadText(lead()).replace(' m ', ' Meter '));
+    if (left > 60 && left < Infinity) parts.push('Noch ' + minutes(Math.round(left / 60)));
+    parts.push(pick(['Weiter so!', 'Sieht richtig gut aus!', 'Schön gleichmäßig bleiben.', 'Stark!']));
+    say(parts.join('. '), false);
+  }
+}
+
+function checkGoal() {
+  if (state !== 'run') return;
+  if (session.mode === 'time' && session.time >= session.goal || session.mode === 'dist' && session.dist >= session.goal) { if (session.rc) session.rc.end = session.rc.t + (Date.now() - lastTick) / 1000; finish(true); }
+}
+
+setInterval(() => {
+  if (finale) finaleTick();
+  if (state === 'idle') return;
+  const t = Date.now();
+  if (session.rc) raceTick((t - lastTick) / 1000);
+  if (state === 'run') {
+    if (session.kind) kindTick((t - lastTick) / 1000);
+    const iv = session.iv;
+    if (iv && connected) { // ohne Verbindung bleibt die Intervalluhr stehen
+      iv.left -= (t - lastTick) / 1000;
+      if (iv.left <= 0) {
+        const last = iv.round === iv.rounds, done = () => finish(session.time >= iv.row * .5); // geschafft nur, wenn auch wirklich gerudert wurde
+        if (session.kind === 'test') { const q = session.probe ??= { sum: 0, sec: 0, end: 0 }; if (iv.working) { q.done = true; q.strokes = session.strokes; } else { q.last = pulse(); return done(); } }
+        else if (iv.working && last) return done();
+        iv.past += iv.working ? iv.work : iv.rest; if (!iv.working) { iv.round++; ivStep(); }
+        iv.working = !iv.working;
+        iv.left += iv.working ? iv.work : iv.rest;
+        beep(iv.working ? 880 : 440);
+        say(iv.working ? 'Rudern. ' + ivSay(session) : session.kind === 'test' ? 'Aufhören. Bleib eine Minute ruhig sitzen, ich messe, wie schnell dein Puls fällt.' : 'Pause. ' + secText(iv.rest));
+      }
+    }
+    if (t - lastDraft > 5000) { lastDraft = t; store('draft', { ...record(), plan: session.plan }); }
+  }
+  lastTick = t;
+  runBeat();
+  render();
+}, 250);
+
+function record() {
+  const s = session, h = s.track.h.filter(Boolean), r = { track: s.track };
+  for (const k of ['id', 'date', 'mode', 'label', 'level', 'strokes', 'dist', 'kcal', 'time']) r[k] = s[k];
+  if (h.length) { r.hrAvg = Math.round(h.reduce((a, b) => a + b, 0) / h.length); r.hrMax = Math.max(...h); }
+  if (s.race) r.race = s.race;
+  if (s.kind) r.kind = s.kind; if (s.kind === 'hr' && s.hrAll >= 30) r.hrIn = Math.round((s.hrIn ?? 0) / s.hrAll * 100); if (s.kind === 'test') { const t = testResult(s); if (t) r.test = t; }
+  return r;
+}
+
+// Startet sofort. Ist das Rudergerät noch nicht verbunden, kommt zuerst die Geräteauswahl.
+// over: Vorgaben nur für dieses Training (Übersicht), die gespeicherten Einstellungen bleiben unberührt.
+async function go(over, unit = null) {
+  endFinale();
+  if (state !== 'idle') return show('train');
+  if (connBusy) return toast('Das Rudergerät wird gerade verbunden. Einen Moment noch.');
+  { if (!over) readSettings(); const t = modeMissing(over ? over.mode : settings.mode); if (t) return toast(t); }
+  beepInit();
+  if (!connected) { await $('connect').onclick(); if (!connected || state !== 'idle') return; }
+  start(over, unit);
+}
+function start(over, unit) {
+  readSettings(); fillSettings();
+  const cfg = { ...settings, ...over }, kind = KINDS[cfg.mode] ? cfg.mode : '', mode = KINDS[kind] ?? cfg.mode;
+  if ($('doneBox').open) $('doneBox').close();
+  session = { id: Date.now(), date: new Date().toISOString(), mode, level: settings.level, strokes: 0, dist: 0, kcal: 0, time: 0, label: 'Frei',
+    track: { s: [], r: [], h: [] }, target: kind === 'hr' ? 0 : kind === 'test' ? +cfg.testRate : +cfg.target || 0, ghost: over || kind ? null : workouts.find(w => String(w.id) === $('ghost').value) ?? null,
+    plan: over ? unit : planIndex, baseDist: totalDist(), spoken: 0, river: cfg.river };
+  session.easy = !!(session.plan !== null && BASE[session.plan]?.easy);
+  session.station = STATIONS.findIndex(x => x.km * 1000 > session.baseDist);
+  if (mode === 'time') { session.goal = cfg.goalMin * 60; session.label = count(cfg.goalMin, 'Minute', 'Minuten'); }
+  if (kind) session.kind = kind; if (kind === 'hr') { session.hrZone = +cfg.hrZone; session.label += ' Puls ' + HRGOAL[session.hrZone][0]; }
+  if (mode === 'dist') { session.goal = cfg.goalM; session.label = num(cfg.goalM) + ' m'; }
+  if (cfg.race) { session.label = 'Rennen ' + num(cfg.goalM) + ' m'; session.rc = { o: cfg.race, goal: cfg.goalM, field: raceField(cfg.race), t: 0, wait: 0, left: 6, p: [], said: 0, place: 0 }; lastTick = Date.now(); }
+  $('live').classList.toggle('racing', !!session.rc);
+  if (mode === 'interval') {
+    const steps = kind === 'pyramid' ? pyrSteps(cfg.pyr) : kind === 'test' ? [{ work: TEST_WORK, rest: TEST_REST }] : null; if (kind === 'pyramid' && !session.target) session.autoBeat = true;
+    session.iv = { round: 1, rounds: steps?.length ?? cfg.rounds, work: cfg.work, rest: cfg.rest, working: true, steps, past: 0 }; ivStep(); const iv = session.iv; iv.left = iv.work;
+    iv.all = steps ? stepSum(steps) : cfg.rounds * (cfg.work + cfg.rest) - cfg.rest; iv.row = steps ? steps.reduce((a, x) => a + x.work, 0) : cfg.rounds * cfg.work;
+    session.label = kind === 'pyramid' ? 'Pyramide ' + PYR[cfg.pyr].join('-') : kind === 'test' ? 'Leistungstest Takt ' + session.target : cfg.rounds + ' × ' + cfg.work + '/' + cfg.rest + ' s';
+  }
+  state = 'ready'; earlyDist = 0; beat = null;
+  beepInit(); keepAwake();
+  say(session.rc ? 'Auf die Plätze. Beim hohen Ton geht es los.' : 'Bereit. Es geht los mit deinem ersten Schlag.');
+  $('setup').hidden = true; $('live').hidden = false;
+  renderRace(); $('coach').hidden = !session.target; $('race').hidden = !session.ghost;
+  $('live').classList.toggle('extras', !!(session.target || session.ghost));
+  $('coachTarget').textContent = 'Takt: ' + session.target + ' pro Minute';
+  if (tour) closeRide();
+  if (settings.ride === 'on') { const mine = session; $('phase').after($('rideBox')); openRide(ridePos, () => session === mine); }
+  if (session.ghost) $('raceLabel').textContent = 'Gegen ' + when(session.ghost);
+  show('train');
+  render();
+  requestAnimationFrame(animate);
+}
+
+function finish(goalReached) {
+  const r = record(), rc = session.rc, plan = session.plan !== null && (goalReached || unitFits(r, session.plan)) ? session.plan : session.plan ?? (rc ? null : unitFor(r)), ticked = plan !== null && (goalReached || unitFits(r, plan)), res = rc && r.strokes ? endRace(r, session, goalReached) : null;
+  state = 'idle'; session = null; beat = null; renderRace(); $('live').classList.remove('racing');
+  const party = !!res && riding && ride && !ride.loading; if (party) startFinale(res, rc); else if (riding) closeRide();
+  store('draft', null); if (res) cheer(res.place < 4);
+  if (!party) { $('setup').hidden = false; $('live').hidden = true; }
+  wakeLock?.release().catch(() => {}); wakeLock = null;
+  if (!r.strokes) { if ('speechSynthesis' in window) speechSynthesis.cancel(); return toast('Nichts gespeichert, es gab keinen Schlag.'); }
+  const msg = [(goalReached ? 'Ziel erreicht! ' : '') + 'Gespeichert: ' + mmss(r.time) + ', ' + num(r.strokes) + ' Schläge'];
+  const talk = [(goalReached ? 'Ziel erreicht, klasse! ' : 'Training beendet, gut gemacht! ') + 'Du hast ' + (r.time < 60 ? r.time + ' Sekunden' : minutes(Math.round(r.time / 60))) + ' gerudert, mit ' + r.strokes + ' Schlägen'];
+  if (ticked) { planDone[plan] = r.id; store('plan', planDone); msg.push('Im Trainingsplan abgehakt: ' + planSpot(plan)); }
+  planIndex = null; if (!rc) learnFit(r, plan, goalReached || ticked);
+  const saved = addWorkouts([r]);
+  const fresh = updateBadges();
+  if (fresh.length) { msg.push('Neues Abzeichen: ' + fresh.join(', ')); talk.push('Neues Abzeichen: ' + fresh.join(', ')); }
+  if (res) talk.unshift(res.place === 1 ? 'Gewonnen!' : 'Platz ' + res.place, ...res.notes);
+  if (party) { finale.talk = talk.join('. '); finale.msg = saved ? msg.join('. ') : ''; say('Im Ziel!'); beep(1320); return show('train'); }
+  const ask = !res && r.time >= 60; if (r.test?.hr) talk.push('Dein Puls im Test: ' + r.test.hr); if (saved && !ask) toast(msg.join('. ')); if (!saved) toast('Achtung: Das Training konnte nicht gespeichert werden.');
+  say(talk.join('. '));
+  beep(goalReached ? 1320 : 660);
+  show(rc ? 'regatta' : 'history'); if (res) showResult(res); else if (ask) showDone(r, msg);
+}
+
+function render() {
+  const s = session;
+  if (!s) return;
+  const fresh = connected && Date.now() - lastPacket < 3000, iv = s.iv;
+  $('live').classList.toggle('rest', !!iv && !iv.working);
+  $('phase').textContent = !connected ? 'Keine Verbindung zum Rudergerät'
+    : state === 'ready' ? s.rc ? 'Startaufstellung' : 'Bereit. Es geht los mit deinem ersten Schlag.'
+    : s.rc ? raceText(s)
+    : state === 'pause' ? 'Pause'
+    : iv ? s.kind === 'test' ? iv.working ? 'Leistungstest, gleichmäßig im Takt bleiben' : 'Ruhig sitzen bleiben' : (iv.working ? 'Rudern' : 'Ausruhen') + ', ' + ivName(iv) + ' ' + iv.round + ' von ' + iv.rounds : s.label === 'Frei' ? 'Frei rudern' : 'Ziel: ' + s.label;
+  $('clockLabel').textContent = iv ? (iv.working ? 'Noch rudern' : 'Noch Pause') : s.mode === 'time' ? 'Restzeit' : 'Zeit';
+  $('vClock').textContent = mmss(iv ? Math.ceil(iv.left) : s.mode === 'time' ? s.goal - s.time : s.rc ? s.rc.t : s.time);
+  $('vClock').classList.toggle('long', $('vClock').textContent.length > 5);
+  $('distLabel').textContent = s.mode === 'dist' ? 'Noch (m)' : 'Strecke (m)';
+  $('vDist').textContent = num(s.mode === 'dist' ? Math.max(0, s.goal - s.dist) : s.dist);
+  $('vRate').textContent = fresh && now.rate ? num(now.rate, 1) : '–';
+  $('vPace').textContent = fresh && now.pace ? mmss(now.pace) : '–';
+  $('vPower').textContent = fresh && now.power ? num(now.power) : '–';
+  $('vStrokes').textContent = num(s.strokes);
+  $('vKcal').textContent = num(s.kcal);
+  $('hrTile').hidden = !hrOn;
+  $('vHr').textContent = pulse() || '–'; $('hrZone').textContent = zone(pulse()); renderPulseBar();
+  if (s.target) {
+    const d = fresh && now.rate ? now.rate - s.target : null, active = beatActive();
+    $('coach').classList.toggle('good', active && d !== null && Math.abs(d) <= 1.5);
+    $('coachMsg').textContent = iv && !iv.working ? 'Ausruhen' : d === null ? '' : Math.abs(d) <= 1.5 ? 'Im Takt' : d < 0 ? 'Etwas schneller' : 'Etwas langsamer';
+  }
+  if (s.ghost) {
+    const m = s.race ? s.raceLead : lead(), x = clamp(m * .4, -40, 40) / 2;
+    $('raceMsg').textContent = s.race ? 'Im Ziel: ' + leadText(m) : leadText(m);
+    $('boatMe').style.left = 50 + x + '%'; $('boatGhost').style.left = 50 - x + '%';
+  }
+  renderRace(); if (riding) renderRide(fresh);
+  const st = STATIONS[s.station];
+  $('journeyLine').textContent = st ? 'Reise: noch ' + num((st.km * 1000 - s.baseDist - s.dist) / 1000, 1) + ' km bis ' + st.name : '';
+  $('pause').textContent = state === 'pause' ? 'Weiter' : 'Pause';
+  $('pause').disabled = $('ridePause').disabled = state === 'ready'; setBtn('ridePause', state === 'pause' ? 'play' : 'pause', $('pause').textContent); setBtn('rideFinish', 'stop', state === 'ready' ? 'Abbrechen' : 'Beenden'); if (state !== 'run' && $('rideBox').classList.contains('quiet')) wake();
+  if (state === 'run' && !wasRun) wake(); wasRun = state === 'run';
+  const part = iv ? (iv.past + (iv.working ? iv.work : iv.rest) - iv.left) / iv.all : s.mode === 'time' ? s.time / s.goal : s.mode === 'dist' ? s.dist / s.goal : null;
+  $('rideBar').hidden = part === null; if (part !== null) $('rideBar').firstChild.style.width = clamp(part, 0, 1) * 100 + '%';
+  $('finish').textContent = state === 'ready' ? 'Abbrechen' : 'Beenden und speichern';
+}
+$('start').onclick = () => go();
+$('finish').onclick = () => finish(false);
+$('pause').onclick = () => { state = state === 'pause' ? 'run' : 'pause'; lastTick = Date.now(); render(); };
+addEventListener('beforeunload', e => { if (state === 'run' || state === 'pause') { store('draft', { ...record(), plan: session.plan }); e.preventDefault(); } });
+
+/* ---------- Rennen ---------- */
+// Der Computer rudert in Metern pro Schlag wie das Q1S (5 m), damit zählt allein die Schlagzahl. Regattastrecke: Waldbogen, ohne Brücken und Schleusen.
+const RDIST = [500, 1000, 2000], RSTART = 34200, CREWS = ['Forelle', 'Enzian', 'Libelle', 'Eisvogel'], RPOINTS = [10, 7, 5, 3, 1], RADJ = { 500: 1.5, 1000: 0, 2000: -1 };
+const RLEVELS = [['Leicht', 20], ['Mittel', 24], ['Schwer', 28]], LEAGUES = [['Dorfliga', 19], ['Kreisliga', 21.5], ['Landesliga', 24], ['Bundesliga', 26.5], ['Weltklasse', 29.5]];
+let races = load('races', []); // jüngstes zuerst: { id, dist, t, place, of, kind, lv, p }
+const mix4 = () => [1.6, .5, -.6, -1.8].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+const newLeague = lv => ({ lv, round: 0, pts: [0, 0, 0, 0, 0], str: mix4(), top: Math.max(lv, league?.top ?? 0) }); // pts: ich zuerst, dann die vier Boote
+const leagueOk = l => l && LEAGUES[l.lv] && [0, 1, 2].includes(l.round) && l.pts?.length === 5 && l.str?.length === 4 && [...l.pts, ...l.str].every(Number.isFinite);
+let league = null; league = leagueOk(load('league', null)) ? load('league', null) : newLeague(0);
+const raceBest = d => races.filter(r => r.dist === d).reduce((a, r) => !a || r.t < a.t ? r : a, null);
+const rtime = t => { t = Math.round(t * 10) / 10; return Math.floor(t / 60) + ':' + (t % 60).toFixed(1).padStart(4, '0').replace('.', ','); };
+function makeRival(i, rate, goal) {
+  const v = rate * M_PER_STROKE / 60, a = .8 + Math.random() * .8, ph = Math.random() * 6.28, w = 2 * Math.PI / 60, at = t => v * (t - 1.5 * (1 - Math.exp(-t / 1.5)) + a * (Math.sin(w * t + ph) - Math.sin(ph)));
+  let lo = 0, hi = goal / v * 2 + 30; for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; at(m) < goal ? lo = m : hi = m; }
+  return { i, name: CREWS[i], rate, v, at: t => Math.max(0, at(t)), T: hi };
+}
+function bestRival(b, goal) { const v = goal / b.t, p = [0, ...b.p]; return { i: 'best', name: 'Deine Bestzeit', rate: v * 60 / M_PER_STROKE, v, T: b.t, at: t => { const k = Math.floor(t / 5), f = i => i < p.length ? p[i] : goal, end = Math.min(b.t, (k + 1) * 5); return k >= p.length ? goal : f(k) + (f(k + 1) - f(k)) * clamp((t - k * 5) / Math.max(.1, end - k * 5), 0, 1); } }; }
+function raceField(o) {
+  if (o.kind === 'best') return [bestRival(raceBest(o.dist), o.dist)];
+  const base = (o.kind === 'league' ? LEAGUES[o.lv][1] : RLEVELS[o.lv][1]) + RADJ[o.dist], str = o.kind === 'league' ? league.str : mix4();
+  return CREWS.map((n, i) => makeRival(i, base + str[i] + (Math.random() - .5) * 1.2, o.dist));
+}
+function goRace(o) { go({ mode: 'dist', goalM: o.dist, target: '', river: 'neckar', race: o }); }
+const distOf = (q, rc) => rc.t >= q.T ? rc.goal : Math.min(rc.goal, q.at(rc.t));
+function standings(s) { // Reihenfolge jetzt; wer im Ziel ist, steht nach Zeit vorn
+  const rc = s.rc, me = Math.min(rc.goal, s.dist);
+  return [{ me: true, name: 'Du', d: me, T: rc.end ?? Infinity }, ...rc.field.map(q => ({ name: q.name, d: distOf(q, rc), T: q.T }))].map(x => ({ ...x, in: rc.t >= x.T })).sort((a, b) => a.in && b.in ? a.T - b.T : a.in ? -1 : b.in ? 1 : b.d - a.d || (a.me ? -1 : 1));
+}
+function raceTick(dt) { // läuft viermal pro Sekunde
+  const s = session, rc = s.rc;
+  if (state === 'ready') {
+    rc.wait += dt; if (!connected || riding && (!ride || ride.loading) && rc.wait < 25) return;
+    if (riding && ride && !rc.course) { rc.course = true; ride.course(RSTART, RSTART + rc.goal); }
+    const was = Math.ceil(rc.left); rc.left -= dt; const n = Math.ceil(rc.left);
+    if (rc.left <= 0) { state = 'run'; s.date = new Date().toISOString(); beep(1175); say('Los!'); return; }
+    if (n !== was && n <= 3) beep(587); return;
+  }
+  if (state !== 'run' || !connected) return; // ohne Verbindung steht auch die Rennuhr
+  rc.t += dt; while (rc.t >= (rc.p.length + 1) * 5) rc.p.push(Math.round(s.dist));
+  const list = standings(s), place = list.findIndex(x => x.me) + 1, rest = rc.goal - s.dist;
+  if (!rc.sprint && rest <= (rc.goal > 500 ? 200 : 100)) { rc.sprint = true; rc.said = rc.t; say('Noch ' + Math.round(rest / 10) * 10 + ' Meter. Endspurt!'); }
+  else if (rc.t > 15 && place !== rc.place && rc.t - rc.said > 15) { rc.place = place; rc.said = rc.t; say('Platz ' + place, false); }
+}
+function raceText(s) {
+  const l = standings(s), i = l.findIndex(x => x.me), near = l[i ? i - 1 : 1], m = Math.round(Math.abs(near.d - l[i].d));
+  return 'Platz ' + (i + 1) + ' von ' + l.length + (near.in ? '' : ', ' + m + ' m ' + (i ? 'hinter ' : 'vor ') + near.name.replace('Deine', 'deiner'));
+}
+function renderRace() { // Tafel und Countdown in der Fahrt
+  const s = session, rc = s?.rc, box = $('hudBoard'), n = rc && state === 'ready' ? Math.ceil(rc.left) : 0;
+  box.hidden = !rc; $('hudCount').hidden = !(rc && state === 'ready' && (!riding || ride && !ride.loading)); if (!rc) return;
+  $('hudCount').textContent = n > 3 ? 'Auf die Plätze' : n;
+  const l = standings(s), me = l.find(x => x.me);
+  box.replaceChildren(...l.flatMap((x, i) => { const c = x.me ? 'me' : ''; return [el('span', { className: c, textContent: i + 1 }), el('span', { className: c, textContent: x.name }), el('b', { className: c, textContent: x.in ? rtime(x.T) : x.me ? '' : (x.d >= me.d ? '+' : '−') + Math.abs(Math.round(x.d - me.d)) + ' m' })]; }));
+}
+function endRace(r, s, reached) { // liefert das Ergebnis und schreibt Bestzeit und Liga fort
+  const rc = s.rc, o = rc.o; r.regatta = true; if (!reached) { r.label += ', abgebrochen'; return null; }
+  const before = raceBest(o.dist), list = [{ me: true, name: 'Du', T: rc.end }, ...rc.field].sort((a, b) => a.T - b.T), place = list.findIndex(x => x.me) + 1; r.label += ', Platz ' + place;
+  const res = { o, list, place, best: !before || rc.end < before.t, before, notes: [] };
+  races.unshift({ id: r.id, dist: o.dist, t: Math.round(rc.end * 10) / 10, place, of: list.length, kind: o.kind, lv: o.lv ?? 0, p: rc.p }); store('races', races);
+  if (res.best) res.notes.push(before ? 'Neue Bestzeit! ' + rtime(before.t - rc.end).replace(/^0:0?/, '') + ' Sekunden schneller als vorher.' : 'Deine erste Zeit über ' + num(o.dist) + ' m.');
+  if (o.kind === 'league') {
+    list.forEach((x, i) => { x.pts = RPOINTS[i]; league.pts[x.me ? 0 : x.i + 1] += RPOINTS[i]; }); league.round++;
+    res.table = league.pts.map((p, i) => ({ me: !i, name: i ? CREWS[i - 1] : 'Du', p, last: list.findIndex(x => i ? x.i === i - 1 : x.me) })).sort((a, b) => b.p - a.p || a.last - b.last);
+    if (league.round === 3) {
+      const rank = res.table.findIndex(x => x.me) + 1, lv = league.lv, to = rank <= 2 ? Math.min(LEAGUES.length - 1, lv + 1) : rank === 5 ? Math.max(0, lv - 1) : lv;
+      res.season = rank; res.notes.push('Saison beendet, Platz ' + rank + ' in der Tabelle. ' + (to > lv ? 'Aufstieg in die ' + LEAGUES[to][0] + '!' : to < lv ? 'Abstieg in die ' + LEAGUES[to][0] + '.' : lv === LEAGUES.length - 1 && rank === 1 ? 'Du bist Meister der höchsten Liga!' : 'Du bleibst in der ' + LEAGUES[lv][0] + '.'));
+      league = newLeague(to);
+    } store('league', league);
+  }
+  return res;
+}
+/* Zieleinlauf: Boot rollt aus, Kamera kreist, Jubel. Danach kommt die Ergebnistafel über das Bild. Gespeichert ist da schon alles. */
+let finale = null, crowd = null; const FIN_SEC = 9.5;
+async function cheer(big) { const f = finale; try { if (!audio) return; const b = await Klang.cheer(audio.sampleRate, big); if (finale !== f) return; const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = b; g.gain.value = .5 / (b.peak || 1); s.connect(g).connect(audio.destination); s.start(); crowd = { s, g }; s.onended = () => { if (crowd?.s === s) crowd = null; }; } catch { /* ohne Jubel */ } }
+function startFinale(res, rc) {
+  setKino(false, true); finale = { res, rc, t: 0, last: Date.now(), shown: false }; $('rideBox').classList.add('finale'); $('live').classList.add('finale');
+  $('finTime').textContent = rtime(rc.end); $('hudFin').hidden = false; $('hudFin').style.opacity = 1; ride.halt = false; ride.finale(res.place < 4); finaleTick();
+}
+function finaleTick() {
+  const f = finale, n = Date.now(), dt = (n - f.last) / 1000; f.last = n; f.t += dt; f.rc.t += dt;
+  ride.set({ s: RSTART + f.rc.goal + 20 * (1 - Math.exp(-f.t / 6)), rate: 0, field: f.rc.field.map(q => raceBoat(q, f.rc, true)) }); klang?.speed(1.6 * Math.exp(-f.t / 5));
+  if (f.t > 4.5) $('hudFin').style.opacity = 0; // danach freie Sicht
+  if (f.t > FIN_SEC && !f.shown) finaleBoard();
+}
+function finaleBoard() {
+  const f = finale; if (!f || f.shown) return; f.shown = true; $('hudFin').style.opacity = 0; $('finSkip').hidden = true; ride.board(); $('raceBox').classList.add('over'); showResult(f.res); say(f.talk); if (f.msg) toast(f.msg);
+}
+function endFinale() {
+  if (!finale) return; finale = null; if (crowd) { crowd.g.gain.setTargetAtTime(0, audio.currentTime, .15); crowd.s.stop(audio.currentTime + 1); }
+  $('raceBox').classList.remove('over'); if ($('raceBox').open) $('raceBox').close(); ride.finale(null); $('rideBox').classList.remove('finale'); $('live').classList.remove('finale'); $('hudFin').hidden = true; $('finSkip').hidden = false; closeRide(); $('setup').hidden = false; $('live').hidden = true;
+}
+$('finSkip').onclick = finaleBoard; $('raceBox').addEventListener('close', () => { if (finale) { endFinale(); show('regatta'); } });
+const raceRow = (...c) => el('tr', {}, ...c.map(t => el('td', { textContent: t })));
+function showResult(res) {
+  const lg = res.o.kind === 'league'; $('rTitle').textContent = res.place === 1 ? 'Gewonnen!' : 'Platz ' + res.place + ' von ' + res.list.length; $('rSub').textContent = num(res.o.dist) + ' m, ' + raceKind(res.o) + '. Dein Schnitt: ' + num(res.o.dist / M_PER_STROKE / res.list[res.place - 1].T * 60, 0) + ' Schläge pro Minute.';
+  $('rList').replaceChildren(...res.list.map((x, i) => { const t = raceRow(i + 1 + '.', x.name, rtime(x.T), i ? '+' + num(x.T - res.list[0].T, 1) + ' s' : ''); if (lg) t.append(el('td', { textContent: x.pts + ' Punkte' })); if (x.me) t.className = 'me'; return t; }));
+  $('rNotes').replaceChildren(...res.notes.map(t => el('p', { textContent: t }))); $('rTableBox').hidden = !lg;
+  if (lg) $('rTable').replaceChildren(...res.table.map((x, i) => { const t = raceRow(i + 1 + '.', x.name, x.p + ' Punkte'); if (x.me) t.className = 'me'; return t; }));
+  $('rAgain').textContent = lg ? res.season ? 'Neue Saison starten' : 'Nächstes Rennen' : 'Noch einmal'; $('rAgain').onclick = () => { $('raceBox').close(); lg ? $('leagueGo').click() : goRace(res.o); };
+  rpeRow($('rRpe'), races[0].id); $('raceBox').showModal();
+}
+const raceKind = o => o.kind === 'league' ? LEAGUES[o.lv][0] : o.kind === 'best' ? 'gegen deine Bestzeit' : 'Gegner ' + RLEVELS[o.lv][0].toLowerCase();
+const rpick = { dist: 500, foe: '0', ...load('race-pick', {}) }; if (!RDIST.includes(rpick.dist)) rpick.dist = 500; if (!['0', '1', '2', 'best'].includes(rpick.foe)) rpick.foe = '0';
+function renderRegatta() {
+  const best = raceBest(rpick.dist), foe = rpick.foe === 'best' && !best ? '0' : rpick.foe;
+  $('rDist').replaceChildren(...RDIST.map(d => { const b = el('button', { textContent: num(d) + ' m', onclick: () => { rpick.dist = d; store('race-pick', rpick); renderRegatta(); } }); b.setAttribute('aria-pressed', d === rpick.dist); return b; }));
+  $('rFoe').replaceChildren(...[...RLEVELS.map((x, i) => [String(i), x[0]]), ['best', 'Meine Bestzeit']].map(([k, t]) => { const b = el('button', { textContent: t, disabled: k === 'best' && !best, onclick: () => { rpick.foe = k; store('race-pick', rpick); renderRegatta(); } }); b.setAttribute('aria-pressed', k === foe); return b; }));
+  const rate = foe === 'best' ? 0 : RLEVELS[foe][1] + RADJ[rpick.dist], mins = r => rtime(rpick.dist / (r * M_PER_STROKE / 60)).slice(0, -2);
+  $('rInfo').textContent = foe === 'best' ? 'Deine Bestzeit: ' + rtime(best.t) + '. Das rote Boot fährt sie noch einmal genau so.' : 'Vier Gegner mit etwa ' + num(rate - 1.8, 0) + ' bis ' + num(rate + 1.6, 0) + ' Schlägen pro Minute. Der schnellste braucht ungefähr ' + mins(rate + 1.6) + ' Minuten.' + (best ? '' : ' Das Rennen gegen deine Bestzeit geht ab dem zweiten Mal.');
+  $('rStart').onclick = () => goRace(foe === 'best' ? { kind: 'best', dist: rpick.dist } : { kind: 'level', lv: +foe, dist: rpick.dist });
+  const L = LEAGUES[league.lv], d = RDIST[league.round]; $('lgName').textContent = L[0]; $('lgNext').textContent = 'Rennen ' + (league.round + 1) + ' von 3: ' + num(d) + ' m. Die Gegner rudern etwa ' + num(L[1] + RADJ[d], 0) + ' Schläge pro Minute.';
+  $('lgSteps').replaceChildren(...LEAGUES.map((x, i) => el('span', { className: i === league.lv ? 'on' : i < league.lv ? 'past' : '', textContent: x[0] })));
+  $('lgTable').replaceChildren(...league.pts.map((p, i) => ({ p, name: i ? CREWS[i - 1] : 'Du', me: !i })).sort((a, b) => b.p - a.p).map((x, i) => { const t = raceRow(i + 1 + '.', x.name, x.p + ' Punkte'); if (x.me) t.className = 'me'; return t; }));
+  $('leagueGo').onclick = () => { $('raceBox').open && $('raceBox').close(); goRace({ kind: 'league', lv: league.lv, dist: RDIST[league.round] }); };
+  const day = id => new Date(id).toLocaleDateString('de-DE');
+  $('rBests').replaceChildren(...RDIST.map(d => { const b = raceBest(d); return raceRow(num(d) + ' m', b ? rtime(b.t) : 'noch keine', b ? num(d / M_PER_STROKE / b.t * 60, 1) + ' pro Minute' : '', b ? day(b.id) : ''); }));
+  $('rLast').replaceChildren(...(races.length ? races.slice(0, 8).map(r => raceRow(day(r.id), num(r.dist) + ' m', raceKind(r), 'Platz ' + r.place + ' von ' + r.of, rtime(r.t))) : [raceRow('Noch kein Rennen gefahren.')]));
+}
+const cleanRace = r => r && RDIST.includes(r.dist) && ['level', 'league', 'best'].includes(r.kind) && [r.id, r.t, r.place, r.of, r.lv].every(Number.isFinite) && r.t > 0 && (r.kind === 'league' ? LEAGUES : RLEVELS)[r.lv] && Array.isArray(r.p) && r.p.every(Number.isFinite) ? { id: r.id, dist: r.dist, t: r.t, place: r.place, of: r.of, kind: r.kind, lv: r.lv, p: r.p } : null;
+
+/* ---------- Trainingsplan ---------- */
+const BASE = [
+  [15, [5, 60, 60], 15], [18, [6, 60, 60], 20], [20, [6, 90, 60], 22], [22, [7, 90, 60], 25],
+  [20, [5, 90, 60], 20], [25, [6, 120, 60], 28], [28, [7, 120, 60], 30], [30, [8, 120, 60], 35]
+].flatMap(w => w.map(u => Array.isArray(u) ? { mode: 'interval', rounds: u[0], work: u[1], rest: u[2], target: 28 } : { mode: 'time', goalMin: u, target: 24 }));
+// Nummer 0 bis 23: drei Haupteinheiten pro Woche. Ab 24: je Woche drei lockere Zusatzeinheiten, für 4 bis 6 Trainings pro Woche.
+for (let w = 0; w < 8; w++) for (const f of [.75, .7, .6]) BASE.push({ mode: 'time', goalMin: Math.round(BASE[w * 3].goalMin * f), target: 20, easy: true });
+// Schwierigkeit: Umfang mal Faktor, Pause in Sekunden und Takt dazu
+const HARD = [['Sehr leicht', .6, 30, -4], ['Leicht', .8, 15, -2], ['Normal', 1, 0, 0], ['Schwer', 1.3, -15, 2], ['Sehr schwer', 1.7, -25, 3]];
+const LIMITS = { goalMin: [1, 300], rounds: [1, 50], work: [10, 1800], rest: [10, 1800], target: [16, 40] };
+const unitOk = (u, i) => { if (!u || !BASE[i] || !['time', 'interval'].includes(u.mode)) return null; const o = { mode: u.mode }; for (const k of u.mode === 'time' ? ['goalMin'] : ['rounds', 'work', 'rest']) { if (!Number.isFinite(+u[k]) || !u[k]) return null; o[k] = clamp(Math.round(u[k]), ...LIMITS[k]); } o.target = u.target === '' ? '' : clamp(Math.round(u.target) || 24, ...LIMITS.target); return o; };
+const cleanPlan = p => ({ hard: HARD[p?.hard] ? +p.hard : 2, days: [3, 4, 5, 6].includes(p?.days) ? p.days : 5, own: Object.fromEntries(Object.entries(p?.own ?? {}).map(([i, u]) => [i, unitOk(u, i)]).filter(e => e[1])) });
+let planCfg = cleanPlan(load('plan-cfg', null)), PLAN = [];
+/* Plan an den Verlauf anpassen: Der Anfangswert kommt aus den letzten Trainings, danach lernt er mit jedem Training ein kleines Stück dazu */
+let fit = load('plan-fit', null); // f und beat gelten für „Normal“, die Schwierigkeit kommt in buildPlan dazu
+if (fit?.f && fit.v !== 2) { fit.f = clamp(fit.f * [.6, .8, 1, 1.2, 1.4][planCfg.hard], .6, 1.7); fit.beat = clamp((fit.beat || 0) + HARD[planCfg.hard][3], -4, 4); fit.v = 2; store('plan-fit', fit); } // früher war die Schwierigkeit herausgerechnet
+let fitReady = false, fitNow = null;
+const planBase = () => BASE[Math.min(7, Math.max(0, ...Object.keys(planDone).map(i => Math.floor(i % 24 / 3)))) * 3].goalMin;
+const mid = a => { a = [...a].sort((x, y) => x - y); const h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
+function startFit() {
+  const l = workouts.filter(w => w.time >= 300 && Date.now() - new Date(w.date) < 28 * 864e5).slice(0, 6); if (l.length < 3) { fitNow = { few: 3 - l.length }; return; }
+  const long = l.map(w => w.time / 60).sort((a, b) => b - a)[1], even = l.filter(w => w.mode !== 'interval' && !w.regatta); // die zweitlängste Fahrt: ein Ausreißer zählt nicht
+  fit = { v: 2, f: clamp(long / planBase(), .6, 1.7), beat: even.length ? clamp(Math.round(mid(even.map(avgRate)) - 24), -4, 4) : 0, why: 'Ausgangspunkt sind deine letzten ' + l.length + ' Trainings.' }; store('plan-fit', fit);
+}
+function learnFit(r, unit, reached) { // nach jedem Training
+  if (settings.autoPlan !== 'on' || !fit || r.time < 180) return; const u = PLAN[unit], m = topHr(), min = r.time / 60, was = fit.f, main = planBase() * HARD[planCfg.hard][1] * fit.f; let why = '';
+  if (m && r.hrAvg > m * (planCfg.hard > 2 ? .93 : .87) && r.mode !== 'interval') { fit.f *= .95; why = 'Dein Puls war sehr hoch, deshalb etwas weniger Umfang.'; }
+  else if (u && !reached) { fit.f *= .93; why = 'Die letzte Einheit war zu lang, deshalb etwas weniger Umfang.'; }
+  else if (!u && min > main * 1.15) { fit.f *= Math.min(1.12, 1 + (min / main - 1) * .3); why = 'Du bist länger gerudert als geplant, deshalb etwas mehr Umfang.'; }
+  if (u && reached && !u.own && !u.easy && u.mode === 'time' && u.target) { const d = avgRate(r) - u.target; if (Math.abs(d) > 1.5) { const b = clamp(fit.beat + Math.sign(d), -4, 4); if (b !== fit.beat) { fit.beat = b; why = 'Dein Takt lag bei ' + num(avgRate(r)) + ', deshalb ist der Plan jetzt ' + (d > 0 ? 'schneller.' : 'ruhiger.'); } } }
+  fit.f = clamp(fit.f, .6, 1.7); if (why) fit.why = why; store('plan-fit', fit); return fit.f !== was;
+}
+function fitPlan() {
+  if (settings.autoPlan !== 'on') return null; if (!fit?.f) { startFit(); if (!fit?.f) return fitNow; }
+  const last = workouts[0], rest = last && Date.now() - new Date(last.date) > 8 * 864e5; return { f: fit.f * (rest ? .85 : 1), beat: fit.beat, why: rest ? 'Nach der Pause geht es sanfter weiter.' : fit.why };
+}
+function buildPlan() {
+  let [, f, pause, beat] = HARD[planCfg.hard]; fitNow = fitReady ? fitPlan() : null; if (fitNow?.f) { f *= fitNow.f; beat += fitNow.beat; }
+  PLAN = BASE.map((b, i) => {
+    const own = planCfg.own[i], u = own ? { ...own } : b.easy ? { ...b, goalMin: clamp(Math.round(b.goalMin * Math.min(f, 1.4)), 5, 40), target: Math.min(24, b.target + beat) } // locker bleibt locker
+      : b.mode === 'time' ? { ...b, goalMin: clamp(Math.round(b.goalMin * f), 5, 60), target: b.target + beat } : { ...b, rounds: clamp(Math.round(b.rounds * f), 2, 12), rest: b.rest + pause, target: b.target + beat };
+    u.target = String(u.target); u.target = u.target && String(clamp(+u.target, 16, 36)); u.own = !!own; u.week = Math.floor(i % 24 / 3) + 1; const t = u.target ? ', Takt ' + u.target : '';
+    u.text = u.mode === 'time' ? count(u.goalMin, 'Minute', 'Minuten') + (b.easy && !own ? ' ganz locker' : ' gleichmäßig') + t : `${u.rounds} × ${u.work} s rudern, ${u.rest} s Pause${t}`; return u;
+  });
+}
+buildPlan();
+function savePlan() { store('plan-cfg', planCfg); planIndex = null; buildPlan(); renderPlan(); }
+let planDone = load('plan', {}); // Nummer der Einheit → Trainings-ID oder 'skip'
+// Reihenfolge der Einheiten. Zusatzeinheiten, an denen man schon vorbei ist, kommen nicht nachträglich dazu.
+function planOrder() {
+  const all = Array.from({ length: 8 }, (_, w) => [w * 3, w * 3 + 1, 24 + w * 3, w * 3 + 2, 25 + w * 3, 26 + w * 3]).flat(), last = all.findLastIndex(i => i in planDone);
+  return all.filter((i, at) => i in planDone || i < 24 || (i - 24) % 3 < planCfg.days - 3 && at > last);
+}
+const planNext = () => planOrder().find(i => !(i in planDone)) ?? -1;
+const planWeek = w => planOrder().filter(i => PLAN[i].week === w);
+const planSpot = i => { const l = planWeek(PLAN[i].week); return 'Woche ' + PLAN[i].week + ', Einheit ' + (l.indexOf(i) + 1) + ' von ' + l.length; };
+if (!load('plan-cfg', null)?.days) { if (settings.weekGoal === 3) { settings.weekGoal = planCfg.days; store('settings', settings); } store('plan-cfg', planCfg); }
+/* Passt ein Training zu einer Einheit? 95 % der Zeit genügen, egal über welchen Knopf es gestartet wurde */
+function unitFits(r, i) {
+  const u = PLAN[i]; if (!u || r.regatta) return false;
+  return u.mode === 'time' ? r.time >= u.goalMin * 57 && r.mode !== 'interval' : r.mode === 'interval' && !r.kind && r.label === u.rounds + ' × ' + u.work + '/' + u.rest + ' s' && r.time >= u.rounds * u.work * .9;
+}
+const unitFor = r => { const i = planNext(); return i >= 0 && unitFits(r, i) ? i : null; };
+function tickUnit(i) { // Einheit nachträglich abhaken, einem Training zuordnen oder wieder öffnen
+  const used = new Set(Object.entries(planDone).filter(([k]) => +k !== i).map(([, v]) => v)), set = (v, text) => { if (v === null) delete planDone[i]; else planDone[i] = v; store('plan', planDone); planIndex = null; $('tickBox').close(); refresh(); toast(text); };
+  const list = workouts.filter(w => !used.has(w.id) && w.id !== planDone[i] && w.time >= 60).slice(0, 8);
+  $('kTitle').textContent = planSpot(i); $('kText').textContent = PLAN[i].text + '. ' + (list.length ? 'Welches Training war das?' : 'Im Verlauf ist kein freies Training dafür.');
+  $('kList').replaceChildren(...list.map(w => el('button', { className: 'btn', textContent: when(w) + ': ' + w.label + ', ' + mmss(w.time) + (unitFits(w, i) ? ' (passt)' : ''), onclick: () => set(w.id, 'Abgehakt: ' + planSpot(i)) })));
+  $('kPlain').hidden = planDone[i] === 'done'; $('kPlain').onclick = () => set('done', 'Abgehakt: ' + planSpot(i)); $('kOpen').hidden = !(i in planDone); $('kOpen').onclick = () => set(null, 'Die Einheit ist wieder offen.'); $('tickBox').showModal();
+}
+function loadUnit() {
+  const i = planNext();
+  if (i < 0) return;
+  readSettings();
+  const { mode, goalMin, rounds, work, rest, target } = PLAN[i];
+  for (const [k, v] of Object.entries({ mode, goalMin, rounds, work, rest, target })) if (v !== undefined) settings[k] = v;
+  store('settings', settings); fillSettings();
+  planIndex = i;
+  show('train');
+  toast('Übernommen: ' + PLAN[i].text);
+}
+function renderPlan() {
+  const i = planNext(), order = planOrder(), n = order.filter(j => j in planDone).length, u = PLAN[i];
+  $('planHard').value = planCfg.hard; $('planDays').value = planCfg.days; $('planHead').textContent = '8 Wochen, ' + planCfg.days + '-mal pro Woche'; $('planOwn').hidden = !Object.keys(planCfg.own).length;
+  const today = new Date().toDateString(), rested = !workouts.some(w => Object.values(planDone).includes(w.id) && new Date(w.date).toDateString() === today);
+  $('planHint').hidden = !u;
+  if (u) {
+    $('planTitle').textContent = 'Trainingsplan, ' + planSpot(i);
+    $('planText').textContent = u.text + (rested ? '' : '. Heute hast du schon eine Einheit geschafft, für heute reicht das.');
+  }
+  $('planState').textContent = u ? n + ' von ' + order.length + ' Einheiten erledigt. Als Nächstes: ' + u.text : 'Plan komplett. Stark!';
+  { const [, hf, , hb] = HARD[planCfg.hard], p = Math.round((fitNow?.f * hf - 1) * 100), tb = (fitNow?.beat ?? 0) + hb; $('planFit').textContent = settings.autoPlan !== 'on' ? '' : fitNow?.f ? 'An deinen Verlauf angepasst: ' + (Math.abs(p) < 3 ? 'Umfang wie im Grundplan' : num(Math.abs(p)) + ' % ' + (p > 0 ? 'mehr' : 'weniger') + ' Umfang als im Grundplan') + (tb ? ', Takt ' + Math.abs(tb) + (tb > 0 ? ' höher' : ' niedriger') : '') + '. ' + fitNow.why : 'Die Anpassung an deinen Verlauf startet nach ' + (fitNow?.few === 1 ? 'einem weiteren Training' : (fitNow?.few ?? 3) + ' weiteren Trainings') + ' ab 5 Minuten.'; }
+  $('planBar').style.width = n / order.length * 100 + '%';
+  $('planGo').disabled = $('planSkip').disabled = !u;
+  $('weeks').replaceChildren(...Array.from({ length: 8 }, (_, w) => el('div', { className: 'card' }, el('h2', { textContent: 'Woche ' + (w + 1) }),
+    ...planWeek(w + 1).map(j => { const d = planDone[j];
+      return el('div', { className: 'unit' + (d ? ' done' : '') + (j === i ? ' next' : '') }, el('span', {}, d && d !== 'skip' && workouts.find(x => x.id === d)?.label || PLAN[j].text, PLAN[j].own && !d ? el('small', { textContent: ' selbst geändert' }) : ''), d ? el('button', { className: 'link', textContent: d === 'skip' ? 'übersprungen' : '✓ geschafft', title: 'Zuordnung ändern', onclick: () => tickUnit(j) }) : el('span', {}, j === i ? el('button', { className: 'link', textContent: 'Abhaken', onclick: () => tickUnit(j) }) : '', el('button', { className: 'link', textContent: 'Ändern', ariaLabel: 'Ändern: ' + PLAN[j].text, onclick: () => editUnit(j) }))); }))));
+}
+$('planHard').onchange = e => { planCfg.hard = +e.target.value; savePlan(); toast('Plan gestellt auf: ' + HARD[planCfg.hard][0]); };
+$('planDays').onchange = e => { planCfg.days = settings.weekGoal = +e.target.value; store('settings', settings); savePlan(); fillSettings(); toast('Plan und Wochenziel: ' + planCfg.days + ' Trainings pro Woche'); };
+$('autoPlan').onchange = e => { settings.autoPlan = e.target.value; fit = null; store('plan-fit', null); store('settings', settings); planIndex = null; buildPlan(); renderPlan(); toast(e.target.value === 'on' ? 'Der Plan richtet sich nach deinen Trainings.' : 'Der Plan bleibt fest.'); };
+$('planOwn').onclick = () => { if (confirm('Alle selbst geänderten Einheiten zurücksetzen?')) { planCfg.own = {}; savePlan(); } };
+let editing = 0;
+function editUnit(i) {
+  const u = PLAN[i]; editing = i; $('uTitle').textContent = planSpot(i); $('uMode').value = u.mode;
+  for (const [id, k, d] of [['uMin', 'goalMin', 20], ['uRounds', 'rounds', 6], ['uWork', 'work', 60], ['uRest', 'rest', 60]]) $(id).value = u[k] ?? d;
+  $('uTarget').value = u.target; $('uReset').hidden = !u.own; unitFields(); $('unitBox').showModal();
+}
+function unitFields() { for (const l of $('unitBox').querySelectorAll('[data-u]')) { l.hidden = l.dataset.u !== $('uMode').value; l.querySelector('input').disabled = l.hidden; } }
+$('uMode').onchange = unitFields; $('uCancel').onclick = () => $('unitBox').close();
+$('uReset').onclick = () => { delete planCfg.own[editing]; $('unitBox').close(); savePlan(); };
+$('unitForm').onsubmit = e => { e.preventDefault(); const u = unitOk({ mode: $('uMode').value, goalMin: +$('uMin').value, rounds: +$('uRounds').value, work: +$('uWork').value, rest: +$('uRest').value, target: $('uTarget').value }, editing); if (!u) return; planCfg.own[editing] = u; $('unitBox').close(); savePlan(); toast('Gespeichert: ' + PLAN[editing].text); };
+$('planLoad').onclick = $('planGo').onclick = () => state === 'idle' ? loadUnit() : toast('Erst das laufende Training beenden.');
+$('planSkip').onclick = () => { planDone[planNext()] = 'skip'; planIndex = null; store('plan', planDone); renderPlan(); };
+$('planReset').onclick = () => { if (confirm('Den Plan von vorne beginnen? Deine Trainings bleiben erhalten.')) { planDone = {}; planIndex = null; store('plan', planDone); fit = null; store('plan-fit', null); buildPlan(); renderPlan(); } };
+
+/* ---------- Reise: Neckar ab Plochingen, dann Rhein bis zur Nordsee ---------- */
+// Kilometer aus den Flusskilometern (Neckar 202 → 0, Rhein ab 428), gerundet. Fünfter Wert, Beschriftung: 1 links, 2 darüber, 3 darunter, sonst rechts.
+const PLACES = [
+  ['Plochingen', 0, 48.71, 9.42], ['Esslingen', 9.2, 48.74, 9.31, 1], ['Bad Cannstatt', 20.4, 48.806, 9.216, 1], ['Marbach', 45.1, 48.94, 9.26],
+  ['Besigheim', 65.3, 49.0, 9.14, 1], ['Lauffen', 77.8, 49.075, 9.15, 1], ['Heilbronn', 89.6, 49.14, 9.22], ['Bad Wimpfen', 102.7, 49.23, 9.16],
+  ['Eberbach', 144.2, 49.46, 8.99], ['Heidelberg', 176.2, 49.41, 8.71, 1], ['Mannheim', 200.3, 49.51, 8.44],
+  ['Worms', 217, 49.63, 8.37], ['Mainz', 272, 50.0, 8.27], ['Bingen', 302, 49.97, 7.9, 1], ['St. Goar', 330, 50.15, 7.71], ['Koblenz', 366, 50.365, 7.605],
+  ['Bonn', 429, 50.735, 7.1], ['Köln', 462, 50.94, 6.96], ['Düsseldorf', 518, 51.23, 6.77], ['Duisburg', 554, 51.45, 6.73], ['Emmerich', 626, 51.83, 6.24],
+  ['Rotterdam', 774, 51.92, 4.48, 3], ['Hoek van Holland', 807, 51.98, 4.12, 2]
+].map(([name, km, lat, lon, side]) => ({ name, km, lat, lon, side }));
+const STATIONS = PLACES.slice(1), MOUTH = PLACES.findIndex(p => p.name === 'Mannheim');
+const totalDist = () => workouts.reduce((a, w) => a + w.dist, 0);
+let mapNear = false, mapLoad = null;
+const TOWNS = [['Stuttgart', 48.777, 9.18], ['Ludwigsburg', 48.897, 9.192], ['Göppingen', 48.703, 9.652], ['Tübingen', 48.52, 9.057], ['Mosbach', 49.353, 9.146], ['Sinsheim', 49.253, 8.879], ['Pforzheim', 48.892, 8.695], ['Karlsruhe', 49.007, 8.404], ['Frankfurt', 50.11, 8.68], ['Trier', 49.757, 6.641], ['Aachen', 50.776, 6.084], ['Dortmund', 51.514, 7.465], ['Eindhoven', 51.44, 5.478], ['Utrecht', 52.09, 5.12], ['Amsterdam', 52.37, 4.9], ['Antwerpen', 51.22, 4.4]];
+async function drawJourney(km, next, stage) { // echter Flusslauf auf einem Relief
+  await (mapLoad ??= addScript('reise.js')); const M = REISE[stage[0] === PLACES[0] ? 0 : 1];
+  if (!M.at) { // Weg entlang des Flusses, Stationen auf den nächsten Punkt legen, dazwischen nach Länge verteilen
+    const c = Math.cos(M.p[0][0] * Math.PI / 180); M.d = [0]; for (let i = 1; i < M.p.length; i++) M.d.push(M.d[i - 1] + Math.hypot(M.p[i][0] - M.p[i - 1][0], (M.p[i][1] - M.p[i - 1][1]) * c));
+    let from = 0; M.st = stage.map((p, j) => { if (!j) return 0; if (j === stage.length - 1) return M.d.at(-1); let best = 1e9, at = from; for (let i = from; i < M.p.length; i++) { const e = Math.hypot(M.p[i][0] - p.lat, (M.p[i][1] - p.lon) * c); if (e < best) { best = e; at = i; } } from = at; return M.d[at]; });
+    M.at = d => { let i = M.d.findIndex(v => v >= d); if (i < 1) i = d <= 0 ? 1 : M.d.length - 1; const f = clamp((d - M.d[i - 1]) / (M.d[i] - M.d[i - 1] || 1), 0, 1); return [0, 1].map(k => M.p[i - 1][k] + (M.p[i][k] - M.p[i - 1][k]) * f).concat(i); };
+  }
+  const W = 1000, HH = W * M.h / M.w, xy = q => [(q[1] - M.x0) / (M.x1 - M.x0) * W, (M.y1 - q[0]) / (M.y1 - M.y0) * HH], pts = M.p.map(xy);
+  let i = stage.findIndex(p => p.km > km); if (i < 0) i = stage.length - 1; i = Math.max(1, i); const f = clamp((km - stage[i - 1].km) / (stage[i].km - stage[i - 1].km), 0, 1), here = M.at(M.st[i - 1] + (M.st[i] - M.st[i - 1]) * f), boat = xy(here);
+  const Z = mapNear ? 4 : 1, vw = W / Z, vh = HH / Z, vx = clamp(boat[0] - vw / 2, 0, W - vw), vy = clamp(boat[1] - vh / 2, 0, HH - vh), px = Math.max(.6, vw / Math.max(300, $('map').clientWidth - 44)); // px = eine Bildschirm-Einheit
+  const root = svg('svg', { viewBox: [vx, vy, vw, vh].join(' '), role: 'img', style: 'width:100%;height:auto;display:block;border-radius:12px', 'aria-label': 'Karte der Flussreise, ' + $('jTitle').textContent });
+  root.append(svg('image', { href: M.img, x: 0, y: 0, width: W, height: HH, preserveAspectRatio: 'none' }));
+  const u = mapNear ? vw / Math.max(300, $('map').clientWidth - 44) : px, path = a => 'M' + a.map(q => q[0].toFixed(2) + ' ' + q[1].toFixed(2)).join('L'), line = (a, color, w) => root.append(svg('path', { d: path(a), fill: 'none', stroke: color, 'stroke-width': w * u, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  const past = [...pts.slice(0, here[2]), boat]; line(pts, '#f7faf8', mapNear ? 13 : 8); line(pts, '#4f8fa8', mapNear ? 9 : 5); if (km > 0) line(past, '#d8892b', mapNear ? 5 : 3.5);
+  const inside = q => q[0] > vx + 4 * u && q[0] < vx + vw - 4 * u && q[1] > vy + 8 * u && q[1] < vy + vh - 8 * u, boxes = [[boat[0] - 13 * u, boat[0] + 13 * u, boat[1] - 13 * u, boat[1] + 13 * u]];
+  const text = (q, s, size, o, far) => { const w = s.length * size * .56 * u, h = size * u, c = [[far * u, h * .36, 'start'], [-far * u, h * .36, 'end'], [0, -far * u, 'middle'], [0, far * u + h * .8, 'middle'], [0, far * u + h * 1.9, 'middle']]; for (const [dx, dy, a] of c) { const x = q[0] + dx, y = q[1] + dy, x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2, b = [x0 - 3 * u, x0 + w + 3 * u, y - h, y + h * .3]; if (b[0] < vx || b[1] > vx + vw || b[2] < vy || b[3] > vy + vh || boxes.some(k => b[0] < k[1] && b[1] > k[0] && b[2] < k[3] && b[3] > k[2])) continue; if (o.river !== false && pts.some(k => k[0] > b[0] && k[0] < b[1] && k[1] > b[2] && k[1] < b[3])) continue; boxes.push(b); root.append(svg('text', { x, y, 'text-anchor': a, 'font-size': size * u, stroke: '#fbfaf4', 'stroke-opacity': .85, 'stroke-width': 3.5 * u, 'stroke-linejoin': 'round', 'paint-order': 'stroke', fill: o.fill ?? 'var(--ink)', 'font-weight': o.weight ?? 500 }, s)); return true; } return false; };
+  const at = stage.map((p, j) => xy(M.at(M.st[j]))), order = [next, stage[0], stage.at(-1), ...stage].filter((p, j, all) => stage.includes(p) && all.indexOf(p) === j);
+  stage.forEach((p, j) => { if (inside(at[j])) { const q = at[j]; boxes.push([q[0] - 6 * u, q[0] + 6 * u, q[1] - 6 * u, q[1] + 6 * u]); root.append(svg('circle', { cx: q[0], cy: q[1], r: 5 * u, fill: p.km <= km ? '#d8892b' : '#fff', stroke: p.km <= km ? '#fff' : '#23424a', 'stroke-width': 2 * u })); } });
+  for (const p of order) { const q = at[stage.indexOf(p)]; if (inside(q)) text(q, p.name, 14, { weight: p === next ? 800 : 600 }, 10) || text(q, p.name, 14, { weight: p === next ? 800 : 600, river: false }, 10); }
+  if (mapNear) for (let k = Math.ceil(stage[0].km); k < stage.at(-1).km; k++) { const j = Math.max(1, stage.findIndex(p => p.km > k)), q = xy(M.at(M.st[j - 1] + (M.st[j] - M.st[j - 1]) * (k - stage[j - 1].km) / (stage[j].km - stage[j - 1].km))); if (k % 5 || !inside(q)) continue; root.append(svg('circle', { cx: q[0], cy: q[1], r: 2.4 * u, fill: '#fff' })); text(q, 'km ' + k, 11, { fill: '#3d5a62' }, 9); }
+  for (const [n, la, lo] of TOWNS) { const q = xy([la, lo]); if (inside(q) && text(q, n, 12, { fill: '#6b6f60', weight: 400 }, 6)) root.append(svg('circle', { cx: q[0], cy: q[1], r: 2.2 * u, fill: '#6b6f60' })); }
+  root.append(svg('circle', { cx: boat[0], cy: boat[1], r: 15 * u, fill: '#d8892b', opacity: .25 }), svg('circle', { cx: boat[0], cy: boat[1], r: 8.5 * u, fill: '#d8892b', stroke: '#fff', 'stroke-width': 3 * u }));
+  { const kmLen = W / ((M.x1 - M.x0) * 111.32 * Math.cos((M.y0 + M.y1) / 2 * Math.PI / 180)), n = [1, 2, 5, 10, 20, 50, 100].find(v => v * kmLen > 60 * u) ?? 100, x = vx + 16 * u, y = vy + vh - 18 * u; root.append(svg('path', { d: `M${x} ${y - 5 * u}V${y}H${x + n * kmLen}V${y - 5 * u}`, fill: 'none', stroke: '#23424a', 'stroke-width': 1.6 * u }), svg('text', { x: x + 4 * u, y: y - 7 * u, 'font-size': 11 * u, fill: '#23424a' }, n + ' km')); }
+  const btn = el('button', { type: 'button', className: 'btn', textContent: mapNear ? 'Ganze Etappe zeigen' : 'Näher an mein Boot' }); btn.onclick = () => { mapNear = !mapNear; renderJourney(); };
+  const head = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px' }, el('h2', { textContent: stage[0] === PLACES[0] ? 'Etappe 1: Neckar' : 'Etappe 2: Rhein bis zur Nordsee', style: 'margin:0' }), btn);
+  $('map').replaceChildren(head, root, el('p', { textContent: 'Flusslauf © OpenStreetMap-Mitwirkende, Relief: Terrain Tiles (SRTM, EU-DEM)', style: 'font-size:12px;opacity:.65;margin:8px 0 0' }));
+}
+function renderJourney() {
+  const km = Math.min((totalDist() + (session?.dist ?? 0)) / 1000, PLACES.at(-1).km), next = PLACES.find(p => p.km > km);
+  const stage = km < PLACES[MOUTH].km ? PLACES.slice(0, MOUTH + 1) : PLACES.slice(MOUTH);
+  $('jTitle').textContent = next ? num(km, 1) + ' km gerudert, noch ' + num(next.km - km, 1) + ' km bis ' + next.name : 'Du hast die Nordsee erreicht!';
+  drawJourney(km, next, stage);
+  $('stations').replaceChildren(...STATIONS.map(p => el('div', { className: 'unit' + (p.km <= km ? ' done' : '') + (p === next ? ' next' : '') },
+    el('span', { textContent: (p.km <= km ? '✓ ' : '') + p.name }), el('span', { textContent: 'km ' + num(p.km, 1) }))));
+}
+
+/* ---------- Erfolge ---------- */
+const monday = d => { const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return m; };
+const weekBack = (m, n = 1) => { const d = new Date(m); d.setDate(d.getDate() - 7 * n); return d; };
+const avgRate = w => w.time ? w.strokes / w.time * 60 : 0;
+function weekCounts() {
+  const c = new Map();
+  for (const w of workouts) if (w.time >= 300) { const k = +monday(w.date); c.set(k, (c.get(k) ?? 0) + 1); }
+  return c;
+}
+function streaks() {
+  const c = weekCounts(), ok = m => (c.get(+m) ?? 0) >= settings.weekGoal, thisWeek = monday(new Date());
+  let current = 0, best = 0;
+  for (let m = ok(thisWeek) ? thisWeek : weekBack(thisWeek); ok(m); m = weekBack(m)) current++;
+  for (const k of c.keys()) { let n = 0; for (let m = new Date(k); ok(m); m = weekBack(m)) n++; best = Math.max(best, n); }
+  return { current, best, now: c.get(+thisWeek) ?? 0 };
+}
+const sumStrokes = () => workouts.reduce((a, w) => a + w.strokes, 0);
+const longestTime = () => workouts.reduce((a, w) => Math.max(a, w.time), 0);
+const BADGES = [
+  ['first', 'Leinen los', 'Erstes Training', () => workouts.length, 1],
+  ['t10', 'Stammgast', '10 Trainings', () => workouts.length, 10],
+  ['t50', 'Dauerruderer', '50 Trainings', () => workouts.length, 50],
+  ['s1', '1.000 Schläge', 'Insgesamt', sumStrokes, 1000],
+  ['s10', '10.000 Schläge', 'Insgesamt', sumStrokes, 10000],
+  ['s100', '100.000 Schläge', 'Insgesamt', sumStrokes, 100000],
+  ['m30', 'Halbe Stunde', '30 Minuten am Stück', () => longestTime() / 60, 30],
+  ['m60', 'Volle Stunde', '60 Minuten am Stück', () => longestTime() / 60, 60],
+  ['w4', '4 Wochen in Folge', 'Wochenziel geschafft', () => streaks().best, 4],
+  ['w12', '12 Wochen in Folge', 'Wochenziel geschafft', () => streaks().best, 12],
+  ['race', 'Geisterjäger', 'Ein Rennen gegen dich selbst gewonnen', () => workouts.some(w => w.race === 'won') ? 1 : 0, 1],
+  ['sieg', 'Erster Sieg', 'Ein Rennen gegen Computergegner gewonnen', () => races.some(r => r.kind !== 'best' && r.place === 1) ? 1 : 0, 1],
+  ['liga', 'Weltklasse', 'In die höchste Liga aufgestiegen', () => league.top + 1, LEAGUES.length],
+  ['plan', 'Plan erfüllt', 'Alle 24 Haupteinheiten geschafft', () => Object.entries(planDone).filter(([i, v]) => i < 24 && v !== 'skip').length, 24],
+  ['hd', 'Heidelberg', 'Bis Heidelberg gerudert (176 km)', () => totalDist() / 1000, 176.2],
+  ['sea', 'Nordsee', 'Die ganze Reise geschafft (807 km)', () => totalDist() / 1000, 807]
+];
+let earned = load('badges', []);
+function updateBadges() {
+  const fresh = BADGES.filter(([id, , , f, goal]) => !earned.includes(id) && f() >= goal);
+  if (fresh.length) { earned = [...earned, ...fresh.map(b => b[0])]; store('badges', earned); }
+  return fresh.map(b => b[1]);
+}
+function renderSuccess() {
+  updateBadges();
+  const s = streaks(), g = settings.weekGoal;
+  $('weekState').textContent = s.now >= g ? 'Geschafft! ' + count(s.now, 'Training', 'Trainings') + ' diese Woche.' : s.now + ' von ' + count(g, 'Training', 'Trainings') + ' geschafft';
+  $('weekBar').style.width = Math.min(100, s.now / g * 100) + '%';
+  $('streak').textContent = s.current;
+  $('streakText').textContent = (s.current === 1 ? 'Woche' : 'Wochen') + ' in Folge das Wochenziel erreicht. Bestwert: ' + s.best;
+  $('badges').replaceChildren(...BADGES.map(([id, name, text, f, goal]) => {
+    const ok = earned.includes(id);
+    return el('div', { className: 'card badge' + (ok ? ' ok' : '') }, el('b', { textContent: (ok ? '★ ' : '') + name }), el('span', { textContent: text }),
+      el('span', { textContent: ok ? 'Geschafft' : num(Math.min(f(), goal), 0) + ' von ' + num(goal) }));
+  }));
+}
+
+/* ---------- Diagramme: eine Reihe, eine Farbe, Werte beim Antippen ---------- */
+function niceMax(v) { const p = 10 ** Math.floor(Math.log10(v || 1)); return [1, 2, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v); }
+function chart(box, data, { type, min = 0, max, ticks }) { // data: [{ v, tip, x? }]; v null = Lücke
+  const W = Math.max(260, box.clientWidth), H = 220, L = 36, R = 10, T = 12, B = 26, n = data.length;
+  const x = i => type === 'bar' ? L + (i + .5) * (W - L - R) / n : L + (n > 1 ? i / (n - 1) : .5) * (W - L - R), y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': data.filter(d => d.tip).map(d => d.tip).slice(-12).join('; ') });
+  for (const f of [0, .5, 1]) { const v = min + (max - min) * f; root.append(svg('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), svg('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, num(v, 1))); }
+  ticks.forEach(([i, t]) => root.append(svg('text', { x: x(i), y: H - 6, 'text-anchor': type === 'bar' || (i && i < n - 1) || n === 1 ? 'middle' : i ? 'end' : 'start' }, t)));
+  const mark = svg('line', { y1: T, y2: H - B, stroke: 'var(--soft)', visibility: 'hidden' }), dot = svg('circle', { r: 5, fill: 'var(--chart)', stroke: '#fff', 'stroke-width': 2, visibility: 'hidden' });
+  if (type === 'bar') {
+    const bw = Math.min(24, (W - L - R) / n - 2);
+    data.forEach((d, i) => { if (d.v > 0) { const t = y(d.v), b = y(min), r = Math.min(4, b - t), a = x(i) - bw / 2; root.append(svg('path', { d: `M${a},${b}V${t + r}q0,${-r} ${r},${-r}h${bw - 2 * r}q${r},0 ${r},${r}V${b}Z`, fill: 'var(--chart)' })); } });
+  } else {
+    let d = '', pen = false;
+    data.forEach((p, i) => { if (p.v === null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i) + ',' + y(p.v); pen = true; });
+    root.append(mark, svg('path', { d, fill: 'none', stroke: 'var(--chart)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    if (n <= 40) data.forEach((p, i) => p.v !== null && root.append(svg('circle', { cx: x(i), cy: y(p.v), r: 4, fill: 'var(--chart)', stroke: '#fff', 'stroke-width': 2 })));
+    root.append(dot);
+  }
+  const tip = el('div', { className: 'tip', hidden: true });
+  root.onpointermove = root.onpointerdown = e => {
+    const px = (e.clientX - root.getBoundingClientRect().left) * W / root.getBoundingClientRect().width;
+    const i = clamp(type === 'bar' ? Math.floor((px - L) / ((W - L - R) / n)) : Math.round((px - L) / (W - L - R) * (n - 1)), 0, n - 1), d = data[i];
+    if (d.v === null) return;
+    tip.textContent = d.tip; tip.hidden = false;
+    tip.style.top = Math.max(30, y(d.v) - 10) + 'px';
+    tip.style.left = clamp(x(i), tip.offsetWidth / 2, W - tip.offsetWidth / 2) + 'px';
+    for (const [k, v] of [['x1', x(i)], ['x2', x(i)], ['visibility', 'visible']]) mark.setAttribute(k, v);
+    for (const [k, v] of [['cx', x(i)], ['cy', y(d.v)], ['visibility', 'visible']]) dot.setAttribute(k, v);
+  };
+  root.onpointerleave = () => { tip.hidden = true; mark.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); };
+  box.replaceChildren(root, tip);
+}
+function range(values, pad) { // Linien dürfen enger skaliert sein als Balken, die immer bei 0 beginnen
+  const lo = Math.min(...values), hi = Math.max(...values);
+  return { min: Math.max(0, Math.floor((lo - pad / 2) / pad) * pad), max: Math.ceil((hi + pad / 2) / pad) * pad };
+}
+
+/* ---------- Verlauf ---------- */
+// Frühere Versionen übernahmen Zählfehler des Geräts. Schläge und Strecke gehören fest zusammen (5 m pro Schlag), der kleinere Wert stimmt.
+function repair(w) {
+  let extra = w.strokes - Math.round(w.dist / M_PER_STROKE);
+  if (extra < -10) return { ...w, dist: w.strokes * M_PER_STROKE };
+  if (extra <= 10 || !w.dist) return w;
+  const s = [...w.track?.s ?? [], w.strokes];
+  while (extra > 0) {
+    let at = 0; const step = i => s[i] - (i ? s[i - 1] : 0);
+    for (let i = 1; i < s.length; i++) if (step(i) > step(at)) at = i;
+    const cut = Math.min(extra, Math.max(1, step(at) - 2));
+    for (let i = at; i < s.length; i++) s[i] -= cut;
+    extra -= cut;
+  }
+  return { ...w, strokes: s.pop(), ...w.track && { track: { ...w.track, s } } };
+}
+let workouts = load('workouts', []).map(repair);
+function addWorkouts(list) {
+  const ids = new Set(workouts.map(w => w.id));
+  workouts = [...workouts, ...list.filter(w => !ids.has(w.id)).map(repair)].sort((a, b) => b.date.localeCompare(a.date));
+  const ok = store('workouts', workouts);
+  refresh();
+  return ok;
+}
+function refresh() { fitReady = true; buildPlan(); renderHome(); fillGhosts(); renderPlan(); renderHistory(); renderJourney(); renderSuccess(); }
+/* ---------- Übersicht ---------- */
+const PICS = [1200, 5000, 9000, 11500, 15300, 20700, 25500, 31000, 38000, 44300]; // Szenen aus der 3D-Fahrt (bilder/), nach Metern ab Plochingen
+const icon = name => { const s = svg('svg', { class: 'ico', 'aria-hidden': 'true' }); s.append(svg('use', { href: '#i-' + name })); return s; };
+function renderHome() {
+  const m = totalDist() + (session?.dist ?? 0), km = m / 1000, to = PLACES.findIndex(p => p.km > km), next = PLACES[to], prev = PLACES[to - 1], at = m % 46000;
+  const pic = PICS.reduce((a, b) => Math.abs(b - at) < Math.abs(a - at) ? b : a);
+  $('hero').style.backgroundImage = 'url(bilder/fluss-' + pic + '.jpg)';
+  $('heroText').textContent = next ? num(km, 1) + ' km gerudert · noch ' + num(next.km - km, 1) + ' km bis ' + next.name : 'Du hast die Nordsee erreicht!';
+  $('heroBar').style.width = (next ? (km - prev.km) / (next.km - prev.km) * 100 : 100) + '%';
+  $('heroGo').lastChild.textContent = state !== 'idle' ? 'Zum laufenden Training' : workouts.length ? 'Weiter rudern' : 'Losrudern';
+  const i = planNext(), u = PLAN[i], today = new Date().toDateString();
+  $('nextName').textContent = !u ? 'Frei rudern' : u.mode === 'time' ? u.goalMin + (u.easy && !u.own ? ' Min. locker' : ' Min. Ausdauer') : 'Intervalle ' + u.rounds + ' × ' + u.work + ' s';
+  $('nextText').textContent = !u ? 'So lange du magst' : [u.target ? u.target + ' Schläge pro Minute' : 'ohne Taktvorgabe', u.mode === 'interval' && u.rest + ' s Pause'].filter(Boolean).join(', ');
+  $('nextNote').textContent = !u ? 'Den Trainingsplan hast du komplett geschafft. Stark!' : workouts.some(w => Object.values(planDone).includes(w.id) && new Date(w.date).toDateString() === today) ? 'Heute hast du schon eine Einheit geschafft. Für heute reicht das.' : planSpot(i);
+  const mon = monday(new Date()), week = workouts.filter(w => +monday(w.date) === +mon), sum = k => week.reduce((a, w) => a + w[k], 0);
+  $('wTime').textContent = mmss(sum('time')) + (sum('time') < 3600 ? ' min' : ' h'); $('wDist').textContent = num(sum('dist') / 1000, 1) + ' km'; $('wStrokes').textContent = num(sum('strokes')); $('wCount').textContent = streaks().now + ' von ' + settings.weekGoal;
+  $('lastList').replaceChildren(...workouts.slice(0, 4).map(w => { const t = el('span', { className: 'tile blue' }, icon('row')), d = new Date(w.date);
+    return el('button', { className: 'last', onclick: () => openDetail(w) }, t, el('span', {}, el('b', { textContent: w.label === 'Frei' ? 'Frei rudern' : w.label }), el('small', { textContent: d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + num(w.dist / 1000, 1) + ' km' + (w.hrAvg ? ', Ø Puls ' + w.hrAvg : '') })), el('b', { textContent: mmss(w.time) }), icon('next')); }));
+  if (!workouts.length) $('lastList').append(el('p', { className: 'note', textContent: 'Noch kein Training gespeichert. Nach deiner ersten Fahrt steht sie hier.' }));
+  if ($('home').hidden) return;
+  const names = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], days = names.map((n, i) => { const v = week.filter(w => (new Date(w.date).getDay() + 6) % 7 === i).reduce((a, w) => a + w.time, 0) / 60; return { v, tip: n + ': ' + num(v) + ' Minuten' }; });
+  chart($('cDays'), days, { type: 'bar', max: niceMax(Math.max(10, ...days.map(d => d.v))), ticks: names.map((n, i) => [i, n]) });
+}
+$('heroGo').onclick = () => go({ mode: 'free', target: '' });
+$('nextGo').onclick = () => { const i = planNext(), u = PLAN[i]; go(u ? { ...u } : { mode: 'free', target: '' }, u ? i : null); };
+
+const shortDay = d => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' });
+function renderHistory() {
+  const mon = monday(new Date()), prev = weekBack(mon), inWeek = (w, m) => +monday(w.date) === +m;
+  const total = list => [mmss(list.reduce((a, w) => a + w.time, 0)), count(list.length, 'Training', 'Trainings') + ', ' + num(list.reduce((a, w) => a + w.strokes, 0)) + ' Schläge'];
+  const day = w => new Date(w.date).toLocaleDateString('de-DE');
+  const best = (list, f) => list.reduce((a, w) => !a || f(w) > f(a) ? w : a, null);
+  const longest = best(workouts, w => w.time), fast = best(workouts.filter(w => w.time >= 300), avgRate);
+  const tiles = [['Diese Woche', ...total(workouts.filter(w => inWeek(w, mon)))], ['Letzte Woche', ...total(workouts.filter(w => inWeek(w, prev)))], ['Gesamt', ...total(workouts)],
+    ['Längstes Training', longest ? mmss(longest.time) : '–', longest ? day(longest) : ''],
+    ['Höchste Ø Schlagzahl', fast ? num(avgRate(fast), 1) : '–', fast ? day(fast) : 'zählt ab 5 Minuten']];
+  $('sum').replaceChildren(...tiles.map(([a, b, c]) => el('div', { className: 'card' }, el('span', { textContent: a }), el('b', { textContent: b }), el('small', { textContent: c }))));
+  $('empty').hidden = workouts.length > 0; $('table').hidden = $('trends').hidden = !workouts.length;
+  if (workouts.length && !$('history').hidden) {
+    const weeks = Array.from({ length: 12 }, (_, i) => { const m = weekBack(mon, 11 - i), v = workouts.filter(w => inWeek(w, m)).reduce((a, w) => a + w.time, 0) / 60; return { v, tip: 'Woche ab ' + shortDay(m) + ': ' + num(v) + ' Minuten', m }; });
+    chart($('cWeeks'), weeks, { type: 'bar', max: niceMax(Math.max(10, ...weeks.map(w => w.v))), ticks: [0, 4, 8, 11].map(i => [i, shortDay(weeks[i].m)]) });
+    const recent = workouts.slice(0, 30).reverse().map(w => ({ v: avgRate(w), tip: when(w) + ': Ø ' + num(avgRate(w), 1), w }));
+    chart($('cRates'), recent, { type: 'line', ...range(recent.map(r => r.v), 5), ticks: [...new Set([0, recent.length - 1])].map(i => [i, shortDay(recent[i].w.date)]) });
+  }
+  renderHeart(); renderLoad();
+  $('table').tBodies[0].replaceChildren(...workouts.map(w => {
+    const cells = [['', when(w)], ['', w.label + (w.race === 'won' ? ', Rennen gewonnen' : w.race === 'lost' ? ', Rennen verloren' : '')], ['Zeit', mmss(w.time)], ['Strecke', num(w.dist) + ' m'],
+      ['Schläge', num(w.strokes)], ['Ø pro Minute', num(avgRate(w), 1)], ['Ø Puls', w.hrAvg || '–'], ['Widerstand', w.level || '–'], ['Anstrengung', w.rpe || '–'], ['kcal', num(w.kcal)]];
+    const tr = el('tr', {}, ...cells.map(([l, t]) => { const td = el('td', { textContent: t }); td.dataset.l = l; return td; }));
+    const open = el('button', { textContent: 'Ansehen', onclick: () => openDetail(w) }), del = el('button', { textContent: 'Löschen', className: 'del', onclick: () => {
+      if (confirm('Training vom ' + when(w) + ' endgültig löschen?')) { workouts = workouts.filter(x => x !== w); store('workouts', workouts); for (const i in planDone) if (planDone[i] === w.id) delete planDone[i]; store('plan', planDone); races = races.filter(x => x.id !== w.id); store('races', races); planIndex = null; refresh(); } } });
+    open.setAttribute('aria-label', 'Training vom ' + when(w) + ' ansehen'); del.setAttribute('aria-label', 'Training vom ' + when(w) + ' löschen');
+    tr.append(el('td', {}, open, ' ', del));
+    return tr;
+  }));
+}
+// Wie sich der Puls entwickelt: verglichen wird nur, was mit ähnlicher Schlagzahl gerudert wurde. Die erste Minute zählt nicht, da steigt der Puls noch.
+function heartTrend() {
+  const list = workouts.filter(w => w.hrAvg && w.track?.h.length).slice(0, 60).reverse(), at = (w, lo) => { const v = w.track.h.filter((h, i) => i >= 60 / STEP && h && w.track.r[i] >= lo && w.track.r[i] < lo + 3); return v.length * STEP >= 60 ? { v: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null; };
+  let best = { lo: 0, pts: [], n: 0, level: '' };
+  for (const level of new Set(list.map(w => w.level || ''))) { const same = list.filter(w => (w.level || '') === level); for (let lo = 14; lo <= 38; lo++) { const pts = same.map(w => ({ ...at(w, lo), w })).filter(p => p.v), n = pts.reduce((a, p) => a + p.n, 0); if (pts.length > best.pts.length || pts.length === best.pts.length && n > best.n) best = { lo, pts, n, level }; } }
+  return best;
+}
+function renderHeart() {
+  const any = workouts.some(w => w.hrAvg); $('hearts').hidden = !any;
+  if (!any || $('history').hidden) return;
+  const since = Date.now() - 30 * 864e5; zoneBars($('hZones'), workouts.filter(w => new Date(w.date) > since).flatMap(w => w.track?.h ?? []));
+  const { lo, pts, level } = heartTrend(), ok = pts.length > 1;
+  $('hTitle').textContent = 'Puls bei gleicher Schlagzahl' + (ok ? ' (' + lo + ' bis ' + (lo + 3) + ' pro Minute' + (level ? ', Widerstand ' + level : '') + ')' : '');
+  if (!ok) { $('cHeart').replaceChildren(); $('hNote').textContent = 'Dafür brauche ich mindestens zwei Trainings mit Puls und ähnlicher Schlagzahl, jeweils ab etwa 2 Minuten.'; return; }
+  chart($('cHeart'), pts.map(p => ({ v: p.v, tip: when(p.w) + ': Ø Puls ' + num(p.v) + (p.w.level ? ', Widerstand ' + p.w.level : '') })), { type: 'line', ...range(pts.map(p => p.v), 10), ticks: [0, pts.length - 1].map(i => [i, shortDay(pts[i].w.date)]) });
+  const k = Math.min(3, Math.floor(pts.length / 2)), avg = l => l.reduce((a, p) => a + p.v, 0) / l.length, d = Math.round(avg(pts.slice(-k)) - avg(pts.slice(0, k))), days = (new Date(pts.at(-1).w.date) - new Date(pts[0].w.date)) / 864e5;
+  $('hNote').textContent = days < 14 || pts.length < 4 ? 'Für eine Aussage ist es noch zu früh, dafür brauche ich mindestens 4 vergleichbare Trainings über 2 Wochen. Sinkt die Linie, wirst du wahrscheinlich fitter.' : Math.abs(d) < 3 ? 'Dein Puls ist bei gleicher Schlagzahl praktisch unverändert.' : 'Dein Puls ist zuletzt ' + Math.abs(d) + ' Schläge ' + (d < 0 ? 'niedriger als am Anfang. Du wirst wahrscheinlich fitter.' : 'höher als am Anfang. Schlaf, Wärme oder viel Training können der Grund sein.');
+}
+let shown = null;
+function openDetail(w) {
+  shown = w;
+  $('dTitle').textContent = when(w) + ', ' + w.label;
+  $('dText').textContent = [mmss(w.time), num(w.strokes) + ' Schläge', 'Ø ' + num(avgRate(w), 1) + ' pro Minute', w.level && 'Widerstand ' + w.level, w.hrAvg && 'Ø Puls ' + w.hrAvg + ', höchstens ' + w.hrMax, w.hrIn !== undefined && w.hrIn + ' % im Pulsbereich', w.test && testText(w).join(' ')].filter(Boolean).join(', ');
+  const r = w.track?.r ?? [], h = (w.track?.h ?? []).map(v => v || null), hasR = r.length > 1, hasH = h.filter(Boolean).length > 1;
+  $('dRateCard').hidden = !hasR; $('dHrCard').hidden = $('dZoneCard').hidden = !hasH; $('dNone').hidden = hasR || !!w.track;
+  $('dRace').hidden = w.time < 30; rpeRow($('dRpe'), w.id);
+  if (!$('detail').open) $('detail').showModal();
+  const draw = (id, list, unit) => chart($(id), list.map((v, i) => ({ v, tip: mmss((i + 1) * STEP) + ': ' + num(v ?? 0, 1) + unit })),
+    { type: 'line', ...range(list.filter(v => v !== null), 10), ticks: [0, Math.floor((list.length - 1) / 2), list.length - 1].filter((v, i, a) => a.indexOf(v) === i).map(i => [i, mmss((i + 1) * STEP)]) });
+  if (hasR) draw('cDRate', r, ' Schläge pro Minute');
+  if (hasH) { draw('cDHr', h, ' Schläge pro Minute'); zoneBars($('dZones'), h); }
+}
+$('dClose').onclick = () => $('detail').close();
+$('dRace').onclick = () => {
+  $('detail').close();
+  if (state !== 'idle') return toast('Erst das laufende Training beenden.');
+  $('ghost').value = shown.id; show('train'); toast('Gegner ausgewählt: ' + when(shown));
+};
+
+$('export').onclick = () => {
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ version: 2, workouts, plan: planDone, planCfg, races, league })], { type: 'application/json' })), download: 'ruder-trainings-' + new Date().toLocaleDateString('sv-SE') + '.json' });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('import').onclick = () => $('file').click();
+function cleanWorkout(w) {
+  if (!w || isNaN(Date.parse(w.date)) || ['id', 'strokes', 'dist', 'kcal', 'time'].some(k => !Number.isFinite(w[k]))) throw new Error('ungültig');
+  const r = { date: new Date(w.date).toISOString() };
+  for (const k of ['id', 'strokes', 'dist', 'kcal', 'time']) r[k] = w[k];
+  for (const k of ['mode', 'label', 'level']) r[k] = String(w[k] ?? '');
+  for (const k of ['hrAvg', 'hrMax']) if (Number.isFinite(w[k])) r[k] = w[k];
+  if (Number.isInteger(w.rpe) && w.rpe > 0 && w.rpe < 11) r.rpe = w.rpe; if (KINDS[w.kind]) r.kind = w.kind; if (Number.isFinite(w.hrIn)) r.hrIn = clamp(w.hrIn, 0, 100);
+  { const t = w.test; if (t && ['beat', 'rate', 'hr'].every(k => Number.isFinite(t[k]))) r.test = { beat: t.beat, rate: t.rate, hr: t.hr, drop: Number.isFinite(t.drop) ? t.drop : null, ok: t.ok === true }; }
+  if (['won', 'lost', 'tie'].includes(w.race)) r.race = w.race; if (w.regatta === true) r.regatta = true;
+  if (w.track && ['s', 'r', 'h'].every(k => Array.isArray(w.track[k]) && w.track[k].every(Number.isFinite))) r.track = { s: w.track.s, r: w.track.r, h: w.track.h };
+  return r;
+}
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text()), list = (Array.isArray(data) ? data : data.workouts).map(cleanWorkout), n = workouts.length;
+    for (const [k, v] of Object.entries(data.plan ?? {})) if (PLAN[k] && !(k in planDone) && (v === 'skip' || v === 'done' || Number.isFinite(v))) planDone[k] = v;
+    if (data.planCfg && !Object.keys(planCfg.own).length && planCfg.hard === 2) { planCfg = cleanPlan(data.planCfg); store('plan-cfg', planCfg); buildPlan(); }
+    planIndex = null;
+    store('plan', planDone);
+    { const ids = new Set(races.map(r => r.id)), more = (data.races ?? []).map(cleanRace).filter(r => r && !ids.has(r.id)); if (more.length) { races = [...races, ...more].sort((a, b) => b.id - a.id); store('races', races); } if (leagueOk(data.league) && !league.top && !league.round) { league = { lv: data.league.lv, round: data.league.round, pts: data.league.pts, str: data.league.str, top: clamp(+data.league.top || 0, data.league.lv, LEAGUES.length - 1) }; store('league', league); } }
+    addWorkouts(list);
+    toast(count(workouts.length - n, 'Training', 'Trainings') + ' übernommen');
+  } catch { toast('Das ist keine Sicherung dieser App.'); }
+};
+
+const VIEWS = { home: renderHome, train: renderPlan, plan: renderPlan, regatta: renderRegatta, journey: renderJourney, success: renderSuccess, history: renderHistory, prefs: fillSettings };
+const TITLES = { home: 'Bereit für deine nächste Etappe?', train: 'Training', plan: 'Training', regatta: 'Rennen', journey: 'Deine Ruderreise', history: 'Verlauf', success: 'Verlauf', prefs: 'Einstellungen' };
+const TABS = [[['train', 'Neues Training'], ['plan', 'Trainingsplan']], [['history', 'Trainings'], ['success', 'Erfolge']]];
+function show(view) {
+  if (finale && view !== 'train') endFinale();
+  if (tour && view !== 'journey') closeRide();
+  for (const id in VIEWS) $(id).hidden = id !== view;
+  const tabs = TABS.find(t => t.some(([id]) => id === view)), main = tabs ? tabs[0][0] : view;
+  for (const b of document.querySelectorAll('nav button')) b.dataset.view === main ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  $('title').textContent = view === 'train' && finale ? 'Im Ziel' : view === 'train' && state !== 'idle' ? session?.rc ? 'Rennen läuft' : 'Training läuft' : TITLES[view];
+  $('tabs').hidden = !tabs || view === 'train' && (state !== 'idle' || !!finale);
+  if (tabs) $('tabs').replaceChildren(...tabs.map(([id, text]) => { const b = el('button', { textContent: text }); b.dataset.view = id; b.setAttribute('aria-pressed', id === view); return b; }));
+  VIEWS[view]();
+  scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+let resizeTimer;
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!$('home').hidden) renderHome(); if (!$('history').hidden) renderHistory(); if (!$('journey').hidden) renderJourney(); if ($('detail').open) openDetail(shown); }, 150); });
+
+/* ---------- Simulierte Geräte: gleiche Pakete wie das echte Q1S ---------- */
+let demoRate = 26;
+function startDemo() {
+  let t = 80, exact = 34;
+  setConn(true, 'Demo-Rudergerät', false);
+  setInterval(() => {
+    const rate = demoRate + 3 * Math.sin(t / 25);
+    t++; exact += rate / 60;
+    const strokes = Math.floor(exact), d = strokes * 5, k = Math.round(strokes / 7), p = Math.round(rate * 5.3), q = Math.round(5000 / rate);
+    const send = a => onData(parseRower(new DataView(Uint8Array.from(a).buffer)));
+    send([0xff, 0, 0x36, d & 255, d >> 8 & 255, d >> 16, q & 255, q >> 8, 0xdc, 0, p & 255, p >> 8, 0x5a, 0, 0, 0]);
+    send([0, 0x0b, Math.round(rate * 2), strokes & 255, strokes >> 8, k & 255, k >> 8, 0, 0, 0, 0, t & 255, t >> 8]);
+  }, 1000 / Math.max(1, Number(demo) || 1));
+}
+function startHrDemo() {
+  let i = 0;
+  setHr(true, 'Demo-Pulsgurt', false);
+  setInterval(() => { i++; onHr(parseHr(new DataView(Uint8Array.from([0, Math.round(125 + 25 * Math.sin(i / 20))]).buffer))); }, 500);
+}
+
+fillSettings();
+fillVoices();
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = fillVoices;
+// Chrome liefert die Google-Stimme nach dem Öffnen manchmal nicht mit. Einmal neu laden holt sie, aber nur, solange noch niemand etwas angeklickt hat.
+{ let used = false; for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { used = true; }, { once: true, capture: true });
+  setTimeout(() => { try { if (used || state !== 'idle' || connected || connBusy || !navigator.onLine || settings.voice === 'off' || !window.chrome || !('speechSynthesis' in window) || voices().some(v => voiceScore(v) >= 60) || sessionStorage.getItem('ruder-stimme')) return; sessionStorage.setItem('ruder-stimme', '1'); location.reload(); } catch { /* dann eben die Windows-Stimme */ } }, 900); }
+const draft = load('draft', null); // Seite mitten im Training geschlossen: nicht verlieren
+if (draft) store('draft', null);
+if (draft?.strokes) { // eine Planeinheit auch nach dem Schließen mitten im Training abhaken
+  const i = draft.plan ?? null; delete draft.plan; const u = i !== null ? unitFits(draft, i) ? i : null : unitFor(draft); if (u !== null && !(u in planDone)) { planDone[u] = draft.id; store('plan', planDone); }
+}
+if (draft?.strokes && addWorkouts([draft])) toast('Dein letztes Training wurde gerettet und im Verlauf gespeichert.');
+else refresh();
+if (demo) $('connText').textContent = 'Demo';
+showStats(); show('home');
+</script>
+</body>
+</html>
