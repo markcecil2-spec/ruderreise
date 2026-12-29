@@ -141,9 +141,11 @@
   #hudFin { position: absolute; inset: 17% 0 auto; text-align: center; pointer-events: none; text-shadow: 0 3px 18px rgb(0 0 0 / .6); animation: finIn .7s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .6s; } #hudFin[hidden] { display: none; } #hudFin b { display: block; font-size: clamp(44px, 8vw, 150px); line-height: 1.05; font-weight: 800; } #hudFin span { font-size: clamp(24px, 3.4vw, 62px); font-weight: 700; }
   @keyframes finIn { from { opacity: 0; transform: scale(.6); } } @media (prefers-reduced-motion: reduce) { #hudFin { animation: none; } }
   .ride.finale #hudAll, .ride.finale #rideMap, .ride.finale #rideBar, .ride.finale .rideBtns button:not(#finSkip) { display: none !important; } .ride:not(.finale) #finSkip { display: none; } #live.finale > :not(#rideBox) { display: none; } #live.finale .ride { height: calc(100vh - 150px); }
-  #raceBox.over { margin-right: 4vw; background: rgb(250 247 241 / .94); animation: finIn .6s ease-out both; } #raceBox.over::backdrop { background: none; } @media (max-width: 899px) { #raceBox.over { margin: auto auto 14px; max-height: 66vh; } }
+  #raceBox.over, #doneBox.over { margin-right: 4vw; background: rgb(250 247 241 / .94); animation: finIn .6s ease-out both; } #raceBox.over::backdrop, #doneBox.over::backdrop { background: none; } @media (max-width: 899px) { #raceBox.over, #doneBox.over { margin: auto auto 14px; max-height: 66vh; } }
   .bar { height: 12px; border-radius: 6px; background: #e6ebe1; overflow: hidden; margin: 8px 0; }
   .bar i { display: block; height: 100%; background: var(--data); border-radius: 6px; }
+  .spanHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .spanHead h2, .spanHead .modes { margin: 0; } .spanRow { display: flex; align-items: flex-end; gap: 20px 56px; flex-wrap: wrap; margin-top: 14px; } #spanMain b { display: block; font-size: 52px; line-height: 1.05; font-variant-numeric: tabular-nums; } #spanMain span { color: var(--soft); } #spanFacts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; } #spanFacts dt { color: var(--soft); font-size: 14px; } #spanFacts dd { margin: 0; font-size: 22px; font-weight: 700; } #spanBox { margin-bottom: 16px; }
+  #table tr.sumDay td { font-weight: 700; } #table tr.part td { background: rgb(0 0 0 / .025); } #table tr.part td:first-child { padding-left: 26px; }
   .sum { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .sum b { font-size: 28px; display: block; line-height: 1.2; }
   .sum span, .sum small { color: var(--soft); display: block; }
@@ -164,6 +166,8 @@
   .badge.ok { border: 2px solid var(--green2); background: #fff; color: var(--ink); }
   .badge b, .badge span { display: block; }
   .journey { grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr); align-items: start; }
+  .smap { position: relative; height: min(76vh, 860px); min-height: 380px; border-radius: 12px; overflow: hidden; background: #e8ebe4; } .smap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } .smap canvas:active { cursor: grabbing; } .smap canvas:focus-visible { outline: 3px solid #4d7a22; outline-offset: -3px; }
+  .smap .zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; } .smap .zoom button { width: 46px; height: 46px; padding: 0; font-size: 24px; line-height: 1; border-radius: 10px; border: 0; background: #fff; color: var(--ink); box-shadow: 0 1px 6px rgb(0 0 0 / .3); cursor: pointer; } .smap small { position: absolute; right: 0; bottom: 0; background: rgb(255 255 255 / .82); padding: 2px 8px; font-size: 11px; color: #333; border-radius: 6px 0 0 0; } @media (max-width: 899px) { .smap { height: 62vh; } }
   #map svg { display: block; margin: 0 auto; max-width: 100%; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; touch-action: pan-y; }
@@ -387,10 +391,11 @@
   </section>
 
   <section id="history" hidden>
+    <div class="card" id="spanBox"><div class="spanHead"><h2>Deine Ruderzeit</h2><div class="modes" id="spanPick" role="group" aria-label="Zeitraum"></div></div><div class="spanRow"><div id="spanMain"><b id="spanTime"></b><span id="spanText"></span></div><dl id="spanFacts"></dl></div></div>
     <div class="grid sum" id="sum"></div>
     <div class="grid two" id="trends">
       <div class="card"><h2>Minuten pro Woche</h2><div class="chart" id="cWeeks"></div></div>
-      <div class="card"><h2>Ø Schläge pro Minute, letzte Trainings</h2><div class="chart" id="cRates"></div></div>
+      <div class="card"><h2>Ø Schläge pro Minute, je Tag</h2><div class="chart" id="cRates"></div><p class="note" id="rateNote"></p></div>
     </div>
     <div class="grid two" id="hearts">
       <div class="card"><h2>Pulsbereiche, letzte 30 Tage</h2><div id="hZones"></div></div>
@@ -634,7 +639,7 @@ function rpeRow(box, id) {
   box.replaceChildren(el('h2', { textContent: 'Wie anstrengend war\u2019s?' }), row, el('small', { textContent: w.rpe ? w.rpe + ' von 10: ' + RPE[w.rpe] : '1 = sehr leicht, 10 = alles gegeben' }));
 }
 function showDone(w, msg) {
-  $('oTitle').textContent = msg[0].startsWith('Ziel') ? 'Geschafft!' : 'Training gespeichert'; const l = [w.label + ': ' + mmss(w.time) + ', ' + num(w.strokes) + ' Schläge, Ø ' + num(avgRate(w), 1) + ' pro Minute', ...msg.slice(1)];
+  $('oTitle').textContent = finale?.done || msg[0].startsWith('Ziel') ? 'Geschafft!' : 'Training gespeichert'; const l = [w.label + ': ' + mmss(w.time) + ', ' + num(w.strokes) + ' Schläge, Ø ' + num(avgRate(w), 1) + ' pro Minute', ...msg.slice(1)];
   if (w.hrIn !== undefined) l.push('Im Pulsbereich: ' + w.hrIn + ' % der Zeit nach dem Aufwärmen'); if (w.test) l.push(...testText(w));
   $('oList').replaceChildren(...l.map(t => el('p', { textContent: t }))); rpeRow($('oRpe'), w.id); $('doneBox').showModal();
 }
@@ -721,7 +726,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && st
 /* ---------- 3D-Flussfahrt ---------- */
 let rideDead = false; // Grafik ausgefallen: bis zum Neuladen ohne 3D
 let ride = null, rideLoad = null, riding = false, tour = null, figureLoad = null;
-const addScript = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => no(new Error(src + ' fehlt')) })));
+const scripts = {}, addScript = src => scripts[src] ??= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => { delete scripts[src]; no(new Error(src + ' fehlt')); } })));
 const loadFigure = () => figureLoad ??= (async () => { for (const f of ['three.min.js', 'figur.js', 'figurin.js', 'boot.js']) await addScript(f); await Boot.load(); })().catch(err => { figureLoad = null; throw err; });
 function loadRide() {
   return rideLoad ??= (async () => {
@@ -813,6 +818,7 @@ function renderRide(fresh) {
   $('hudHrBox').hidden = !hrOn; $('hudHr').textContent = $('vHr').textContent; $('hudHrLabel').textContent = ['Puls', zone(pulse())].filter(Boolean).join(', ');
   renderStats();
   if (!ride) return;
+  ride.left = s.rc || !s.goal && !s.iv ? Infinity : s.iv ? s.iv.round < s.iv.rounds ? Infinity : s.iv.left + (s.iv.working && s.iv.steps && s.kind === 'test' ? s.iv.rest : 0) : s.mode === 'time' ? s.goal - s.time : (s.goal - s.dist) / Math.max(1, now.rate * M_PER_STROKE / 60); // kurz vor dem Ziel keine Kameraflüge mehr
   ride.set({ s: ridePos(), rate: fresh && pulling() ? now.rate : 0, lead: s.ghost ? s.race ? s.raceLead : lead() : null, done: s.rc ? s.dist : s.strokes * M_PER_STROKE, field: s.rc ? s.rc.field.map(q => raceBoat(q)) : null });
   soundSpeed(); if (ride.loading) info.push('Landschaft lädt …');
   if (iv || s.rc || state !== 'run' || !connected) info.push($('phase').textContent);
@@ -875,7 +881,7 @@ $('tourGo').onclick = () => {
     if (tour !== mine || !ride) return;
     $('hudMsg').textContent = mine.note; if (from > Fluss.END && !Fluss.dream(from)) { closeRide(); return toast('Der erfundene Fluss fehlt.'); }
     let at = performance.now();
-    mine.timer = setInterval(() => { const t = performance.now(), end = Fluss.endOf(from); if (ride.halt) { at = t; return; } mine.s = Math.min(end, mine.s + (t - at) / 1000 * 26 / 60 * 5 * 3); at = t; ride.set({ s: mine.s, rate: mine.s < end ? 26 : 0, boost: 3, done: mine.s - from }); $('hudNext').textContent = ride.next(); $('hudMsg').textContent = ride.loading ? 'Landschaft lädt …' : mine.s >= end ? 'Ziel erreicht' : mine.note; soundSpeed(); }, 200);
+    ride.left = Infinity; mine.timer = setInterval(() => { const t = performance.now(), end = Fluss.endOf(from); if (ride.halt) { at = t; return; } mine.s = Math.min(end, mine.s + (t - at) / 1000 * 26 / 60 * 5 * 3); at = t; ride.set({ s: mine.s, rate: mine.s < end ? 26 : 0, boost: 3, done: mine.s - from }); $('hudNext').textContent = ride.next(); $('hudMsg').textContent = ride.loading ? 'Landschaft lädt …' : mine.s >= end ? 'Ziel erreicht' : mine.note; soundSpeed(); }, 200);
   });
 };
 $('rideEnd').onclick = closeRide;
@@ -1140,8 +1146,9 @@ function finish(goalReached) {
   note(goalReached ? 'Ziel erreicht' : 'Beendet');
   const r = record(), rc = session.rc, plan = session.plan !== null && (goalReached || unitFits(r, session.plan)) ? session.plan : session.plan ?? (rc ? null : unitFor(r)), ticked = plan !== null && (goalReached || unitFits(r, plan)), res = rc && r.strokes ? endRace(r, session, goalReached) : null;
   state = 'idle'; session = null; beat = null; renderRace(); $('live').classList.remove('racing');
-  const party = !!res && riding && ride && !ride.loading; if (party) startFinale(res, rc); else if (riding) closeRide();
-  store('draft', null); if (res) cheer(res.place < 4);
+  const feast = !rc && r.strokes && r.time >= 60 && (goalReached || ticked || r.mode === 'free' && r.time >= 300), party = (!!res || feast) && riding && ride && !ride.loading && !rideDead; // geschafft: erst feiern, dann das Ergebnis
+  if (party) startFinale(res, rc, feast ? { w: r, s: ride.state.target } : null); else if (riding) closeRide();
+  store('draft', null); if (res) cheer(res.place < 4); else if (party) cheer(true);
   if (!party) { $('setup').hidden = false; $('live').hidden = true; }
   wakeLock?.release().catch(() => {}); wakeLock = null;
   if (!r.strokes) { if ('speechSynthesis' in window) speechSynthesis.cancel(); return toast('Nichts gespeichert, es gab keinen Schlag.'); }
@@ -1153,7 +1160,7 @@ function finish(goalReached) {
   const fresh = updateBadges();
   if (fresh.length) { msg.push('Neues Abzeichen: ' + fresh.join(', ')); talk.push('Neues Abzeichen: ' + fresh.join(', ')); }
   if (res) talk.unshift(res.place === 1 ? 'Gewonnen!' : 'Platz ' + res.place, ...res.notes);
-  if (party) { finale.talk = talk.join('. '); finale.msg = saved ? msg.join('. ') : ''; say('Im Ziel!'); beep(1320); return show('train'); }
+  if (party) { finale.talk = talk.join('. '); finale.msg = feast ? saved ? msg : ['Achtung: Das Training konnte nicht gespeichert werden.'] : saved ? msg.join('. ') : ''; if (feast && r.test?.hr) finale.talk += '. Dein Puls im Test: ' + r.test.hr; say(feast ? 'Geschafft! Lass dich feiern!' : 'Im Ziel!'); beep(1320); return show('train'); }
   const ask = !res && r.time >= 60; if (r.test?.hr) talk.push('Dein Puls im Test: ' + r.test.hr); if (saved && !ask) toast(msg.join('. ')); if (!saved) toast('Achtung: Das Training konnte nicht gespeichert werden.');
   say(talk.join('. '));
   beep(goalReached ? 1320 : 660);
@@ -1281,26 +1288,27 @@ function endRace(r, s, reached) { // liefert das Ergebnis und schreibt Bestzeit 
   return res;
 }
 /* Zieleinlauf: Boot rollt aus, Kamera kreist, Jubel. Danach kommt die Ergebnistafel über das Bild. Gespeichert ist da schon alles. */
-let finale = null, crowd = null; const FIN_SEC = 9.5;
+let finale = null, crowd = null; const FIN_SEC = 9.5, PARTY_SEC = 13;
 async function cheer(big) { const f = finale; try { if (!audio) return; const b = await Klang.cheer(audio.sampleRate, big); if (finale !== f) return; const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = b; g.gain.value = .5 / (b.peak || 1); s.connect(g).connect(audio.destination); s.start(); crowd = { s, g }; s.onended = () => { if (crowd?.s === s) crowd = null; }; } catch { /* ohne Jubel */ } }
-function startFinale(res, rc) {
-  setKino(false, true); finale = { res, rc, t: 0, last: Date.now(), shown: false }; $('rideBox').classList.add('finale'); $('live').classList.add('finale');
-  $('finTime').textContent = rtime(rc.end); $('hudFin').hidden = false; $('hudFin').style.opacity = 1; ride.halt = false; ride.finale(res.place < 4); finaleTick();
+function startFinale(res, rc, done) { // done: geschafftes Training ohne Rennen, mit { w: Training, s: Ort des Boots }
+  setKino(false, true); finale = { res, rc, done, t: 0, last: Date.now(), shown: false }; $('rideBox').classList.add('finale'); $('live').classList.add('finale');
+  $('hudFin').firstChild.textContent = done ? 'Geschafft!' : 'Im Ziel!'; $('finTime').textContent = done ? minutes(Math.max(1, Math.round(done.w.time / 60))) + ', ' + num(done.w.strokes) + ' Schläge' : rtime(rc.end); $('hudFin').hidden = false; $('hudFin').style.opacity = 1; ride.halt = false; ride.finale(done ? true : res.place < 4); finaleTick();
 }
 function finaleTick() {
-  const f = finale, n = Date.now(), dt = (n - f.last) / 1000; f.last = n; f.t += dt; f.rc.t += dt;
-  ride.set({ s: RSTART + f.rc.goal + 20 * (1 - Math.exp(-f.t / 6)), rate: 0, field: f.rc.field.map(q => raceBoat(q, f.rc, true)) }); klang?.speed(1.6 * Math.exp(-f.t / 5));
+  const f = finale, n = Date.now(), dt = (n - f.last) / 1000; f.last = n; f.t += dt; const roll = 20 * (1 - Math.exp(-f.t / 6));
+  if (f.done) ride.set({ s: f.done.s + roll, rate: 0 }); else { f.rc.t += dt;
+  ride.set({ s: RSTART + f.rc.goal + roll, rate: 0, field: f.rc.field.map(q => raceBoat(q, f.rc, true)) }); } klang?.speed(1.6 * Math.exp(-f.t / 5));
   if (f.t > 4.5) $('hudFin').style.opacity = 0; // danach freie Sicht
-  if (f.t > FIN_SEC && !f.shown) finaleBoard();
+  if (f.t > (f.done ? PARTY_SEC : FIN_SEC) && !f.shown) finaleBoard();
 }
 function finaleBoard() {
-  const f = finale; if (!f || f.shown) return; f.shown = true; $('hudFin').style.opacity = 0; $('finSkip').hidden = true; ride.board(); $('raceBox').classList.add('over'); showResult(f.res); say(f.talk); if (f.msg) toast(f.msg);
+  const f = finale; if (!f || f.shown) return; f.shown = true; $('hudFin').style.opacity = 0; $('finSkip').hidden = true; ride.board(); const box = $(f.done ? 'doneBox' : 'raceBox'); box.classList.add('over'); if (f.done) showDone(f.done.w, f.msg); else showResult(f.res); say(f.talk); if (!f.done && f.msg) toast(f.msg);
 }
 function endFinale() {
   if (!finale) return; finale = null; if (crowd) { crowd.g.gain.setTargetAtTime(0, audio.currentTime, .15); crowd.s.stop(audio.currentTime + 1); }
-  $('raceBox').classList.remove('over'); if ($('raceBox').open) $('raceBox').close(); ride.finale(null); $('rideBox').classList.remove('finale'); $('live').classList.remove('finale'); $('hudFin').hidden = true; $('finSkip').hidden = false; closeRide(); $('setup').hidden = false; $('live').hidden = true;
+  for (const id of ['raceBox', 'doneBox']) { $(id).classList.remove('over'); if ($(id).open) $(id).close(); } ride.finale(null); $('rideBox').classList.remove('finale'); $('live').classList.remove('finale'); $('hudFin').hidden = true; $('finSkip').hidden = false; closeRide(); $('setup').hidden = false; $('live').hidden = true;
 }
-$('finSkip').onclick = finaleBoard; $('raceBox').addEventListener('close', () => { if (finale) { endFinale(); show('regatta'); } });
+$('finSkip').onclick = finaleBoard; $('raceBox').addEventListener('close', () => { if (finale) { endFinale(); show('regatta'); } }); $('doneBox').addEventListener('close', () => { if (finale) { endFinale(); show('history'); } });
 const raceRow = (...c) => el('tr', {}, ...c.map(t => el('td', { textContent: t })));
 function showResult(res) {
   const lg = res.o.kind === 'league'; $('rTitle').textContent = res.place === 1 ? 'Gewonnen!' : 'Platz ' + res.place + ' von ' + res.list.length; $('rSub').textContent = num(res.o.dist) + ' m, ' + raceKind(res.o) + '. Dein Schnitt: ' + num(res.o.dist / M_PER_STROKE / res.list[res.place - 1].T * 60, 0) + ' Schläge pro Minute.';
@@ -1457,16 +1465,63 @@ const PLACES = [
 ].map(([name, km, lat, lon, side]) => ({ name, km, lat, lon, side }));
 const STATIONS = PLACES.slice(1), MOUTH = PLACES.findIndex(p => p.name === 'Mannheim');
 const totalDist = () => workouts.reduce((a, w) => a + w.dist, 0);
-let mapNear = false, mapLoad = null;
+let mapNear = false, mapKind = load('map-kind', 'street');
 const TOWNS = [['Stuttgart', 48.777, 9.18], ['Ludwigsburg', 48.897, 9.192], ['Göppingen', 48.703, 9.652], ['Tübingen', 48.52, 9.057], ['Mosbach', 49.353, 9.146], ['Sinsheim', 49.253, 8.879], ['Pforzheim', 48.892, 8.695], ['Karlsruhe', 49.007, 8.404], ['Frankfurt', 50.11, 8.68], ['Trier', 49.757, 6.641], ['Aachen', 50.776, 6.084], ['Dortmund', 51.514, 7.465], ['Eindhoven', 51.44, 5.478], ['Utrecht', 52.09, 5.12], ['Amsterdam', 52.37, 4.9], ['Antwerpen', 51.22, 4.4]];
+/* Straßenkarte zum Schieben und Zoomen. Kacheln vom Bundesamt für Kartographie und Geodäsie, kommen live aus dem Internet: basemap.de für Deutschland, TopPlusOpen für den Rhein bis zur Nordsee. */
+const TILES = [
+  { url: (z, x, y) => `https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_farbe/default/GLOBAL_WEBMERCATOR/${z}/${y}/${x}.png`, by: '© GeoBasis-DE / BKG (2026) CC BY 4.0', max: 19 },
+  { url: (z, x, y) => `https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/${z}/${y}/${x}.png`, by: '© BKG (2026) dl-de/by-2-0, Datenquellen: sgx.geodatenzentrum.de/web_public/Datenquellen_TopPlus_Open.pdf', max: 18 }];
+const street = { box: null, view: null, img: new Map(), dead: false, good: 0, bad: 0, raf: 0 };
+const merc = (la, lo) => [(lo + 180) / 360, .5 - Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) / (2 * Math.PI)];
+function fromUtm(E, N) { // UTM 32 nach Breite und Länge
+  const a = 6378137, e2 = .00669438, ep = e2 / (1 - e2), m = N / .9996 / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64)), q = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2)), p = m + (1.5 * q - 27 * q ** 3 / 32) * Math.sin(2 * m) + 21 * q * q / 16 * Math.sin(4 * m) + 151 * q ** 3 / 96 * Math.sin(6 * m);
+  const s = Math.sin(p), c = Math.cos(p), n = a / Math.sqrt(1 - e2 * s * s), t = (s / c) ** 2, C = ep * c * c, r = a * (1 - e2) / (1 - e2 * s * s) ** 1.5, D = (E - 5e5) / (n * .9996);
+  return [(p - n * s / c / r * (D * D / 2 - (5 + 3 * t + 10 * C - 4 * C * C - 9 * ep) * D ** 4 / 24)) * 180 / Math.PI, 9 + (D - (1 + 2 * t + C) * D ** 3 / 6) / c * 180 / Math.PI];
+}
+const kindBtn = (text, kind) => { const b = el('button', { type: 'button', className: 'btn', textContent: text }); b.onclick = () => { mapKind = kind; store('map-kind', kind); street.dead = false; street.good = street.bad = 0; renderJourney(); }; return b; };
+function drawStreet(km, next, stage, M) {
+  const first = stage[0] === PLACES[0], src = TILES[first ? 0 : 1], coarse = k => { const j = Math.max(1, stage.findIndex(p => p.km >= k)); return M.at(M.st[j - 1] + (M.st[j] - M.st[j - 1]) * clamp((k - stage[j - 1].km) / (stage[j].km - stage[j - 1].km), 0, 1)); };
+  if (!M.fine) { M.fine = []; if (first && typeof STRECKE !== 'undefined') { let x = 0, y = 0; M.fine = STRECKE.x.map((v, i) => { x += v / 10; y += STRECKE.y[i] / 10; return fromUtm(x + 529000, 5395000 - y); }).slice(0, Math.floor(45100 / STRECKE.step)); } M.cut = M.fine.length ? 45.1 : 0; }
+  const ll = k => k < M.cut ? M.fine[Math.min(M.fine.length - 1, Math.round(k * 1000 / STRECKE.step))] : coarse(k), rest = M.cut ? M.p.slice(coarse(M.cut)[2]) : M.p, way = [...M.fine.filter((p, i) => i % 4 === 0), ...rest].map(p => merc(p[0], p[1])), boat = merc(...ll(km)), S = street;
+  const done = km < M.cut ? Math.ceil(km * 1000 / STRECKE.step / 4) : Math.ceil(M.fine.length / 4) + Math.max(0, coarse(km)[2] - (M.cut ? coarse(M.cut)[2] : 0));
+  const box = el('div', { className: 'smap' }), cv = el('canvas', { tabIndex: 0 }), g = cv.getContext('2d'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Straßenkarte der Flussreise, ' + $('jTitle').textContent + '. Pfeiltasten verschieben, Plus und Minus zoomen.');
+  const size = z => 256 * 2 ** z, draw = () => { cancelAnimationFrame(S.raf); S.raf = requestAnimationFrame(paint); };
+  const fit = () => { const xs = way.map(p => p[0]), ys = way.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: Math.log2(Math.min((box.clientWidth - 90) / (x1 - x0), (box.clientHeight - 70) / (y1 - y0)) / 256) }; };
+  const zoomTo = (z, px = box.clientWidth / 2, py = box.clientHeight / 2) => { const v = S.view, dx = px - box.clientWidth / 2, dy = py - box.clientHeight / 2, a = size(v.z); z = clamp(z, 6, src.max); v.x += dx / a - dx / size(z); v.y += dy / a - dy / size(z); v.z = z; draw(); };
+  const tile = (z, x, y) => { const k = src.max + '/' + z + '/' + x + '/' + y; let t = S.img.get(k); if (t) { S.img.delete(k); S.img.set(k, t); return t; } t = new Image(); t.referrerPolicy = 'no-referrer'; t.onload = () => { S.good++; draw(); }; t.onerror = () => { t.failed = true; S.bad++; if (!S.good && S.bad > 5 && !S.dead) { S.dead = true; toast('Die Straßenkarte braucht Internet. Solange siehst du das Relief.'); renderJourney(); } }; t.src = src.url(z, x, y); S.img.set(k, t); if (S.img.size > 500) S.img.delete(S.img.keys().next().value); return t; };
+  function paint() {
+    if (!box.isConnected || $('journey').hidden) return; const r = Math.min(2, devicePixelRatio || 1), W = box.clientWidth, H = box.clientHeight, v = S.view; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); } g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#e8ebe4'; g.fillRect(0, 0, W, H);
+    const Z = clamp(Math.round(v.z + (r > 1.5 ? .5 : .1)), 6, src.max), n = 2 ** Z, a = size(v.z), w = a / n, ox = W / 2 - v.x * a, oy = H / 2 - v.y * a, at = p => [ox + p[0] * a, oy + p[1] * a];
+    for (let y = Math.max(0, Math.floor(-oy / w)); y * w + oy < H; y++) for (let x = Math.max(0, Math.floor(-ox / w)); x * w + ox < W; x++) { const X = ox + x * w, Y = oy + y * w, t = tile(Z, x, y); if (t.complete && t.naturalWidth) { g.drawImage(t, X, Y, w + .6, w + .6); continue; }
+      for (let d = 1; d < 6; d++) { const u = S.img.get(src.max + '/' + (Z - d) + '/' + (x >> d) + '/' + (y >> d)); if (u?.complete && u.naturalWidth) { const f = 256 / 2 ** d; g.drawImage(u, (x % 2 ** d) * f, (y % 2 ** d) * f, f, f, X, Y, w + .6, w + .6); break; } } }
+    g.lineJoin = g.lineCap = 'round'; const line = (l, c, b) => { g.strokeStyle = c; g.lineWidth = b; g.beginPath(); for (const p of l) g.lineTo(...at(p)); g.stroke(); }, thick = clamp(4 + (v.z - 10) * .7, 4, 9); g.globalAlpha = .9; line(way, '#fff', thick + 4); line(way, '#2f7fa3', thick); g.globalAlpha = 1; if (km > 0) line([...way.slice(0, done), boat], '#e07b1c', thick);
+    const used = [], label = (p, t, bold, far) => { const [x, y] = at(p); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) return; g.font = (bold ? 700 : 500) + ' ' + (bold ? 14 : 12) + 'px system-ui, sans-serif'; const b = g.measureText(t).width + 14, h = bold ? 24 : 20; for (const [bx, by] of [[x + far, y - h / 2], [x - far - b, y - h / 2], [x - b / 2, y - far - h], [x - b / 2, y + far]]) { if (bx < 2 || by < 2 || bx + b > W - 2 || by + h > H - 2 || used.some(q => bx < q[2] && bx + b > q[0] && by < q[3] && by + h > q[1])) continue; used.push([bx, by, bx + b, by + h]); g.fillStyle = bold ? 'rgba(15,48,42,.92)' : 'rgba(255,255,255,.9)'; g.beginPath(); g.roundRect(bx, by, b, h, 6); g.fill(); g.fillStyle = bold ? '#fff' : '#23424a'; g.textBaseline = 'middle'; g.fillText(t, bx + 7, by + h / 2 + .5); break; } }, dot = (p, r, c, e) => { const [x, y] = at(p); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); g.lineWidth = 2.5; g.strokeStyle = e; g.stroke(); };
+    const [bx, by] = at(boat); used.push([bx - 14, by - 14, bx + 14, by + 14]); for (const p of [next, ...stage].filter((p, i, l) => stage.includes(p) && l.indexOf(p) === i)) { const q = merc(...ll(p.km)); dot(q, 6, p.km <= km ? '#e07b1c' : '#fff', p.km <= km ? '#fff' : '#0f302a'); label(q, p.name, true, 11); }
+    const gap = v.z > 14 ? 1 : v.z > 11.5 ? 5 : v.z > 10 ? 10 : 0; if (gap) for (let k = Math.ceil(stage[0].km / gap) * gap; k < stage.at(-1).km; k += gap) { const q = merc(...ll(k)); if (stage.some(p => Math.abs(p.km - k) < .4)) continue; dot(q, 3, '#fff', '#2f7fa3'); label(q, 'km ' + k, false, 8); }
+    g.globalAlpha = .28; g.fillStyle = '#e07b1c'; g.beginPath(); g.arc(bx, by, 20, 0, 7); g.fill(); g.globalAlpha = 1; dot(boat, 10, '#e07b1c', '#fff');
+  }
+  const P = new Map(); let gapWas = 0;
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); gapWas = 0; };
+  cv.onpointermove = e => { const o = P.get(e.pointerId); if (!o) return; const a = size(S.view.z), f = P.size > 1 ? .5 : 1; S.view.x -= (e.clientX - o[0]) * f / a; S.view.y -= (e.clientY - o[1]) * f / a; P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (P.size === 2) { const [p, q] = [...P.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]), b = cv.getBoundingClientRect(); if (gapWas && d) zoomTo(S.view.z + Math.log2(d / gapWas), (p[0] + q[0]) / 2 - b.left, (p[1] + q[1]) / 2 - b.top); gapWas = d; } draw(); };
+  cv.onpointerup = cv.onpointercancel = e => { P.delete(e.pointerId); gapWas = 0; };
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoomTo(S.view.z - clamp(e.deltaY, -120, 120) / 240, e.offsetX, e.offsetY); }, { passive: false }); cv.ondblclick = e => zoomTo(S.view.z + 1, e.offsetX, e.offsetY);
+  cv.onkeydown = e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { S.view.x += m[0] * 90 / size(S.view.z); S.view.y += m[1] * 90 / size(S.view.z); draw(); } else if (e.key === '+') zoomTo(S.view.z + .5); else if (e.key === '-') zoomTo(S.view.z - .5); else return; e.preventDefault(); };
+  const zb = (t, label, f) => { const b = el('button', { type: 'button', textContent: t, title: label }); b.setAttribute('aria-label', label); b.onclick = f; return b; }, bt = (t, f) => { const b = el('button', { type: 'button', className: 'btn', textContent: t }); b.onclick = f; return b; };
+  box.append(cv, el('div', { className: 'zoom' }, zb('+', 'Näher', () => zoomTo(S.view.z + 1)), zb('−', 'Weiter weg', () => zoomTo(S.view.z - 1))), el('small', { textContent: src.by + (first ? ', Flusslauf © OpenStreetMap-Mitwirkende' : '') }));
+  const home = z => { S.view = { x: boat[0], y: boat[1], z }; draw(); }, head = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px' }, el('h2', { textContent: first ? 'Etappe 1: Neckar' : 'Etappe 2: Rhein bis zur Nordsee', style: 'margin:0' }), el('div', { className: 'row', style: 'margin:0' }, bt('Zu meinem Boot', () => home(16)), bt('Ganze Etappe', () => { S.view = fit(); draw(); }), kindBtn('Relief', 'relief')));
+  $('map').replaceChildren(head, box); const key = first + '|' + km.toFixed(2); if (!S.view || S.key !== key) { S.key = key; S.view = { x: boat[0], y: boat[1], z: first ? 13.4 : 10 }; } S.box = box; S.draw = draw; draw();
+}
+addEventListener('resize', () => street.draw?.());
 async function drawJourney(km, next, stage) { // echter Flusslauf auf einem Relief
-  await (mapLoad ??= addScript('reise.js')); const M = REISE[stage[0] === PLACES[0] ? 0 : 1];
+  await addScript('reise.js'); const M = REISE[stage[0] === PLACES[0] ? 0 : 1];
   if (!M.at) { // Weg entlang des Flusses, Stationen auf den nächsten Punkt legen, dazwischen nach Länge verteilen
     const c = Math.cos(M.p[0][0] * Math.PI / 180); M.d = [0]; for (let i = 1; i < M.p.length; i++) M.d.push(M.d[i - 1] + Math.hypot(M.p[i][0] - M.p[i - 1][0], (M.p[i][1] - M.p[i - 1][1]) * c));
     let from = 0; M.st = stage.map((p, j) => { if (!j) return 0; if (j === stage.length - 1) return M.d.at(-1); let best = 1e9, at = from; for (let i = from; i < M.p.length; i++) { const e = Math.hypot(M.p[i][0] - p.lat, (M.p[i][1] - p.lon) * c); if (e < best) { best = e; at = i; } } from = at; return M.d[at]; });
     M.at = d => { let i = M.d.findIndex(v => v >= d); if (i < 1) i = d <= 0 ? 1 : M.d.length - 1; const f = clamp((d - M.d[i - 1]) / (M.d[i] - M.d[i - 1] || 1), 0, 1); return [0, 1].map(k => M.p[i - 1][k] + (M.p[i][k] - M.p[i - 1][k]) * f).concat(i); };
   }
-  const W = 1000, HH = W * M.h / M.w, xy = q => [(q[1] - M.x0) / (M.x1 - M.x0) * W, (M.y1 - q[0]) / (M.y1 - M.y0) * HH], pts = M.p.map(xy);
+  if (mapKind === 'street' && navigator.onLine !== false && !street.dead) { await addScript('strecke.js').catch(() => {}); if (!$('journey').hidden) drawStreet(km, next, stage, M); return; }
+  street.box = null; const W = 1000, HH = W * M.h / M.w, xy = q => [(q[1] - M.x0) / (M.x1 - M.x0) * W, (M.y1 - q[0]) / (M.y1 - M.y0) * HH], pts = M.p.map(xy);
   let i = stage.findIndex(p => p.km > km); if (i < 0) i = stage.length - 1; i = Math.max(1, i); const f = clamp((km - stage[i - 1].km) / (stage[i].km - stage[i - 1].km), 0, 1), here = M.at(M.st[i - 1] + (M.st[i] - M.st[i - 1]) * f), boat = xy(here);
   const Z = mapNear ? 4 : 1, vw = W / Z, vh = HH / Z, vx = clamp(boat[0] - vw / 2, 0, W - vw), vy = clamp(boat[1] - vh / 2, 0, HH - vh), px = Math.max(.6, vw / Math.max(300, $('map').clientWidth - 44)); // px = eine Bildschirm-Einheit
   const root = svg('svg', { viewBox: [vx, vy, vw, vh].join(' '), role: 'img', style: 'width:100%;height:auto;display:block;border-radius:12px', 'aria-label': 'Karte der Flussreise, ' + $('jTitle').textContent });
@@ -1483,7 +1538,7 @@ async function drawJourney(km, next, stage) { // echter Flusslauf auf einem Reli
   root.append(svg('circle', { cx: boat[0], cy: boat[1], r: 15 * u, fill: '#d8892b', opacity: .25 }), svg('circle', { cx: boat[0], cy: boat[1], r: 8.5 * u, fill: '#d8892b', stroke: '#fff', 'stroke-width': 3 * u }));
   { const kmLen = W / ((M.x1 - M.x0) * 111.32 * Math.cos((M.y0 + M.y1) / 2 * Math.PI / 180)), n = [1, 2, 5, 10, 20, 50, 100].find(v => v * kmLen > 60 * u) ?? 100, x = vx + 16 * u, y = vy + vh - 18 * u; root.append(svg('path', { d: `M${x} ${y - 5 * u}V${y}H${x + n * kmLen}V${y - 5 * u}`, fill: 'none', stroke: '#23424a', 'stroke-width': 1.6 * u }), svg('text', { x: x + 4 * u, y: y - 7 * u, 'font-size': 11 * u, fill: '#23424a' }, n + ' km')); }
   const btn = el('button', { type: 'button', className: 'btn', textContent: mapNear ? 'Ganze Etappe zeigen' : 'Näher an mein Boot' }); btn.onclick = () => { mapNear = !mapNear; renderJourney(); };
-  const head = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px' }, el('h2', { textContent: stage[0] === PLACES[0] ? 'Etappe 1: Neckar' : 'Etappe 2: Rhein bis zur Nordsee', style: 'margin:0' }), btn);
+  const head = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px' }, el('h2', { textContent: stage[0] === PLACES[0] ? 'Etappe 1: Neckar' : 'Etappe 2: Rhein bis zur Nordsee', style: 'margin:0' }), el('div', { className: 'row', style: 'margin:0' }, kindBtn('Straßenkarte', 'street'), btn));
   $('map').replaceChildren(head, root, el('p', { textContent: 'Flusslauf © OpenStreetMap-Mitwirkende, Relief: Terrain Tiles (SRTM, EU-DEM)', style: 'font-size:12px;opacity:.65;margin:8px 0 0' }));
 }
 function renderJourney() {
@@ -1641,12 +1696,29 @@ $('heroGo').onclick = () => go({ mode: 'free', target: '' });
 $('nextGo').onclick = () => { const i = planNext(), u = PLAN[i]; go(u ? { ...u } : { mode: 'free', target: '' }, u ? i : null); };
 
 const shortDay = d => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' });
+const RATE_MAX = 50, rateOk = w => w.time > 0 && avgRate(w) <= RATE_MAX; // darüber ist es kein echter Schnitt: sehr kurze oder doppelt gezählte Züge
+const dayKey = d => new Date(d).toLocaleDateString('de-DE');
+function byDay(list) { const m = new Map(); for (const w of list) { const k = dayKey(w.date); m.has(k) ? m.get(k).push(w) : m.set(k, [w]); } return [...m.values()]; }
+const add = (list, k) => list.reduce((a, w) => a + (w[k] || 0), 0);
+function dayMean(list, f, weight = w => w.time) { const l = list.filter(w => f(w) > 0), n = l.reduce((a, w) => a + weight(w), 0); return n ? l.reduce((a, w) => a + f(w) * weight(w), 0) / n : 0; } // Schnitt nach Dauer gewichtet
+const rateOf = list => { const l = list.filter(rateOk), t = add(l, 'time'); return t ? add(l, 'strokes') / t * 60 : 0; };
+/* Gesamtzeit für einen Zeitraum: heute, gestern oder die letzten Tage */
+const SPANS = [['Heute', 0, 0], ['Gestern', 1, 1], ['Letzte 3 Tage', 2, 0], ['Letzte 7 Tage', 6, 0]]; let span = load('span', 0); if (!SPANS[span]) span = 0;
+function renderSpan() {
+  $('spanPick').replaceChildren(...SPANS.map(([t], i) => { const b = el('button', { textContent: t, onclick: () => { span = i; store('span', i); renderSpan(); } }); b.setAttribute('aria-pressed', i === span); return b; }));
+  const [name, a, b] = SPANS[span], at = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; }, from = at(a), to = at(b - 1), l = workouts.filter(w => { const d = new Date(w.date); return d >= from && d < to; }), rate = rateOf(l), hr = dayMean(l, w => w.hrAvg || 0);
+  $('spanTime').textContent = mmss(add(l, 'time')); $('spanText').textContent = l.length ? (add(l, 'time') < 3600 ? 'Minuten in ' : 'Stunden in ') + count(l.length, 'Training', 'Trainings') : name === 'Heute' ? 'Heute noch nicht gerudert' : 'Kein Training in diesem Zeitraum';
+  const days = Math.max(1, a - b + 1), facts = l.length ? [['Strecke', num(add(l, 'dist')) + ' m'], ['Schläge', num(add(l, 'strokes'))], ['Ø pro Minute', rate ? num(rate, 1) : '–'], ['Ø Puls', hr ? num(hr) : '–'], ['kcal', num(add(l, 'kcal'))], ...(days > 1 ? [['Ø pro Tag', mmss(Math.round(add(l, 'time') / days))]] : [])] : [];
+  $('spanFacts').replaceChildren(...facts.map(([t, v]) => el('div', {}, el('dt', { textContent: t }), el('dd', { textContent: v }))));
+}
+const openDays = new Set();
 function renderHistory() {
+  renderSpan();
   const mon = monday(new Date()), prev = weekBack(mon), inWeek = (w, m) => +monday(w.date) === +m;
   const total = list => [mmss(list.reduce((a, w) => a + w.time, 0)), count(list.length, 'Training', 'Trainings') + ', ' + num(list.reduce((a, w) => a + w.strokes, 0)) + ' Schläge'];
   const day = w => new Date(w.date).toLocaleDateString('de-DE');
   const best = (list, f) => list.reduce((a, w) => !a || f(w) > f(a) ? w : a, null);
-  const longest = best(workouts, w => w.time), fast = best(workouts.filter(w => w.time >= 300), avgRate);
+  const longest = best(workouts, w => w.time), fast = best(workouts.filter(w => w.time >= 300 && rateOk(w)), avgRate);
   const tiles = [['Diese Woche', ...total(workouts.filter(w => inWeek(w, mon)))], ['Letzte Woche', ...total(workouts.filter(w => inWeek(w, prev)))], ['Gesamt', ...total(workouts)],
     ['Längstes Training', longest ? mmss(longest.time) : '–', longest ? day(longest) : ''],
     ['Höchste Ø Schlagzahl', fast ? num(avgRate(fast), 1) : '–', fast ? day(fast) : 'zählt ab 5 Minuten']];
@@ -1655,19 +1727,28 @@ function renderHistory() {
   if (workouts.length && !$('history').hidden) {
     const weeks = Array.from({ length: 12 }, (_, i) => { const m = weekBack(mon, 11 - i), v = workouts.filter(w => inWeek(w, m)).reduce((a, w) => a + w.time, 0) / 60; return { v, tip: 'Woche ab ' + shortDay(m) + ': ' + num(v) + ' Minuten', m }; });
     chart($('cWeeks'), weeks, { type: 'bar', max: niceMax(Math.max(10, ...weeks.map(w => w.v))), ticks: [0, 4, 8, 11].map(i => [i, shortDay(weeks[i].m)]) });
-    const recent = workouts.slice(0, 30).reverse().map(w => ({ v: avgRate(w), tip: when(w) + ': Ø ' + num(avgRate(w), 1), w }));
-    chart($('cRates'), recent, { type: 'line', ...range(recent.map(r => r.v), 5), ticks: [...new Set([0, recent.length - 1])].map(i => [i, shortDay(recent[i].w.date)]) });
+    const recent = byDay(workouts).slice(0, 30).reverse().map(l => ({ v: rateOf(l), l })).filter(d => d.v).map(d => ({ ...d, tip: dayKey(d.l[0].date) + ': Ø ' + num(d.v, 1) + (d.l.length > 1 ? ' aus ' + d.l.filter(rateOk).length + ' Trainings' : '') })), odd = workouts.filter(w => w.time > 0 && !rateOk(w)).length;
+    if (recent.length) chart($('cRates'), recent, { type: 'line', ...range(recent.map(r => r.v), 5), ticks: [...new Set([0, recent.length - 1])].map(i => [i, shortDay(recent[i].l[0].date)]) }); else $('cRates').replaceChildren();
+    $('rateNote').textContent = odd ? count(odd, 'Training', 'Trainings') + ' mit mehr als ' + RATE_MAX + ' Schlägen pro Minute ' + (odd === 1 ? 'zählt' : 'zählen') + ' hier nicht mit, das kann nicht stimmen.' : '';
   }
   renderHeart(); renderLoad();
-  $('table').tBodies[0].replaceChildren(...workouts.map(w => {
-    const cells = [['', when(w)], ['', w.label + (w.race === 'won' ? ', Rennen gewonnen' : w.race === 'lost' ? ', Rennen verloren' : '')], ['Zeit', mmss(w.time)], ['Strecke', num(w.dist) + ' m'],
-      ['Schläge', num(w.strokes)], ['Ø pro Minute', num(avgRate(w), 1)], ['Ø Puls', w.hrAvg || '–'], ['Widerstand', w.level || '–'], ['Anstrengung', w.rpe || '–'], ['kcal', num(w.kcal)]];
-    const tr = el('tr', {}, ...cells.map(([l, t]) => { const td = el('td', { textContent: t }); td.dataset.l = l; return td; }));
+  const row = cells => el('tr', {}, ...cells.map(([l, t]) => { const td = el('td', { textContent: t }); td.dataset.l = l; return td; }));
+  const single = (w, inDay) => {
+    const cells = [['', inDay ? new Date(w.date).toLocaleTimeString('de-DE', { timeStyle: 'short' }) + ' Uhr' : when(w)], ['', w.label + (w.race === 'won' ? ', Rennen gewonnen' : w.race === 'lost' ? ', Rennen verloren' : '')], ['Zeit', mmss(w.time)], ['Strecke', num(w.dist) + ' m'],
+      ['Schläge', num(w.strokes)], ['Ø pro Minute', rateOk(w) ? num(avgRate(w), 1) : '–'], ['Ø Puls', w.hrAvg || '–'], ['Widerstand', w.level || '–'], ['Anstrengung', w.rpe || '–'], ['kcal', num(w.kcal)]];
+    const tr = row(cells); if (inDay) tr.className = 'part';
     const open = el('button', { textContent: 'Ansehen', onclick: () => openDetail(w) }), del = el('button', { textContent: 'Löschen', className: 'del', onclick: () => {
       if (confirm('Training vom ' + when(w) + ' endgültig löschen?')) { workouts = workouts.filter(x => x !== w); store('workouts', workouts); for (const i in planDone) if (planDone[i] === w.id) delete planDone[i]; store('plan', planDone); races = races.filter(x => x.id !== w.id); store('races', races); planIndex = null; refresh(); } } });
     open.setAttribute('aria-label', 'Training vom ' + when(w) + ' ansehen'); del.setAttribute('aria-label', 'Training vom ' + when(w) + ' löschen');
     tr.append(el('td', {}, open, ' ', del));
     return tr;
+  };
+  $('table').tBodies[0].replaceChildren(...byDay(workouts).flatMap(l => { // mehrere Trainings an einem Tag: eine Zeile mit der Summe, die einzelnen zum Aufklappen
+    if (l.length === 1) return [single(l[0])];
+    const k = dayKey(l[0].date), on = openDays.has(k), rate = rateOf(l), hr = dayMean(l, w => w.hrAvg || 0), rpe = dayMean(l, w => w.rpe || 0), lv = [...new Set(l.map(w => w.level).filter(Boolean))];
+    const tr = row([['', new Date(l[0].date).toLocaleDateString('de-DE', { dateStyle: 'short' })], ['', l.length + ' Trainings'], ['Zeit', mmss(add(l, 'time'))], ['Strecke', num(add(l, 'dist')) + ' m'], ['Schläge', num(add(l, 'strokes'))], ['Ø pro Minute', rate ? num(rate, 1) : '–'], ['Ø Puls', hr ? num(hr) : '–'], ['Widerstand', lv.join(', ') || '–'], ['Anstrengung', rpe ? num(rpe, 1).replace(/,0$/, '') : '–'], ['kcal', num(add(l, 'kcal'))]]);
+    const b = el('button', { textContent: on ? 'Zuklappen' : 'Einzeln zeigen', onclick: () => { on ? openDays.delete(k) : openDays.add(k); renderHistory(); } }); b.setAttribute('aria-expanded', on); tr.className = 'sumDay'; tr.append(el('td', {}, b));
+    return [tr, ...(on ? l.map(w => single(w, true)) : [])];
   }));
 }
 // Wie sich der Puls entwickelt: verglichen wird nur, was mit ähnlicher Schlagzahl gerudert wurde. Die erste Minute zählt nicht, da steigt der Puls noch.
@@ -1681,8 +1762,9 @@ function renderHeart() {
   const any = workouts.some(w => w.hrAvg); $('hearts').hidden = !any;
   if (!any || $('history').hidden) return;
   const since = Date.now() - 30 * 864e5; zoneBars($('hZones'), workouts.filter(w => new Date(w.date) > since).flatMap(w => w.track?.h ?? []));
-  const { lo, pts, level } = heartTrend(), ok = pts.length > 1;
+  let { lo, pts, level } = heartTrend(), ok = pts.length > 1;
   $('hTitle').textContent = 'Puls bei gleicher Schlagzahl' + (ok ? ' (' + lo + ' bis ' + (lo + 3) + ' pro Minute' + (level ? ', Widerstand ' + level : '') + ')' : '');
+  if (ok) pts = byDay(pts.map(p => ({ ...p, date: p.w.date }))).map(l => ({ ...l[0], v: dayMean(l, p => p.v, p => p.n) })); if (pts.length < 2) ok = false;
   if (!ok) { $('cHeart').replaceChildren(); $('hNote').textContent = 'Dafür brauche ich mindestens zwei Trainings mit Puls und ähnlicher Schlagzahl, jeweils ab etwa 2 Minuten.'; return; }
   chart($('cHeart'), pts.map(p => ({ v: p.v, tip: when(p.w) + ': Ø Puls ' + num(p.v) + (p.w.level ? ', Widerstand ' + p.w.level : '') })), { type: 'line', ...range(pts.map(p => p.v), 10), ticks: [0, pts.length - 1].map(i => [i, shortDay(pts[i].w.date)]) });
   const k = Math.min(3, Math.floor(pts.length / 2)), avg = l => l.reduce((a, p) => a + p.v, 0) / l.length, d = Math.round(avg(pts.slice(-k)) - avg(pts.slice(0, k))), days = (new Date(pts.at(-1).w.date) - new Date(pts[0].w.date)) / 864e5;
@@ -1750,7 +1832,7 @@ function show(view) {
   for (const id in VIEWS) $(id).hidden = id !== view;
   const tabs = TABS.find(t => t.some(([id]) => id === view)), main = tabs ? tabs[0][0] : view;
   for (const b of document.querySelectorAll('nav button')) b.dataset.view === main ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
-  $('title').textContent = view === 'train' && finale ? 'Im Ziel' : view === 'train' && state !== 'idle' ? session?.rc ? 'Rennen läuft' : 'Training läuft' : TITLES[view];
+  $('title').textContent = view === 'train' && finale ? finale.done ? 'Geschafft!' : 'Im Ziel' : view === 'train' && state !== 'idle' ? session?.rc ? 'Rennen läuft' : 'Training läuft' : TITLES[view];
   $('tabs').hidden = !tabs || view === 'train' && (state !== 'idle' || !!finale);
   if (tabs) $('tabs').replaceChildren(...tabs.map(([id, text]) => { const b = el('button', { textContent: text }); b.dataset.view = id; b.setAttribute('aria-pressed', id === view); return b; }));
   VIEWS[view]();
