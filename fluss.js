@@ -571,7 +571,7 @@ const Fluss = (() => {
     const water = [];
     function removeTile(t) { tiles.delete(t.key); if (!t.group) return; root.remove(t.group); t.group.traverse(o => { if (o.geometry) { if (o.geometry.isInstancedBufferGeometry) { delete o.geometry.attributes.position; delete o.geometry.attributes.uv; o.geometry.index = null; } o.geometry.dispose(); } if (o.material && o.material !== waterMat && o.material !== farMat && o.material !== roadMat) o.material.dispose(); const i = water.indexOf(o); if (i >= 0) water.splice(i, 1); }); t.tex.dispose(); t.img.close?.(); if (t.near) for (const o of tiles.values()) o.cells?.get?.(t.key) && (o.cells.get(t.key).visible = true); }
     function want(s) { // welche Kacheln werden gebraucht, die nächsten zuerst
-      const p = pos(s + 350), list = []; const D = o => Math.max(Math.abs(o.x - p.x) - (o.near ? 250 : 1000), Math.abs(o.z - p.z) - (o.near ? 250 : 1000), 0);
+      const p = pos(s + 350), list = [], g = FLUG.on && FLUG.goal(s), box = (o, x, z) => Math.max(Math.abs(o.x - x) - (o.near ? 250 : 1000), Math.abs(o.z - z) - (o.near ? 250 : 1000), 0), D = o => { const d = box(o, p.x, p.z); return g && o.near ? Math.min(d, box(o, g.x, g.z) + 700) : d; }; // auch die Gegend ums nächste Flugziel
       for (const o of NEAR) { const d = D(o); if (d < 1150) list.push([d, o.key]); } for (const o of FAR) { const d = D(o); if (d < 3600) list.push([d * .35 + 60, o.key]); }
       list.sort((a, b) => a[0] - b[0]); const need = new Set(list.map(l => l[1]));
       for (const o of [...tiles.values()]) if (!need.has(o.key)) { const [k, e, n] = o.key.split(','), z = k === 'n' ? 500 : 2000, d = D({ x: (+e + .5) * z - 529000, z: 5395000 - (+n + .5) * z, near: k === 'n' }); if (d > (k === 'n' ? 1600 : 4600)) removeTile(o); }
@@ -841,6 +841,22 @@ const Fluss = (() => {
     const named = new Map(); for (const b of STRECKE.bridges) if (b.n && !(b.s - named.get(b.n) < 400)) { named.set(b.n, b.s); const q = pos(b.s), y = b.p.find(p => p[3])?.[2] ?? lev(b.s) + 9; tag(q.x, y + 7, q.z, b.n, '', 380); }
     for (const [n, x, z, y, h] of STRECKE.marks) tag(x, y + Math.max(h, n.startsWith('Fernseh') ? 175 : n.startsWith('Gas') ? 95 : 20) + 14, z, n, '', 3600);
 
+    /* Wahrzeichen, die in den Gebäudedaten fehlen: Gaskessel und Grabkapelle, vereinfacht nachgebaut */
+    for (const [n, x, z, y] of STRECKE.marks) {
+      const g = new THREE.Group(), mat = c => new THREE.MeshLambertMaterial({ color: c, side: 2 }), add = (geo, m, px = 0, py = 0, pz = 0, ry = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(px, py, pz); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+      if (n.startsWith('Gas')) { // Scheibengasbehälter: vieleckiger Blechmantel mit Umläufen, flache Kuppel
+        const skin = mat(0x9fb0b4), rib = mat(0x74868b); add(new THREE.CylinderGeometry(33.6, 33.6, 94, 24, 1, true), skin, 0, 47); add(new THREE.SphereGeometry(62, 24, 6, 0, 6.2832, 0, .573).translate(0, -52, 0), mat(0x87979b), 0, 94); add(new THREE.CylinderGeometry(5, 5, 4, 12), rib, 0, 105);
+        for (let i = 0; i < 9; i++) add(new THREE.TorusGeometry(34, .45, 4, 24).rotateX(Math.PI / 2), rib, 0, 4 + i * 11.2); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832; add(new THREE.BoxGeometry(.8, 94, .8), rib, Math.sin(a) * 33.8, 47, Math.cos(a) * 33.8, a); }
+      } else if (n.startsWith('Grab')) { // Rundbau mit Kuppel und vier Vorbauten, drei davon mit Säulen
+        const wall = mat(0xd9c69c), light = mat(0xe8dcbd), roof = mat(0x6f7f78); add(new THREE.CylinderGeometry(18, 19.5, 3, 40), light, 0, 1.2); add(new THREE.CylinderGeometry(10.5, 10.5, 12, 40), wall, 0, 8.5); add(new THREE.CylinderGeometry(11.3, 11.3, .9, 40), light, 0, 14.6); add(new THREE.CylinderGeometry(9.2, 9.8, 2.2, 40), wall, 0, 16); add(new THREE.SphereGeometry(9.2, 32, 12, 0, 6.2832, 0, Math.PI / 2), roof, 0, 17); add(new THREE.CylinderGeometry(1.5, 1.8, 1.6, 16), light, 0, 26.6);
+        for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, at = (u, v) => [Math.sin(a) * v + Math.cos(a) * u, Math.cos(a) * v - Math.sin(a) * u], put = (geo, m, u, h, v) => { const [px, pz] = at(u, v); add(geo, m, px, h, pz, a); };
+          put(new THREE.BoxGeometry(10, 1.4, 6.5), light, 0, 11.4, 12.6); put(new THREE.BoxGeometry(12, .5, 7), light, 0, 2.9, 13); const t = new THREE.Shape([new THREE.Vector2(-5.4, 0), new THREE.Vector2(5.4, 0), new THREE.Vector2(0, 2.6)]); put(new THREE.ExtrudeGeometry(t, { depth: 6.6, bevelEnabled: false }).translate(0, 0, -3.3), roof, 0, 12.1, 12.6);
+          if (i) for (const u of [-4.2, -1.4, 1.4, 4.2]) put(new THREE.CylinderGeometry(.48, .58, 7.8, 12), light, u, 6.9, 15.2); else put(new THREE.BoxGeometry(9, 8, 5.6), wall, 0, 7, 12.4); }
+        for (let i = 0; i < 8; i++) { const a = i / 8 * 6.2832 + .39; add(new THREE.BoxGeometry(1.5, 3, .3), mat(0x4b4a44), Math.sin(a) * 10.5, 11, Math.cos(a) * 10.5, a); }
+      } else continue;
+      g.position.set(x, y - (n.startsWith('Gas') ? 1 : .3), z); g.traverse(o => { if (o.isMesh) { o.updateMatrix(); o.matrixAutoUpdate = false; } }); root.add(g);
+    }
+
     /* ---------- Ablauf ---------- */
     const st = { done: null, origin: -1e9, rock: 0, level: 2, auto: true, slow: 0, count: 0, s: 0, target: 0, rate: 0, want: 0, f: .62, lead: null, field: null, gs: 0, view: 0, on: false, tr: null, kino: false, shot: 0, shotT: 0, drift: 0, t: 0, boost: 1, wake: 0 }, api = { onStroke: null, onFinish: null, onFish: null, draws: 0 };
     const camB = new THREE.Vector3(), lookB = new THREE.Vector3(), piv = new THREE.Vector3(), camPos = new THREE.Vector3(), look = new THREE.Vector3(), camWant = new THREE.Vector3(), lookWant = new THREE.Vector3(), up = new THREE.Vector3(); let snap = true, lastT = 0, wantAt = -1e9, grassAt = -1e9;
@@ -861,22 +877,64 @@ const Fluss = (() => {
     /* Umschauen: Drehung (rechts positiv), Neigung und Abstand gegenüber der normalen Ansicht. Gefedert, damit nichts ruckt. */
     const V = { yaw: [0, 0, 0], tilt: [0, 0, 0], zoom: [1, 1, 0], lift: [0, 0, 0], held: false, idle: 99, auto: null, bank: 45, dir: 1, on: true, seen: new Set(), check: 0 }; // je [ist, soll, Tempo]
     const spring = (a, w, dt) => { const e = Math.exp(-w * dt), d = a[0] - a[1], t = (a[2] + w * d) * dt; a[2] = (a[2] - w * t) * e; a[0] = a[1] + (d + t) * e; };
-    function ahead() { V.yaw = [0, 0, 0]; V.tilt = [0, 0, 0]; V.lift = [0, 0, 0]; V.auto = null; V.idle = 99; V.bank = 45; V.seen.clear(); }
-    function touch() { V.idle = 0; V.auto = null; V.lift[1] = 0; }
+    function ahead() { FLUG.now = null; V.yaw = [0, 0, 0]; V.tilt = [0, 0, 0]; V.lift = [0, 0, 0]; V.auto = null; V.idle = 99; V.bank = 45; V.seen.clear(); }
+    function touch() { flyBack(); V.idle = 0; V.auto = null; V.lift[1] = 0; }
     const bearing = (c, x, z) => Math.atan2((z - c.z) * c.dx - (x - c.x) * c.dz, (x - c.x) * c.dx + (z - c.z) * c.dz); // Richtung zu einem Punkt, von der Fahrtrichtung aus
     function glance(dt, c, moving) { // von allein: kurz zu Sehenswürdigkeiten, sonst ab und zu ans Ufer
-      const free = V.on && !st.kino && !st.tr && moving && st.view < 2 && !V.held && V.idle > 8;
+      const free = V.on && !FLUG.now && !st.kino && !st.tr && moving && st.view < 2 && !V.held && V.idle > 8;
       if (V.auto) {
         const a = V.auto; a.t += dt; if (!free || a.t > a.len) { V.auto = null; V.yaw[1] = V.lift[1] = 0; V.bank = 55 + Math.random() * 35; return; }
         if (a.mark) V.yaw[1] = clamp(bearing(c, a.mark[1], a.mark[2]), -2.3, 2.3); else if (!a.fish && a.t > 2.2) { a.fish = true; jump(fish[0], st.s + 7, a.dir * Math.min(12, room(st.s + 7, a.dir) - 3)); fishIn = Math.max(fishIn, 9); }
         return;
       }
       if (!free) return; V.bank -= dt;
-      if ((V.check -= dt) < 0) { V.check = .4; for (const [k, m] of STRECKE.marks.entries()) { if (st.view || V.seen.has(k) || Math.hypot(m[1] - c.x, m[2] - c.z) > (SIGHT[m[0]] ?? 0)) continue; const b = Math.abs(bearing(c, m[1], m[2])); if (b < .6 || b > 1.9 || STRECKE.bridges.some(b => Math.abs(b.s - st.s) < 45)) continue; // nicht durch eine Brücke steigen
+      if ((V.check -= dt) < 0) { V.check = .4; for (const [k, m] of STRECKE.marks.entries()) { if (FLUG.on || st.view || V.seen.has(k) || Math.hypot(m[1] - c.x, m[2] - c.z) > (SIGHT[m[0]] ?? 0)) continue; const b = Math.abs(bearing(c, m[1], m[2])); if (b < .6 || b > 1.9 || STRECKE.bridges.some(b => Math.abs(b.s - st.s) < 45)) continue; // nicht durch eine Brücke steigen
           V.seen.add(k); V.auto = { t: 0, len: 8, mark: m }; V.lift[1] = LIFT; return; } }
       if (V.bank < 0) { V.dir = -V.dir; V.auto = { t: 0, len: 6, dir: V.dir }; V.yaw[1] = V.dir * 1.05; }
     }
     const LIFT = 30, SIGHT = { 'Esslinger Burg': 1100, 'Grabkapelle Württemberg': 1750, 'Mercedes-Benz Museum': 480, 'Schloss Remseck': 420, 'Schloss Hochberg': 400, 'Kraftwerk Altbach': 260, 'Burg Hoheneck': 340 }; // so hoch steigt die Kamera, um über die Bäume zu sehen; ab welcher Entfernung sich der Blick lohnt
+    /* Kameraflüge: hin zu einer Sehenswürdigkeit und halb herum, oder über die nächste Brücke; danach zurück zum Boot.
+       Werte je Ziel: Abstand und Höhe der Kamera, Blickhöhe, jeweils in Metern über dem Fuß des Bauwerks */
+    const FLYTO = { 'Esslinger Burg': [150, 55, 6], 'Grabkapelle Württemberg': [85, 34, 12], 'Mercedes-Benz Arena': [250, 95, 12], 'Mercedes-Benz Museum': [150, 60, 18], 'Gaskessel Gaisburg': [215, 105, 48], 'Schloss Remseck': [95, 42, 6], 'Schloss Hochberg': [95, 42, 6], 'Kraftwerk Altbach': [300, 130, 55], 'Burg Hoheneck': [80, 38, 5], 'Wilhelma': [130, 60, 5] };
+    const FLUG = { on: true, now: null, rest: 20, seen: new Set(), check: 0,
+      list: STRECKE.marks.filter(m => FLYTO[m[0]]).map(([n, x, z, y]) => { let d = 1e9, at = 0; for (let k = 0; k < END; k += 20) { const c = pos(k), e = Math.hypot(c.x - x, c.z - z); if (e < d) { d = e; at = k; } } return { n, x, z, y, d, at, w: FLYTO[n] }; }),
+      goal(s) { return dream(s) ? null : FLUG.now?.x !== undefined ? FLUG.now : FLUG.list.find(m => !FLUG.seen.has(m.n) && s > m.at - 700 && s < m.at + 160) ?? null; } };
+    const softer = k => { k = clamp(k, 0, 1); return k * k * k * (k * (k * 6 - 15) + 10); };
+    function flyTo(o) { const far = Math.max(60, o.d ?? 160); FLUG.now = { ...o, t: 0, go: o.bridge ? 7 : 4.6 + far / 400, stay: o.bridge ? 4 : 7.5, turn: Math.random() < .5 ? -1 : 1 }; V.auto = null; V.yaw[1] = V.lift[1] = 0; }
+    function flyBack() { const f = FLUG.now; if (!f || f.t > f.go + f.stay) return; if (f.t < f.go) f.t = f.go + f.stay + (f.go - f.t); else f.t = f.go + f.stay; } // vorzeitig zurück, vom selben Punkt aus
+    const shown = (x, z) => { const key = (k, w) => `${k},${Math.floor((x + 529000) / w)},${Math.floor((5395000 - z) / w)}`, n = key('n', 500), k = NEAR.some(o => o.key === n) ? n : key('f', 2000); return !!tiles.get(k)?.group; }; // Landschaft am Ziel schon geladen? Weiter weg gibt es nur die gröbere
+    function planFlight(dt, moving) {
+      if (FLUG.now || !FLUG.on || (FLUG.check -= dt) > 0) return; FLUG.check = .5; FLUG.rest -= .5;
+      if (FLUG.rest > 0 || !moving || st.halt || st.tr || st.field || fin || V.held || V.idle < 8 || dream(st.s)) return;
+      const m = FLUG.list.find(m => !FLUG.seen.has(m.n) && st.s > m.at - 90 && st.s < m.at + 160 && shown(m.x, m.z)); if (m) { FLUG.seen.add(m.n); flyTo(m); return; }
+      const v = Math.max(1.2, st.rate / 12 * st.boost), lead = 19 * v + 48; // nach dem Rückflug soll das Boot noch vor der Brücke sein
+      if (FLUG.list.some(m => !FLUG.seen.has(m.n) && st.s > m.at - 240 && st.s < m.at)) return; // gleich kommt eine Sehenswürdigkeit
+      const b = STRECKE.bridges.find(b => b.s > st.s + lead && b.s < st.s + lead + 40 && !FLUG.seen.has(b.s)); if (!b) return;
+      for (const q of STRECKE.bridges) if (Math.abs(q.s - b.s) < 160) FLUG.seen.add(q.s); if (st.s < FLUG.last + 500) return; FLUG.last = st.s;
+      let top = 0; for (const q of STRECKE.bridges) if (Math.abs(q.s - b.s) < 70) for (const e of q.p) if (e[3]) top = Math.max(top, e[2]); flyTo({ n: b.n, bridge: b.s, top: top || lev(b.s) + 9 });
+    }
+    FLUG.last = -1e9;
+    const fA = new THREE.Vector3(), fB = new THREE.Vector3();
+    const headTo = (v, q) => [Math.atan2(v.x - q.x, v.z - q.z), Math.atan2(v.y - q.y, Math.hypot(v.x - q.x, v.z - q.z))];
+    const turnMix = (a, b, k) => { let d = (b[0] - a[0]) % 6.28318; if (d > Math.PI) d -= 6.28318; if (d < -Math.PI) d += 6.28318; return [a[0] + d * k, a[1] + (b[1] - a[1]) * k]; };
+    function moveFlight(dt, c, L) {
+      const f = FLUG.now; if (!f) return; if (!st.halt) f.t += dt; const back = f.t > f.go + f.stay, k = back ? 1 - (f.t - f.go - f.stay) / f.go : f.t / f.go; if (k <= 0 && back) { FLUG.now = null; FLUG.rest = 35; treesAt = null; return; }
+      const e = softer(k), all = f.t / (2 * f.go + f.stay), base = headTo(look, camPos); let up1;
+      if (f.bridge !== undefined) { // einmal über die Brücke, dabei langsam rundherum schauen: in der Mitte zurück zum Boot
+        const q = side(f.bridge + 40, 9 * f.turn), n = pos(f.bridge - 12), ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }, w = .5 * ease((all - .08) / .38) + .5 * ease((all - .54) / .38); fA.set(q.x - O.x, f.top + 15, q.z - O.z); up1 = 7;
+        const rest = headTo(fB.set(n.x - O.x, L + 3, n.z - O.z), fA), half = f.half ??= (((rest[0] - base[0]) * f.turn % 6.28318 + 6.28318) % 6.28318) * f.turn; f.aim = [base[0] + (w < .5 ? half * w * 2 : half + (6.28318 * f.turn - half) * (w * 2 - 1)), base[1] + (rest[1] - base[1]) * Math.sin(Math.PI * w)];
+      } else {
+        const [r, h, hy] = f.w, a = Math.atan2(c.x - f.x, c.z - f.z) + f.turn * (all - .5) * 2.1; fA.set(f.x - O.x + Math.sin(a) * r, f.y + h, f.z - O.z + Math.cos(a) * r); up1 = 14 + f.d * .07; fB.set(f.x - O.x, f.y + hy, f.z - O.z);
+      }
+      const bx = camPos.x, by = camPos.y, bz = camPos.z; camPos.lerpVectors(tipW.set(bx, by, bz), fA, e); camPos.y = by + (fA.y - by) * softer(Math.min(1, k * 1.25)) + Math.sin(Math.PI * e) * up1;
+      const g = ground(camPos.x + O.x, camPos.z + O.z), need = g === null ? 0 : Math.max(0, g + Math.min(24, 1 + 60 * e) - camPos.y); f.up = (f.up ?? 0) + (need - (f.up ?? 0)) * Math.min(1, dt * 2.5); camPos.y += f.up * Math.min(1, e * 8);
+      let d; if (f.aim) d = f.aim; else { // Drehrichtung einmal festlegen, sonst springt der Blick auf die andere Seite
+        const goal = headTo(fB, camPos), wind = (key, from, to) => { let v = to - from; v -= Math.round((v - (f[key] ?? v - Math.round(v / 6.28318) * 6.28318)) / 6.28318) * 6.28318; return f[key] = v; };
+        if (!back) { const w = softer(k / .8); d = [base[0] + wind('w1', base[0], goal[0]) * w, base[1] + (goal[1] - base[1]) * w]; }
+        else { const w = softer(1 - k); d = [goal[0] + wind('w2', goal[0], base[0]) * w, goal[1] + (base[1] - goal[1]) * w]; }
+      }
+      look.set(camPos.x + Math.sin(d[0]) * Math.cos(d[1]) * 20, camPos.y + Math.sin(d[1]) * 20, camPos.z + Math.cos(d[0]) * Math.cos(d[1]) * 20); f.e = e;
+    }
     let zone = 38;
     /* Weicher Wechsel zwischen den Ansichten: die alte Kamera fährt neben dem Boot mit und geht in die neue über */
     function change(v, len) { const c = pos(st.s), L = lev(st.s), b = new THREE.Vector3(c.x - O.x, L, c.z - O.z); st.tr = { t: 0, len, p: camPos.clone().sub(b), l: look.clone().sub(b), up: v === 1 || st.view === 1 ? 1.5 : .5 }; st.view = v; ahead(); V.zoom = [1, 1, 0]; snap = true; }
@@ -888,7 +946,7 @@ const Fluss = (() => {
     /* Kinomodus: ruhige Einstellungen, die von allein wechseln */
     const SHOTS = [[4, 15], [0, 18], [3, 15], [2, 16], [1, 13], [3, 15], [0, 16], [2, 14]];
     function film(dt, moving) {
-      if (st.halt || V.held || V.idle < 6) return; st.shotT += dt; const [, len] = SHOTS[st.shot % SHOTS.length];
+      if (st.halt || V.held || V.idle < 6 || FLUG.now) return; st.shotT += dt; const [, len] = SHOTS[st.shot % SHOTS.length];
       if (st.shotT > len) { st.shot++; st.shotT = 0; change(SHOTS[st.shot % SHOTS.length][0], 4); st.drift = 0; }
       const v = st.view, d = st.shot % 2 ? 1 : -1; st.drift += d * dt * [.018, .006, .012, .035, .022][v] * Math.min(1, st.shotT / 4);
     }
@@ -946,9 +1004,9 @@ const Fluss = (() => {
       const cam = [[-8.3, 2.55, 0, 11, .95], [1.7, 1.25, 0, 45, 1.6], [-62, 34, 0, 70, 0], [3.4, 1.35, 4.6, -.2, .55], [-6.4, .5, 3.1, 7, .85]][st.view], dead = d => ({ x: c.x + c.dx * d, z: c.z + c.dz * d }), q = st.view ? side(st.s + cam[0], cam[2]) : dead(cam[0]), l = st.view ? side(st.s + cam[3], 0) : dead(cam[3]), // hinter dem Boot genau auf seiner Achse
          yl = lev(st.s + cam[0]);
       let cy = Math.max(yl, L) + cam[1]; const gy = ground(q.x, q.z); if (gy !== null) cy = Math.max(cy, gy + 1.1); camWant.set(q.x - O.x, cy, q.z - O.z); lookWant.set(l.x - O.x, L + cam[4], l.z - O.z);
-      const k = snap ? 1 : 1 - Math.exp(-dt * [5, 14, 5, 9, 6][st.view]); if (!snap) { camB.x += c.dx * ds; camB.z += c.dz * ds; lookB.x += c.dx * ds; lookB.z += c.dz * ds; } camB.lerp(camWant, k); lookB.lerp(lookWant, k); snap = false; if (fin) orbit(real, c, L); fading(real); if (st.kino) film(real, moving); else st.drift += (0 - st.drift) * Math.min(1, real * 2); glance(dt, c, moving); aim(real, c, L); glide(real, c, L); camera.position.copy(camPos); camera.lookAt(look); camera.updateMatrixWorld(); sky.position.copy(camPos);
+      const k = snap ? 1 : 1 - Math.exp(-dt * [5, 14, 5, 9, 6][st.view]); if (!snap) { camB.x += c.dx * ds; camB.z += c.dz * ds; lookB.x += c.dx * ds; lookB.z += c.dz * ds; } camB.lerp(camWant, k); lookB.lerp(lookWant, k); snap = false; if (fin) orbit(real, c, L); fading(real); if (st.kino) film(real, moving); else st.drift += (0 - st.drift) * Math.min(1, real * 2); glance(dt, c, moving); aim(real, c, L); glide(real, c, L); planFlight(real, moving); moveFlight(real, c, L); camera.position.copy(camPos); camera.lookAt(look); camera.updateMatrixWorld(); sky.position.copy(camPos);
       U.t.value = st.t; mildLight(); swim(dt); drive(dt); liven(dt); swimBirds(); nature(dt); fly.visible = !U.wet.value; if (fly.visible) flyBirds(); rain.visible = U.wet.value > 0; meterSigns();
-      const c0 = pos(st.s + (st.view === 3 ? 0 : zone + 2)), g0 = 170 / 2048 * 8; sun.target.position.set(Math.round((c0.x - O.x) / g0) * g0, L, Math.round((c0.z - O.z) / g0) * g0); sun.position.copy(sun.target.position).addScaledVector(sunDir, 350); // Schatten wandern in festen Schritten mit
+      const fl = FLUG.now, there = fl && fl.e > .55 && fl.x !== undefined, c0 = there ? fl : pos(fl && fl.e > .5 ? fl.bridge : st.s + (st.view === 3 ? 0 : zone + 2)), g0 = 170 / 2048 * 8; sun.target.position.set(Math.round((c0.x - O.x) / g0) * g0, there ? fl.y : L, Math.round((c0.z - O.z) / g0) * g0); sun.position.copy(sun.target.position).addScaledVector(sunDir, 350); // Schatten wandern in festen Schritten mit
       const seen = []; labels.sort((a, b) => a.userData.D - b.userData.D); // nächste zuerst; was sich im Bild überdecken würde, bleibt weg
       for (const m of labels) { const X = m.position.x - O.x - camPos.x, Z = m.position.z - O.z - camPos.z, d = Math.hypot(X, Z), f = m.userData.far; m.material.opacity = clamp((f - d) / (f * .25), 0, 1) * clamp((d - 50) / 60, 0, 1); m.userData.D = d; m.visible = !st.kino && m.material.opacity > .02; if (m.visible) { tipW.set(X + camPos.x, m.position.y, Z + camPos.z).project(camera); if (tipW.z > 1) continue; const w = .24 / Math.min(camera.aspect, 1.8) * 1.5; if (seen.some(q => Math.abs(q[0] - tipW.x) < w && Math.abs(q[1] - tipW.y) < .1)) m.visible = false; else seen.push([tipW.x, tipW.y]); } }
     }
@@ -996,7 +1054,7 @@ const Fluss = (() => {
       g.fillStyle = 'rgba(20,34,26,.72)'; g.fillRect(W - 132, 0, 132, 104); overview(g, W - 132, 0, 132, 104, 5);
     }
     const marks = [...STRECKE.bridges.filter(b => b.n).map(b => [b.s, b.n]), ...STRECKE.places, ...STRECKE.locks].filter(m => m[0] < endOf(m[0])).sort((a, b) => a[0] - b[0]);
-    function go(s) { ahead(); st.tr = null;  { const a = startOf(s), b = endOf(s); if (a !== nMin * STEP) { mapOf(a, b); if (RICH) U.uZ.value.set(...ZC[a ? 1 : 0]); } s = clamp(s, a + 5, b); } st.s = st.target = s; snap = true; wantAt = -1e9; actorsAt = -1e9; treesAt = null; manage(s); launch(traffic[0], 170); launch(traffic[1], 420); launch(traffic[2], 260); launch(traffic[3], 95); traffic.slice(4).forEach((b, i) => launch(b, [115, 240, 350, 60, 480][i])); traffic[0].d = traffic[1].d = -13; traffic[0].dir = traffic[1].dir = -1; }
+    function go(s) { ahead(); st.tr = null;  { const a = startOf(s), b = endOf(s); if (a !== nMin * STEP) { mapOf(a, b); if (RICH) U.uZ.value.set(...ZC[a ? 1 : 0]); } s = clamp(s, a + 5, b); } st.s = st.target = s; snap = true; FLUG.seen.clear(); FLUG.last = -1e9; FLUG.rest = 20; wantAt = -1e9; actorsAt = -1e9; treesAt = null; manage(s); launch(traffic[0], 170); launch(traffic[1], 420); launch(traffic[2], 260); launch(traffic[3], 95); traffic.slice(4).forEach((b, i) => launch(b, [115, 240, 350, 60, 480][i])); traffic[0].d = traffic[1].d = -13; traffic[0].dir = traffic[1].dir = -1; }
     function loop(t) { if (!st.on) return; requestAnimationFrame(loop); frame(t); }
     return Object.defineProperties(api, Object.getOwnPropertyDescriptors({
       course, finale, board() { if (fin) fin.board = true; }, set({ s, rate = 0, lead = null, boost = 1, done = null, field = null }) { st.field = field; if (Math.abs(s - st.s) > 150) go(s); st.done = done; st.target = s; st.want = rate; st.lead = lead; st.boost = boost; },
@@ -1004,10 +1062,10 @@ const Fluss = (() => {
       look(o) { lookNow = o; if (me) fitOut(); },
       start() { if (!st.on) { st.on = true; lastT = performance.now(); requestAnimationFrame(loop); } }, stop() { st.on = false; }, set halt(on) { st.halt = on; }, get halt() { return !!st.halt; }, get me() { return me; },
       nextView() { change((st.view + 1) % 5, 1.8); return st.view; }, set kino(on) { if (on === !!st.kino) return; st.kino = on; st.shot = 0; st.shotT = 0; change(on ? SHOTS[0][0] : 0, on ? 3 : 1.8); }, get kino() { return !!st.kino; },
-      next() { if (V.auto?.mark) return ''; const m = marks.find(m => m[0] > st.s + 5 && dream(m[0]) === dream(st.s)); return m ? m[1] + ' in ' + Math.max(10, Math.round((m[0] - st.s) / 10) * 10).toLocaleString('de-DE') + ' m' : ''; },
+      next() { if (FLUG.now) return FLUG.now.n ? FLUG.now.n : ''; if (V.auto?.mark) return ''; const m = marks.find(m => m[0] > st.s + 5 && dream(m[0]) === dream(st.s)); return m ? m[1] + ' in ' + Math.max(10, Math.round((m[0] - st.s) / 10) * 10).toLocaleString('de-DE') + ' m' : ''; },
       get loading() { return !me || !tileAt(pos(st.s).x, pos(st.s).z); }, get s() { return st.s; }, get state() { return st; }, get traffic() { return traffic; }, get pending() { return queue.length + busy.size + ready.length; }, get tiles() { return tiles; },
       // Umschauen: turn in Bogenmaß, near > 1 geht näher ran, hold solange Maus oder Finger unten ist
-      turn(x, y = 0) { touch(); V.yaw[1] += x; V.tilt[1] = clamp(V.tilt[1] + y, -1, 1.3); }, near(f) { V.zoom[1] = clamp(V.zoom[1] * f, .4, 2.8); }, hold(on) { touch(); V.held = on; }, forward() { touch(); V.yaw[1] = Math.round(V.yaw[0] / 6.2832) * 6.2832; V.tilt[1] = 0; V.zoom[1] = 1; }, set glances(on) { V.on = on; }, get gaze() { return V; }, SIGHT,
+      turn(x, y = 0) { touch(); V.yaw[1] += x; V.tilt[1] = clamp(V.tilt[1] + y, -1, 1.3); }, near(f) { V.zoom[1] = clamp(V.zoom[1] * f, .4, 2.8); }, hold(on) { touch(); V.held = on; }, forward() { touch(); V.yaw[1] = Math.round(V.yaw[0] / 6.2832) * 6.2832; V.tilt[1] = 0; V.zoom[1] = 1; }, set glances(on) { V.on = on; }, set flights(on) { FLUG.on = on; wantAt = -1e9; if (!on) flyBack(); }, get flight() { return FLUG.now; }, FLUG, flyTo, get gaze() { return V; }, SIGHT,
       fish() { fishIn = 0; }, step, draw, room, renderer, scene, camera,
       // Einzelbild ohne Animationsschleife, nur zum Prüfen
       async still(s, view, f = .15, o = {}) { go(s); while (!me || queue.length || busy.size || ready.length) { manage(s); await new Promise(r => setTimeout(r, 5)); } for (let i = 0; i < 40; i++) manage(s); st.view = view; st.f = f; st.rate = st.want = 26; st.wake = 1; Object.assign(st, o); if (o.yaw !== undefined) { V.yaw = [o.yaw, o.yaw, 0]; V.tilt = [o.tilt ?? 0, o.tilt ?? 0, 0]; V.zoom = [o.near ?? 1, o.near ?? 1, 0]; V.lift = [o.lift ?? 0, o.lift ?? 0, 0]; V.idle = 0; } snap = true; fit(); step(.001); manage(s); if (st.lead !== null) { st.gs = st.s - st.lead; step(.001); } if (o.cam) { camera.position.set(...o.cam(side, lev, O)); camPos.copy(camera.position); look.set(...o.at(side, lev, O)); camera.lookAt(look); camera.updateMatrixWorld(); } draw(); drawMap(); return { ...renderer.info.render, tiles: tiles.size }; }

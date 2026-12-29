@@ -111,7 +111,9 @@
   .rideBtns button:hover { background: rgb(255 255 255 / .14); } .rideBtns button:focus-visible { outline: 2px solid #b9d47f; } .rideBtns button:disabled { opacity: .45; } .rideBtns .main { background: #f4f5f1; color: #12332c; margin: 0 6px; min-width: 84px; } .rideBtns .main:hover { background: #fff; }
   #rideBox.quiet { cursor: none; } #rideBox.quiet #rideCanvas { cursor: none; } #rideBox.quiet .rideBtns { opacity: 0; pointer-events: none; }
   #rideBox.kino.quiet > :not(#rideCanvas):not(.credit):not(#toast) { opacity: 0; } #rideBox > * { transition: opacity .5s; } #rideBox.kino #rideKino { background: rgb(255 255 255 / .22); }
-  #rideBar { position: absolute; inset: auto 0 0; height: 7px; background: rgb(8 30 25 / .7); } #rideBar[hidden] { display: none; } #rideBar i { display: block; height: 100%; width: 0; background: #b9d47f; transition: width .5s linear; } #rideBar:not([hidden]) ~ .credit, .ride:has(#rideBar:not([hidden])) .credit { bottom: 10px; } .ride:has(#rideBar:not([hidden])) #rideMap { bottom: 22px; }
+  #rideBar { position: absolute; inset: auto 0 0; height: 14px; background: rgb(8 30 25 / .7); } #rideBar[hidden] { display: none; } #rideBar i { display: block; height: 100%; width: 0; background: #b9d47f; transition: width .5s linear; } #rideBar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#fff, #fff) 25% 0 / 4px 100% no-repeat, linear-gradient(#fff, #fff) 50% 0 / 4px 100% no-repeat, linear-gradient(#fff, #fff) 75% 0 / 4px 100% no-repeat; }
+  .link2 { font-size: clamp(14px, 1vw, 20px); font-weight: 600; } .link2::before { content: ''; display: inline-block; width: .95em; height: .95em; border-radius: 50%; background: #e5342b; margin-right: 8px; vertical-align: -.1em; box-shadow: 0 0 0 2px #fff; } .link2.on::before { background: #35b04a; }
+  #hudLink { position: absolute; left: 14px; bottom: 26px; padding: 6px 13px; background: rgb(8 30 25 / .72); color: #fff; border-radius: 99px; pointer-events: none; opacity: 1 !important; } .tour #hudLink, .finale #hudLink { display: none; } #liveLink { margin-bottom: 8px; } #live.riding #liveLink { display: none; } #rideBar:not([hidden]) ~ .credit, .ride:has(#rideBar:not([hidden])) .credit { bottom: 18px; } .ride:has(#rideBar:not([hidden])) #rideMap { bottom: 28px; }
   #rideBox:fullscreen.calm .train, #rideBox:fullscreen.calm #rideMap { display: none; }
   #rideBox:fullscreen { --n: clamp(44px, 7.4vw, 170px); height: 100vh; border-radius: 0; }
   .rideBtns .full { display: none; } #rideBox:fullscreen .rideBtns .full { display: grid; }
@@ -134,7 +136,7 @@
   #hudCount { position: absolute; inset: 38% 0 auto; text-align: center; font-size: clamp(44px, 9vw, 170px); font-weight: 800; line-height: 1; text-shadow: 0 3px 18px rgb(0 0 0 / .6); pointer-events: none; } #hudCount[hidden] { display: none; }
   #live.racing #pause, #live.racing #ridePause { display: none !important; }
   .plain td:nth-child(n) { text-align: left; } .plain td:last-child { text-align: right; } .plain td:only-child { text-align: left; } #lgTable td:first-child, #rList td:first-child, #rTable td:first-child { width: 2.6em; } .plain .me td { font-weight: 700; background: var(--tint); } .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; } .steps span { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); font-size: 14px; } .steps .past { background: var(--tint); } .steps .on { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 600; }
-  #doneBox, #tickBox { width: min(620px, 94vw); } #kList { display: grid; gap: 8px; } #kList .btn { text-align: left; } .unit .link { white-space: nowrap; } .unit > span:last-child { white-space: nowrap; display: flex; gap: 10px; } .unit.done .link { color: var(--soft); font-weight: 400; text-decoration: none; } #oList p { margin: 8px 0; } #oRpe, #rRpe { margin-top: 18px; } .rpe { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0 8px; max-width: 620px; } .rpe button { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 17px; padding: 0; } .rpe button[aria-pressed=true] { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 700; } @media (max-width: 899px) { .rpe { grid-template-columns: repeat(5, 1fr); } }
+  #doneBox, #tickBox, #backBox { width: min(620px, 94vw); } #kList { display: grid; gap: 8px; } #kList .btn { text-align: left; } .unit .link { white-space: nowrap; } .unit > span:last-child { white-space: nowrap; display: flex; gap: 10px; } .unit.done .link { color: var(--soft); font-weight: 400; text-decoration: none; } #oList p { margin: 8px 0; } #oRpe, #rRpe { margin-top: 18px; } .rpe { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0 8px; max-width: 620px; } .rpe button { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 17px; padding: 0; } .rpe button[aria-pressed=true] { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 700; } @media (max-width: 899px) { .rpe { grid-template-columns: repeat(5, 1fr); } }
   #raceBox { width: min(620px, 94vw); } #rNotes p { font-weight: 600; margin: 10px 0; } #raceBox h2 { margin-top: 18px; } #lgName { font-size: 26px; font-weight: 700; } .modes button:disabled { opacity: .45; cursor: default; }
   #hudFin { position: absolute; inset: 17% 0 auto; text-align: center; pointer-events: none; text-shadow: 0 3px 18px rgb(0 0 0 / .6); animation: finIn .7s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .6s; } #hudFin[hidden] { display: none; } #hudFin b { display: block; font-size: clamp(44px, 8vw, 150px); line-height: 1.05; font-weight: 800; } #hudFin span { font-size: clamp(24px, 3.4vw, 62px); font-weight: 700; }
   @keyframes finIn { from { opacity: 0; transform: scale(.6); } } @media (prefers-reduced-motion: reduce) { #hudFin { animation: none; } }
@@ -197,7 +199,7 @@
     .ride { height: 62vh; margin-bottom: 8px; }
     .hud { padding: 6px 10px; }
     #hudMsg { font-size: 15px; }
-    #hudNext { font-size: 13px; } #rideMap, .ride:has(#rideBar:not([hidden])) #rideMap { right: 8px; bottom: 90px; width: 112px; } .rideBtns { bottom: 18px; } .credit { font-size: 8px; right: 8px; } .rideBtns button { min-width: 60px; padding: 7px 4px 5px; font-size: 11px; } .rideBtns .main { min-width: 64px; margin: 0 3px; } .tour .rideBtns { padding: 5px 4px; gap: 0; } .tour .rideBtns button { min-width: 50px; padding: 7px 3px 5px; } .tour .rideBtns .main { min-width: 54px; }
+    #hudLink { left: 8px; bottom: 106px; padding: 5px 10px; font-size: 13px; } #hudNext { font-size: 13px; } #rideMap, .ride:has(#rideBar:not([hidden])) #rideMap { right: 8px; bottom: 90px; width: 112px; } .rideBtns { bottom: 32px; } .credit { font-size: 8px; right: 8px; } .rideBtns button { min-width: 60px; padding: 7px 4px 5px; font-size: 11px; } .rideBtns .main { min-width: 64px; margin: 0 3px; } .tour .rideBtns { padding: 5px 4px; gap: 0; } .tour .rideBtns button { min-width: 50px; padding: 7px 3px 5px; } .tour .rideBtns .main { min-width: 54px; }
     .lane { height: 28px; margin-top: 4px; } .boat { top: 2px; }
     .sum { grid-template-columns: 1fr 1fr; }
     .sum b { font-size: 22px; }
@@ -292,7 +294,7 @@
     </div>
 
     <div id="live" hidden>
-      <div id="phase" role="status"></div>
+      <div id="liveLink" class="link2"></div><div id="phase" role="status"></div>
       <div class="ride" id="rideBox" hidden>
         <canvas id="rideCanvas" role="img" aria-label="Animierte Flussfahrt"></canvas>
         <canvas id="rideMap" width="416" height="304" aria-hidden="true"></canvas>
@@ -303,7 +305,7 @@
         <div id="hudCount" hidden></div><div id="hudFin" hidden><b>Im Ziel!</b><span id="finTime"></span></div>
         <div class="credit">LGL, www.lgl-bw.de, dl-de/by-2-0 · © OpenStreetMap-Mitwirkende</div>
         <div class="rideBtns"><button id="finSkip"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg><span>Zum Ergebnis</span></button><button id="rideView"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><span>Ansicht</span></button><button id="rideStats" class="full run"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>Werte</span></button><button id="ridePause" class="full run main"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button><button id="tourPause" class="main" hidden><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button><button id="tourTon" hidden aria-pressed="false" title="Taste M"><svg class="ico" aria-hidden="true"><use href="#i-ton"/></svg><span>Ton aus</span></button><button id="rideKino"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><span>Kino</span></button><button id="rideFull"><svg class="ico" aria-hidden="true"><use href="#i-full"/></svg><span>Vollbild</span></button><button id="rideFinish" class="full run"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span>Beenden</span></button><button id="rideEnd" hidden><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span>Beenden</span></button></div>
-        <div id="rideBar" hidden><i></i></div>
+        <div id="hudLink" class="link2"></div><div id="rideBar" hidden><i></i></div>
       </div>
       <div class="grid big">
         <div class="card stat"><span id="clockLabel">Zeit</span><b id="vClock">0:00</b></div>
@@ -408,10 +410,10 @@
   <section id="prefs" hidden>
     <div class="grid two">
       <div class="card"><h2>Ton und Sprache</h2><div class="fields"><label>Sprachansagen<select id="voice"><option value="off">aus</option><option value="0">nur Wichtiges</option><option value="1">jede Minute</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option></select></label><label>Stimme<select id="voiceName"></select></label><label>Vögel, Wind und Regen<select id="nature"><option value="on">leise an</option><option value="off">aus</option></select></label><label>Wassergeräusche<select id="water"><option value="on">an</option><option value="low">leise</option><option value="off">aus</option></select></label><label>Takt-Ton<select id="tick"><option value="on">an</option><option value="off">aus</option></select></label></div><button class="btn" id="voiceTest">Stimme anhören</button></div>
-      <div class="card"><h2>Flussfahrt</h2><div class="fields"><label>Flussfahrt in 3D<select id="ride"><option value="on">an</option><option value="off">aus</option></select></label><label>Grafik<select id="gfx"><option value="auto">automatisch</option><option value="0">niedrig</option><option value="1">mittel</option><option value="2">hoch</option><option value="3">ultra</option></select></label><label>Licht und Wetter<select id="mood"><option value="auto">nach Uhrzeit</option><option value="tag">Sonniger Tag</option><option value="morgen">Morgensonne</option><option value="nebel">Frühnebel</option><option value="abend">Sonnenuntergang</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option></select></label><label>Jahreszeit<select id="season"><option value="sommer">Sommer</option><option value="fruehling">Frühling</option><option value="herbst">Herbst</option></select></label><label>Von allein umschauen<select id="glance"><option value="on">an</option><option value="off">aus</option></select></label></div><p class="note">Selbst umschauen: Maustaste gedrückt halten und ziehen, auf dem Handy mit dem Finger. Auch die Pfeiltasten gehen. Das Mausrad ändert im Vollbild den Abstand, ein Doppelklick stellt alles zurück.</p><p class="note">Wie du im Boot aussiehst, stellst du unter Reise ein.</p></div>
+      <div class="card"><h2>Flussfahrt</h2><div class="fields"><label>Flussfahrt in 3D<select id="ride"><option value="on">an</option><option value="off">aus</option></select></label><label>Grafik<select id="gfx"><option value="auto">automatisch</option><option value="0">niedrig</option><option value="1">mittel</option><option value="2">hoch</option><option value="3">ultra</option></select></label><label>Licht und Wetter<select id="mood"><option value="auto">nach Uhrzeit</option><option value="tag">Sonniger Tag</option><option value="morgen">Morgensonne</option><option value="nebel">Frühnebel</option><option value="abend">Sonnenuntergang</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option></select></label><label>Jahreszeit<select id="season"><option value="sommer">Sommer</option><option value="fruehling">Frühling</option><option value="herbst">Herbst</option></select></label><label>Von allein umschauen<select id="glance"><option value="on">an</option><option value="off">aus</option></select></label><label>Kameraflüge<select id="flights"><option value="on">an</option><option value="off">aus</option></select></label></div><p class="note">Selbst umschauen: Maustaste gedrückt halten und ziehen, auf dem Handy mit dem Finger. Auch die Pfeiltasten gehen. Das Mausrad ändert im Vollbild den Abstand, ein Doppelklick stellt alles zurück.</p><p class="note">Wie du im Boot aussiehst, stellst du unter Reise ein.</p></div>
       <div class="card"><h2>Puls und Wochenziel</h2><div class="fields"><label>Maximalpuls (freiwillig)<input type="number" id="maxHr" min="0" max="230" placeholder="z. B. 180"></label><label>Alter<input type="number" id="age" min="10" max="100" placeholder="z. B. 40"></label><label>Wochenziel<select id="weekGoal"></select></label></div><p class="note">Damit zeigt der Pulsbalken beim Training deinen optimalen Bereich. Ohne Maximalpuls schätzt die App ihn aus deinem Alter. Das ist nur ein Richtwert.</p></div>
-      <div class="card"><h2>Deine Daten</h2><div class="row"><button class="btn" id="export">Sicherung speichern</button><button class="btn" id="import">Sicherung laden</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-        <p class="note">Die Trainings liegen nur in diesem Browser. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen.</p></div>
+      <div class="card"><h2>Deine Daten</h2><div class="row"><button class="btn" id="export">Sicherung speichern</button><button class="btn" id="import">Sicherung laden</button><button class="btn" id="logCopy">Protokoll kopieren</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+        <p class="note">Die Trainings liegen nur in diesem Browser. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen. Im Protokoll steht, wann Training und Verbindung unterbrochen wurden.</p></div>
     </div>
   </section>
 </main>
@@ -425,6 +427,8 @@
 <dialog id="raceBox" aria-labelledby="rTitle"><h1 id="rTitle"></h1><p id="rSub"></p><table class="plain"><tbody id="rList"></tbody></table><div id="rNotes"></div>
   <div id="rRpe"></div><div id="rTableBox"><h2>Tabelle der Saison</h2><table class="plain"><tbody id="rTable"></tbody></table></div>
   <div class="row" style="margin-top:18px"><button class="btn main" id="rAgain"></button><button class="btn" onclick="this.closest('dialog').close()">Schließen</button></div></dialog>
+<dialog id="backBox" aria-labelledby="backT"><h1 id="backT">Dein Training wurde unterbrochen</h1><p id="backText"></p>
+  <div class="row" style="margin-top:18px"><button class="btn main" id="backGo">Weiterrudern</button><button class="btn" onclick="this.closest('dialog').close()">So lassen</button></div></dialog>
 <dialog id="tickBox" aria-labelledby="kTitle"><h1 id="kTitle"></h1><p id="kText"></p><div id="kList"></div>
   <div class="row" style="margin-top:18px"><button class="btn" id="kPlain">Ohne Training abhaken</button><button class="btn" id="kOpen">Wieder offen</button><button class="btn" onclick="this.closest('dialog').close()">Abbrechen</button></div></dialog>
 <dialog id="doneBox" aria-labelledby="oTitle"><h1 id="oTitle"></h1><div id="oList"></div><div id="oRpe"></div>
@@ -484,26 +488,31 @@ function parseRower(dv) {
 const parseHr = dv => dv.getUint8(0) & 1 ? dv.getUint16(1, true) : dv.getUint8(1);
 
 // Ein Bluetooth-Sensor mit automatischem Wiederverbinden. onState(verbunden, Text, beschäftigt)
+// Solange ein Training läuft, gibt sie nicht auf. Sie merkt auch, wenn das Gerät noch verbunden ist, aber nichts mehr schickt.
+const RETRY = 1500, SILENT = 8000, TRY_MAX = 12000;
 function sensor({ service, char, filters, name, onValue, onState, reject }) {
-  let dev = null, wanted = false;
-  const listen = e => { try { onValue(e.target.value); } catch (err) { console.warn('Paket nicht lesbar', err); } };
-  async function open() {
-    const c = await (await (await dev.gatt.connect()).getPrimaryService(service)).getCharacteristic(char);
-    c.addEventListener('characteristicvaluechanged', listen);
-    await c.startNotifications();
-    wanted = true;
+  let dev = null, on = false, seen = 0, run = 0; // run: Nummer des laufenden Versuchs, ältere Versuche gelten nicht mehr
+  const listen = e => { seen = Date.now(); try { onValue(e.target.value); } catch (err) { console.warn('Paket nicht lesbar', err); } };
+  const limit = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('Zeit abgelaufen')), TRY_MAX))]);
+  async function open(my) {
+    const c = await limit((async () => { const c = await (await (await dev.gatt.connect()).getPrimaryService(service)).getCharacteristic(char); if (my !== run) throw new Error('überholt'); await c.startNotifications(); return c; })());
+    if (my !== run) throw new Error('überholt');
+    c.removeEventListener('characteristicvaluechanged', listen); c.addEventListener('characteristicvaluechanged', listen);
+    on = true; seen = Date.now();
     onState(true, name + ' verbunden: ' + (dev.name || 'ohne Namen'), false);
   }
-  async function lost() {
-    if (!wanted) return;
-    wanted = false;
-    for (let i = 1; i <= 5; i++) {
-      onState(false, name + ' getrennt, neuer Versuch ' + i + ' von 5 …', true);
-      await new Promise(r => setTimeout(r, 2000));
-      try { return await open(); } catch { /* nächster Versuch */ }
+  async function lost(why) {
+    if (!on) return;
+    on = false; const my = ++run, from = Date.now(); note(name + ': ' + why);
+    for (let i = 1; i <= 5 || state !== 'idle'; i++) {
+      onState(false, name + ' getrennt, neuer Versuch ' + i + ' …', i <= 5);
+      await new Promise(r => setTimeout(r, i === 1 ? 300 : RETRY)); if (my !== run) return;
+      try { await open(my); note(name + ': nach ' + Math.round((Date.now() - from) / 1000) + ' s wieder da, Versuch ' + i); return; } catch (err) { if (my !== run) return; if (i < 4) note(name + ': Versuch ' + i + ' ohne Erfolg (' + (err.message || err.name).slice(0, 60) + ')'); try { dev.gatt.disconnect(); } catch { /* war schon getrennt */ } }
     }
     onState(false, name + ' getrennt. Bitte neu verbinden.', false);
   }
+  let tick = Date.now(); // hing die Seite selbst (3D lädt, Fenster im Hintergrund), zählt die Stille neu
+  setInterval(() => { const t = Date.now(); if (t - tick > 2500) seen = t; tick = t; if (on && state !== 'idle' && Date.now() - seen > SILENT) { const q = lost('verbunden, aber seit ' + Math.round((Date.now() - seen) / 1000) + ' s keine Daten'); try { dev.gatt.disconnect(); } catch { /* schon weg */ } return q; } }, 1000);
   const self = {
     get device() { return dev; },
     async pick() {
@@ -511,19 +520,23 @@ function sensor({ service, char, filters, name, onValue, onState, reject }) {
       try {
         const d = await navigator.bluetooth.requestDevice({ filters, optionalServices: [service] });
         if (reject?.(d)) return onState(false, 'Das ist das Rudergerät. Bitte den Pulsgurt auswählen.', false);
-        if (d !== dev) { dev = d; dev.addEventListener('gattserverdisconnected', lost); }
-        onState(false, name + ' wird verbunden …', true);
-        await open();
+        if (on && d === dev) return;
+        if (d !== dev) { dev = d; d.addEventListener('gattserverdisconnected', () => { if (d === dev) lost('Bluetooth-Verbindung abgerissen'); }); }
+        onState(false, name + ' wird verbunden …', true); on = false;
+        await open(++run);
       } catch (err) {
-        console.warn(err);
+        console.warn(err); if (on) return;
         const none = err.name === 'NotFoundError' && !dev?.gatt.connected;
         if (!none) dev?.gatt.disconnect();
         onState(false, none ? 'Kein Gerät ausgewählt' : name + ': Verbindung hat nicht geklappt. Andere Apps schließen, Gerät aufwecken, noch einmal versuchen.', false);
+        if (!none && dev && state !== 'idle') { on = true; lost('Verbinden von Hand hat nicht geklappt'); }
       }
     }
   };
   return self;
 }
+/* Kleines Protokoll, damit sich ein Abbruch hinterher erklären lässt */
+function note(text) { const l = load('log', []); l.push(new Date().toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'medium' }) + '  ' + text + (session ? ' (bei ' + mmss(session.time) + ', ' + session.strokes + ' Schläge)' : '')); store('log', l.slice(-80)); }
 
 let connected = false, hrOn = false, connBusy = false;
 const rower = sensor({
@@ -534,7 +547,10 @@ const strap = sensor({
   service: 0x180d, char: 0x2a37, filters: [{ services: [0x180d] }], name: 'Pulsgurt',
   reject: d => d === rower.device, onValue: dv => onHr(parseHr(dv)), onState: setHr
 });
-function setConn(on, text, busy) { connected = on; connBusy = !!busy; $('connText').textContent = on ? 'Rudergerät verbunden' : text; $('connBox').className = on ? 'on' : ''; $('connect').hidden = on || busy; }
+let gone = 0; // seit wann das Rudergerät im Training fehlt
+function setConn(on, text, busy) {
+  if (state !== 'idle') { if (!on && connected) { gone = Date.now(); beep(330); say('Die Verbindung zum Rudergerät ist weg. Ich verbinde neu.'); } else if (on && gone) { gone = 0; beep(880); say('Wieder verbunden. Weiter geht’s.'); toast('Wieder verbunden, dein Training läuft weiter.'); } } else gone = 0;
+  connected = on; connBusy = !!busy; $('connText').textContent = on ? 'Rudergerät verbunden' : text; $('connBox').className = on ? 'on' : ''; $('connect').hidden = on || busy; }
 function setHr(on, text, busy) { hrOn = on; $('hrText').textContent = on ? 'Puls verbunden' : text; $('hrBox').className = on ? 'on' : ''; $('hrConnect').hidden = on || busy; }
 $('connect').onclick = () => demo ? startDemo() : rower.pick();
 $('hrConnect').onclick = () => demo ? startHrDemo() : strap.pick();
@@ -633,8 +649,8 @@ function renderLoad() {
 
 /* ---------- Einstellungen ---------- */
 const FIELDS = ['goalMin', 'goalM', 'rounds', 'work', 'rest'];
-const CHOICES = ['hrZone', 'pyr', 'testRate', 'river', 'level', 'target', 'tick', 'voice', 'ride', 'water', 'gfx', 'glance', 'mood', 'season', 'nature'];
-const settings = { mode: 'free', hrZone: '1', pyr: 'kurz', testRate: '24', river: 'neckar', goalMin: 20, goalM: 2000, rounds: 8, work: 60, rest: 60, level: '', target: '', tick: 'on', voice: '0', voiceName: '', ride: 'on', stats: 'train', water: 'on', gfx: 'auto', glance: 'on', mood: 'auto', season: 'sommer', nature: 'on', maxHr: 0, age: 0, autoPlan: 'on', weekGoal: 3, ...load('settings', {}) };
+const CHOICES = ['hrZone', 'pyr', 'testRate', 'river', 'level', 'target', 'tick', 'voice', 'ride', 'water', 'gfx', 'glance', 'flights', 'mood', 'season', 'nature'];
+const settings = { mode: 'free', hrZone: '1', pyr: 'kurz', testRate: '24', river: 'neckar', goalMin: 20, goalM: 2000, rounds: 8, work: 60, rest: 60, level: '', target: '', tick: 'on', voice: '0', voiceName: '', ride: 'on', stats: 'train', water: 'on', gfx: 'auto', glance: 'on', flights: 'on', mood: 'auto', season: 'sommer', nature: 'on', maxHr: 0, age: 0, autoPlan: 'on', weekGoal: 3, ...load('settings', {}) };
 if (settings.gfx === 'fast') settings.gfx = '0';
 let planIndex = null; // gesetzt, solange die Eingaben genau einer Planeinheit entsprechen
 $('level').append(new Option('keine Angabe', ''), ...Array.from({ length: 16 }, (_, i) => new Option('Stufe ' + (i + 1), String(i + 1))));
@@ -658,7 +674,7 @@ function readSettings() {
 }
 $('modes').onclick = e => { const m = e.target.dataset.mode; if (m) { readSettings(); settings.mode = m; planIndex = null; store('settings', settings); fillSettings(); } };
 $('fields').onchange = e => { if (FIELDS.includes(e.target.id)) planIndex = null; readSettings(); fillSettings(); };
-$('prefs').onchange = () => { readSettings(); fillSettings(); if (ride) { ride.glances = settings.glance === 'on'; dressRide(); } };
+$('prefs').onchange = () => { readSettings(); fillSettings(); if (ride) { ride.glances = settings.glance === 'on'; ride.flights = settings.flights === 'on'; dressRide(); } };
 $('voiceName').onchange = e => { settings.voiceName = e.target.value; store('settings', settings); $('voiceTest').click(); };
 $('voiceTest').onclick = () => { if (!('speechSynthesis' in window)) return toast('Dieser Browser kann nicht sprechen.'); speechSynthesis.cancel(); speak('Hallo! Fünf Minuten sind geschafft. Du ruderst sechsundzwanzig Schläge pro Minute. Sieht richtig gut aus!'); };
 $('weekGoal').onchange = e => { settings.weekGoal = +e.target.value; store('settings', settings); renderSuccess(); };
@@ -703,6 +719,7 @@ async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request(
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state !== 'idle') keepAwake(); });
 
 /* ---------- 3D-Flussfahrt ---------- */
+let rideDead = false; // Grafik ausgefallen: bis zum Neuladen ohne 3D
 let ride = null, rideLoad = null, riding = false, tour = null, figureLoad = null;
 const addScript = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => no(new Error(src + ' fehlt')) })));
 const loadFigure = () => figureLoad ??= (async () => { for (const f of ['three.min.js', 'figur.js', 'figurin.js', 'boot.js']) await addScript(f); await Boot.load(); })().catch(err => { figureLoad = null; throw err; });
@@ -715,6 +732,7 @@ function loadRide() {
     await addScript('ufer.js').then(() => Fluss.prep()).catch(err => console.warn(err)); // ohne ufer.js bleibt das Teststück wie der Rest
     ride = Fluss.create($('rideCanvas'), $('rideMap'));
     ride.look(look);
+    $('rideCanvas').addEventListener('webglcontextlost', () => { rideDead = true; note('3D-Grafik ausgefallen'); if (!riding) return; closeRide(); toast(session ? 'Die 3D-Grafik ist ausgefallen. Dein Training läuft ohne sie weiter.' : 'Die 3D-Grafik ist ausgefallen. Lade die App neu.'); if (finale) endFinale(); });
     ride.onStroke = () => klang?.catch(ride.state.rate);
     ride.onFinish = () => klang?.finish(ride.state.rate);
     ride.onFish = () => klang?.fish();
@@ -744,17 +762,19 @@ let dressed = '';
 setInterval(() => { if (riding && ride && dressed && !ride.halt && settings.mood === 'auto') dressRide(false, true); }, 60000); // Tageszeit wandert beim Rudern mit
 function dressRide(start, slow) { // Grafikstufe, Licht und Jahreszeit; nur bei Änderungen, das kostet kurz Zeit
   const g = settings.gfx, m = settings.mood === 'auto' ? ride.moodNow() : settings.mood, k = m + settings.season;
-  klang?.nature(settings.nature === 'on' ? m : null); if (start || dressRide.g !== g) ride.quality(dressRide.g = g); if (k !== dressed) { if (slow) ride.fade(m, settings.season); else ride.sky(m, settings.season); dressed = k; }
+  klang?.nature(settings.nature === 'on' ? m : null); if (start || dressRide.g !== g) { ride.quality(dressRide.g = g); if (g === 'auto' && matchMedia('(pointer: coarse)').matches) ride.level(1); } // Handy: sparsamer anfangen
+  if (k !== dressed) { if (slow) ride.fade(m, settings.season); else ride.sky(m, settings.season); dressed = k; }
 }
 const wild = () => tour ? tour.s >= 60000 : session?.river === 'wild'; // erfundener Fluss: keine Kartendaten, also kein Kartenhinweis
 async function openRide(from, still) { // still(): wird die Fahrt nach dem Laden noch gebraucht?
   riding = true; $('rideBox').hidden = false; $('rideBox').classList.toggle('tour', !!tour); $('live').classList.toggle('riding', !tour);
   $('rideBox').querySelector('.credit').hidden = wild(); $('hudMsg').textContent = wild() ? 'Der Fluss wird geladen …' : 'Der Neckar wird geladen …'; soundOn();
   try {
+    if (rideDead) throw new Error('3D-Grafik ausgefallen');
     await loadRide();
     if (!still()) return;
     $('hudMsg').textContent = '';
-    dressRide(true); ride.glances = settings.glance === 'on';
+    dressRide(true); ride.glances = settings.glance === 'on'; ride.flights = settings.flights === 'on';
     ride.halt = false; ride.jump(from()); ride.start(); if (session) render();
   } catch (err) {
     console.warn(err);
@@ -971,8 +991,8 @@ function onData(v) {
   // Die Strecke des ersten Schlags kommt ein Paket vor dem Schlag selbst.
   if (state === 'ready' && 'dist' in delta) earlyDist = delta.dist;
   if (state === 'ready' && delta.strokes > 0 && !session.rc) {
-    session.dist = earlyDist;
-    state = 'run'; lastTick = Date.now(); session.date = new Date().toISOString(); beep(880);
+    session.dist += earlyDist;
+    state = 'run'; lastTick = Date.now(); if (!session.back) session.date = new Date().toISOString(); beep(880);
     if (session.iv) say('Los. ' + ivSay(session)); else say('Los geht’s');
   }
   if (state === 'run') {
@@ -1043,7 +1063,7 @@ setInterval(() => {
         say(iv.working ? 'Rudern. ' + ivSay(session) : session.kind === 'test' ? 'Aufhören. Bleib eine Minute ruhig sitzen, ich messe, wie schnell dein Puls fällt.' : 'Pause. ' + secText(iv.rest));
       }
     }
-    if (t - lastDraft > 5000) { lastDraft = t; store('draft', { ...record(), plan: session.plan }); }
+    if (t - lastDraft > 5000) { lastDraft = t; store('draft', draftOf()); }
   }
   lastTick = t;
   runBeat();
@@ -1057,6 +1077,16 @@ function record() {
   if (s.race) r.race = s.race;
   if (s.kind) r.kind = s.kind; if (s.kind === 'hr' && s.hrAll >= 30) r.hrIn = Math.round((s.hrIn ?? 0) / s.hrAll * 100); if (s.kind === 'test') { const t = testResult(s); if (t) r.test = t; }
   return r;
+}
+
+// Zwischenstand alle 5 Sekunden. more: was zum Weiterrudern nötig ist, wenn die Seite mitten im Training verschwindet
+const CFG = ['mode', 'goalMin', 'goalM', 'rounds', 'work', 'rest', 'target', 'hrZone', 'pyr', 'river'];
+function draftOf() { const s = session, iv = s.iv; return { ...record(), plan: s.plan, more: s.rc || s.kind === 'test' ? null : { at: Date.now(), cfg: s.cfg, iv: iv && { round: iv.round, working: iv.working, left: iv.left, past: iv.past } } }; }
+async function goOn(d) { // unterbrochenes Training fortsetzen
+  await go(d.more.cfg, d.plan); if (state !== 'ready') { $('backText').textContent = 'Noch keine Verbindung. Ein paar Züge rudern, dann noch einmal auf „Weiterrudern“. Dein Stand ist gespeichert.'; return; } const s = session, iv = s.iv, m = d.more.iv;
+  workouts = workouts.filter(w => w.id !== d.id); store('workouts', workouts); for (const i in planDone) if (planDone[i] === d.id) delete planDone[i]; store('plan', planDone);
+  for (const k of ['id', 'date', 'strokes', 'dist', 'kcal', 'time', 'track', 'level']) s[k] = d[k]; s.back = true; s.baseDist = totalDist(); s.station = STATIONS.findIndex(x => x.km * 1000 > s.baseDist + s.dist); s.mile = Math.floor(s.strokes * M_PER_STROKE / 500); if (+settings.voice) s.spoken = Math.floor(s.time / (settings.voice * 60));
+  if (iv && m) { iv.round = m.round; ivStep(); Object.assign(iv, m); } note('Training fortgesetzt'); $('backBox').close(); render();
 }
 
 // Startet sofort. Ist das Rudergerät noch nicht verbunden, kommt zuerst die Geräteauswahl.
@@ -1077,6 +1107,7 @@ function start(over, unit) {
   session = { id: Date.now(), date: new Date().toISOString(), mode, level: settings.level, strokes: 0, dist: 0, kcal: 0, time: 0, label: 'Frei',
     track: { s: [], r: [], h: [] }, target: kind === 'hr' ? 0 : kind === 'test' ? +cfg.testRate : +cfg.target || 0, ghost: over || kind ? null : workouts.find(w => String(w.id) === $('ghost').value) ?? null,
     plan: over ? unit : planIndex, baseDist: totalDist(), spoken: 0, river: cfg.river };
+  session.cfg = Object.fromEntries(CFG.map(k => [k, cfg[k]]));
   session.easy = !!(session.plan !== null && BASE[session.plan]?.easy);
   session.station = STATIONS.findIndex(x => x.km * 1000 > session.baseDist);
   if (mode === 'time') { session.goal = cfg.goalMin * 60; session.label = count(cfg.goalMin, 'Minute', 'Minuten'); }
@@ -1090,7 +1121,7 @@ function start(over, unit) {
     iv.all = steps ? stepSum(steps) : cfg.rounds * (cfg.work + cfg.rest) - cfg.rest; iv.row = steps ? steps.reduce((a, x) => a + x.work, 0) : cfg.rounds * cfg.work;
     session.label = kind === 'pyramid' ? 'Pyramide ' + PYR[cfg.pyr].join('-') : kind === 'test' ? 'Leistungstest Takt ' + session.target : cfg.rounds + ' × ' + cfg.work + '/' + cfg.rest + ' s';
   }
-  state = 'ready'; earlyDist = 0; beat = null;
+  state = 'ready'; earlyDist = 0; beat = null; gone = 0; note('Start: ' + session.label);
   beepInit(); keepAwake();
   say(session.rc ? 'Auf die Plätze. Beim hohen Ton geht es los.' : 'Bereit. Es geht los mit deinem ersten Schlag.');
   $('setup').hidden = true; $('live').hidden = false;
@@ -1106,6 +1137,7 @@ function start(over, unit) {
 }
 
 function finish(goalReached) {
+  note(goalReached ? 'Ziel erreicht' : 'Beendet');
   const r = record(), rc = session.rc, plan = session.plan !== null && (goalReached || unitFits(r, session.plan)) ? session.plan : session.plan ?? (rc ? null : unitFor(r)), ticked = plan !== null && (goalReached || unitFits(r, plan)), res = rc && r.strokes ? endRace(r, session, goalReached) : null;
   state = 'idle'; session = null; beat = null; renderRace(); $('live').classList.remove('racing');
   const party = !!res && riding && ride && !ride.loading; if (party) startFinale(res, rc); else if (riding) closeRide();
@@ -1132,8 +1164,9 @@ function render() {
   const s = session;
   if (!s) return;
   const fresh = connected && Date.now() - lastPacket < 3000, iv = s.iv;
+  for (const id of ['hudLink', 'liveLink']) { const ok = connected && Date.now() - lastPacket < 4000; $(id).classList.toggle('on', ok); $(id).textContent = ok ? 'Verbunden' : connected ? 'Keine Daten' : 'Getrennt'; }
   $('live').classList.toggle('rest', !!iv && !iv.working);
-  $('phase').textContent = !connected ? 'Keine Verbindung zum Rudergerät'
+  $('phase').textContent = !connected ? gone && Date.now() - gone > 25000 ? 'Noch keine Verbindung. Gerät kurz aus- und einschalten, dein Stand bleibt.' : 'Verbindung weg, ich verbinde neu. Dein Stand bleibt.'
     : state === 'ready' ? s.rc ? 'Startaufstellung' : 'Bereit. Es geht los mit deinem ersten Schlag.'
     : s.rc ? raceText(s)
     : state === 'pause' ? 'Pause'
@@ -1171,9 +1204,10 @@ function render() {
   $('finish').textContent = state === 'ready' ? 'Abbrechen' : 'Beenden und speichern';
 }
 $('start').onclick = () => go();
+$('logCopy').onclick = async () => { const t = load('log', []).join('\n'); if (!t) return toast('Im Protokoll steht noch nichts.'); try { await navigator.clipboard.writeText(t); toast('Protokoll kopiert.'); } catch { toast('Kopieren hat nicht geklappt.'); } };
 $('finish').onclick = () => finish(false);
 $('pause').onclick = () => { state = state === 'pause' ? 'run' : 'pause'; lastTick = Date.now(); render(); };
-addEventListener('beforeunload', e => { if (state === 'run' || state === 'pause') { store('draft', { ...record(), plan: session.plan }); e.preventDefault(); } });
+addEventListener('beforeunload', e => { if (state === 'run' || state === 'pause') { store('draft', draftOf()); e.preventDefault(); } });
 
 /* ---------- Rennen ---------- */
 // Der Computer rudert in Metern pro Schlag wie das Q1S (5 m), damit zählt allein die Schlagzahl. Regattastrecke: Waldbogen, ohne Brücken und Schleusen.
@@ -1755,7 +1789,9 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = fillVoices;
 const draft = load('draft', null); // Seite mitten im Training geschlossen: nicht verlieren
 if (draft) store('draft', null);
 if (draft?.strokes) { // eine Planeinheit auch nach dem Schließen mitten im Training abhaken
-  const i = draft.plan ?? null; delete draft.plan; const u = i !== null ? unitFits(draft, i) ? i : null : unitFor(draft); if (u !== null && !(u in planDone)) { planDone[u] = draft.id; store('plan', planDone); }
+  const i = draft.plan ?? null; note('Seite wurde mitten im Training geschlossen oder ist abgestürzt, Stand ' + mmss(draft.time));
+  if (draft.more && Date.now() - draft.more.at < 30 * 60e3) { const d = structuredClone(draft); setTimeout(() => { $('backText').textContent = d.label + ': Du warst bei ' + mmss(d.time) + ' und ' + num(d.strokes) + ' Schlägen. Der Stand ist gespeichert.'; $('backGo').onclick = () => goOn(d); $('backBox').showModal(); }, 0); }
+  delete draft.plan; delete draft.more; const u = i !== null ? unitFits(draft, i) ? i : null : unitFor(draft); if (u !== null && !(u in planDone)) { planDone[u] = draft.id; store('plan', planDone); }
 }
 if (draft?.strokes && addWorkouts([draft])) toast('Dein letztes Training wurde gerettet und im Verlauf gespeichert.');
 else refresh();
