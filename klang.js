@@ -2,7 +2,7 @@
 /* Klang der Ruderfahrt, komplett berechnet (keine Aufnahmen).
    Wasser ist hier das, was es auch in Wirklichkeit ist: viele kleine Luftblasen, die beim Einschluss kurz klingen
    (Tonhöhe aus der Blasengröße, sehr schnelles Abklingen), dazu breites Strömungsrauschen.
-   Klang.create(ctx) -> { catch(rate), finish(rate), fish(big), speed(v), stop(), out } */
+   Klang.create(ctx) -> { catch(rate), finish(rate), fish(near, pan, out), speed(v), stop(), out } */
 const Klang = (() => {
   const TAU = Math.PI * 2, rnd = (a = 1, b = 0) => b + Math.random() * (a - b), pick = a => a[Math.floor(Math.random() * a.length)];
   const make = (sr, sec, fill, ch = 1) => { const n = Math.round(sr * sec), out = Array.from({ length: ch }, () => new Float32Array(n)); out.forEach((d, c) => fill(d, n, c)); return out; };
@@ -47,14 +47,16 @@ const Klang = (() => {
     lock: sr => norm(make(sr, .12, d => { const M = [[rnd(180, 150), 1, 75], [rnd(330, 280), .45, 120]], B = band(sr, 650, .6); for (let i = 0; i < d.length; i++) { const t = i / sr; let v = B(Math.random() * 2 - 1) * 1.2 * Math.exp(-t * 170); for (const [f, a, k] of M) v += a * Math.sin(TAU * f * t) * Math.exp(-k * t); d[i] = v * Math.min(1, t / .004); } }), .7),
     // Rollsitz: leise laufende Rollen auf der Schiene, Länge 1,6 s
     seat: sr => norm(make(sr, 1.6, d => { const A = band(sr, 310, 1.1), B = band(sr, 780, 1.3), C = band(sr, 1900, 1); let ph = 0; for (let i = 0; i < d.length; i++) { const t = i / sr, v = Math.sin(Math.PI * Math.min(1, t / 1.5)) ** .7; ph += v * 34 / sr; const x = Math.random() * 2 - 1, r = .62 + .38 * Math.abs(Math.sin(ph * Math.PI)) + .14 * Math.sin(ph * 5.1); d[i] = (A(x) * 1.1 + B(x) * .55 + C(x) * .13) * r * v; } }), .5),
-    // Fisch: klatscht auf, Tropfen fallen nach
-    fish: sr => norm(make(sr, 1.3, d => { rush(d, sr, [[330, .8, .9, 25], [900, .8, .9, 30], [2400, .8, .8, 40], [5600, .7, .5, 50]], hit(.004, 11)); cloud(d, sr, 200, () => .006 + Math.random() ** 1.8 * .5, 650, 6500, .17, .05); cloud(d, sr, 34, () => .3 + Math.random() ** 1.3 * .85, 1300, 5000, .1, .08); }), .8),
+    // Fisch springt heraus: nur ein kleines Perlen, kein Schlag
+    leap: sr => norm(make(sr, .7, d => { rush(d, sr, [[380, .7, .5, 14], [900, .7, .16, 20]], hit(.06, 12)); cloud(d, sr, 46, () => .02 + Math.random() ** 1.4 * .4, 520, 2400, .16, .06); }), .7),
+    // Fisch taucht ein: weiches "Plupp" der Luftblase unter ihm, dann Plätschern und ein paar Tropfen
+    fish: sr => norm(make(sr, 1.5, d => { rush(d, sr, [[170, .7, .55, 12], [400, .7, .42, 18], [950, .7, .13, 24]], hit(.045, 8)); const f = rnd(330, 230); bubble(d, sr, .05, f, .42, 1.6); bubble(d, sr, .05 + rnd(.1, .06), f * rnd(1.8, 1.4), .24, 1.2); cloud(d, sr, 120, () => .04 + Math.random() ** 1.5 * .75, 420, 2300, .15, .07); cloud(d, sr, 12, () => .45 + Math.random() * .8, 900, 2600, .1, .08); }), .7),
   };
   // Natur: ferner Vogelruf (weiche, kurze Pfeiftöne), Wind in den Bäumen, Regen auf dem Wasser
   SOUNDS.bird = sr => norm(make(sr, 1.8, d => { const base = rnd(3600, 2300), n = 2 + Math.floor(rnd(5)), step = rnd(.24, .13), bend = rnd(.22, -.22); for (let k = 0; k < n; k++) { const i0 = Math.round((.03 + k * step * rnd(1.1, .9)) * sr), len = Math.round(sr * rnd(.13, .06)), f = base * rnd(1.14, .9); let ph = 0; for (let i = 0; i < len && i0 + i < d.length; i++) { const x = i / len; ph += TAU * f * (1 + bend * x + .03 * Math.sin(x * 19)) / sr; d[i0 + i] += Math.sin(ph) * Math.sin(Math.PI * x) ** 2 * (1 - k / n * .4); } } }), .5);
   SOUNDS.wind = sr => rmsTo(make(sr, 11, d => rush(d, sr, [[260, .5, .3, .35], [700, .6, .16, .5], [1700, .6, .05, .8]], () => 1, true), 2), .1);
   SOUNDS.rain = sr => rmsTo(make(sr, 8, d => { rush(d, sr, [[1200, .5, .16, 1.5], [2800, .5, .12, 2], [5200, .6, .05, 3]], () => 1, true); cloud(d, sr, 1400, () => rnd(8), 1100, 4200, .16, .05, true); }, 2), .1);
-  const COUNT = { entry: 5, pull: 4, exit: 5, drip: 6, lock: 5, seat: 3, fish: 3, bird: 9 };
+  const COUNT = { entry: 5, pull: 4, exit: 5, drip: 6, lock: 5, seat: 3, leap: 3, fish: 4, bird: 9 };
 
   async function create(ctx) {
     const sr = ctx.sampleRate, B = {}, last = {}, buf = chs => { const b = ctx.createBuffer(chs.length, chs[0].length, sr); chs.forEach((d, c) => b.copyToChannel(d, c)); return b; };
@@ -89,7 +91,7 @@ const Klang = (() => {
         both((pan, at) => { one('exit', { gain: .36, pan, at, tone: 4500 }); one('lock', { gain: .13, pan: pan * .5, at: at + .07 }); one('drip', { gain: .5, pan, at: at + .16, len: rec * .8 }); });
         one('seat', { gain: .15, at: rec * .22, rate: Math.min(1.9, 1.5 / (rec * .72)), len: rec * .66 }); flow(.72, rec * .5, .1);
       },
-      fish(near = 1) { one('fish', { gain: .6 * near, pan: rnd(.7, -.7), at: 0, rate: 1.05 }); },
+      fish(near = 1, pan = 0, out = false) { one(out ? 'leap' : 'fish', { gain: (out ? .1 : .3) * near, pan, tone: out ? 2600 : 2300 }); }, // out: springt heraus, sonst taucht er ein
     };
   }
   /* Jubel am Ziel: Klatschen vieler Hände und rufende Stimmen, vom Browser im Hintergrund gerechnet. big: Treppchen */

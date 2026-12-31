@@ -105,7 +105,8 @@
   .tour .run { display: none !important; }
   #hudMsg { font-size: clamp(18px, 1.5vw, 28px); font-weight: 700; text-align: center; } #hudNext { font-size: clamp(15px, 1.05vw, 21px); border-radius: 99px; }
   #hudMsg:empty, #hudNext:empty { display: none; }
-  #rideMap { position: absolute; right: 14px; bottom: 14px; width: 208px; background: rgb(28 42 34 / .62); border-radius: 12px; }
+  #rideMap { position: absolute; left: 14px; bottom: 70px; width: clamp(230px, 17vw, 330px); aspect-ratio: 1.55; background: linear-gradient(rgb(8 30 25 / .82), rgb(16 52 40 / .74)); border: 1px solid rgb(255 255 255 / .2); border-radius: 18px; box-shadow: 0 8px 26px rgb(0 0 0 / .28); } #rideMap[hidden], #rideRiver[hidden] { display: none; }
+  #rideRiver { position: absolute; right: 10px; top: 24%; width: min(27vw, 400px); height: 68%; pointer-events: none; }
   .rideBtns { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 6px 8px; background: rgb(8 30 25 / .82); border-radius: 18px; transition: opacity .35s; }
   .rideBtns button { border: 0; border-radius: 12px; min-width: 74px; padding: 7px 8px 5px; background: none; color: #fff; font-size: 12px; font-weight: 600; display: grid; justify-items: center; gap: 3px; } .rideBtns button[hidden] { display: none; } .rideBtns .ico { width: 24px; height: 24px; margin: 0; }
   .rideBtns button:hover { background: rgb(255 255 255 / .14); } .rideBtns button:focus-visible { outline: 2px solid #b9d47f; } .rideBtns button:disabled { opacity: .45; } .rideBtns .main { background: #f4f5f1; color: #12332c; margin: 0 6px; min-width: 84px; } .rideBtns .main:hover { background: #fff; }
@@ -113,8 +114,8 @@
   #rideBox.kino.quiet > :not(#rideCanvas):not(.credit):not(#toast) { opacity: 0; } #rideBox > * { transition: opacity .5s; } #rideBox.kino #rideKino { background: rgb(255 255 255 / .22); }
   #rideBar { position: absolute; inset: auto 0 0; height: 14px; background: rgb(8 30 25 / .7); } #rideBar[hidden] { display: none; } #rideBar i { display: block; height: 100%; width: 0; background: #b9d47f; transition: width .5s linear; } #rideBar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#fff, #fff) 25% 0 / 4px 100% no-repeat, linear-gradient(#fff, #fff) 50% 0 / 4px 100% no-repeat, linear-gradient(#fff, #fff) 75% 0 / 4px 100% no-repeat; }
   .link2 { font-size: clamp(14px, 1vw, 20px); font-weight: 600; } .link2::before { content: ''; display: inline-block; width: .95em; height: .95em; border-radius: 50%; background: #e5342b; margin-right: 8px; vertical-align: -.1em; box-shadow: 0 0 0 2px #fff; } .link2.on::before { background: #35b04a; }
-  #hudLink { position: absolute; left: 14px; bottom: 26px; padding: 6px 13px; background: rgb(8 30 25 / .72); color: #fff; border-radius: 99px; pointer-events: none; opacity: 1 !important; } .tour #hudLink, .finale #hudLink { display: none; } #liveLink { margin-bottom: 8px; } #live.riding #liveLink { display: none; } #rideBar:not([hidden]) ~ .credit, .ride:has(#rideBar:not([hidden])) .credit { bottom: 18px; } .ride:has(#rideBar:not([hidden])) #rideMap { bottom: 28px; }
-  #rideBox:fullscreen.calm .train, #rideBox:fullscreen.calm #rideMap { display: none; }
+  #hudLink { position: absolute; left: 14px; bottom: 26px; padding: 6px 13px; background: rgb(8 30 25 / .72); color: #fff; border-radius: 99px; pointer-events: none; opacity: 1 !important; } .tour #hudLink, .finale #hudLink { display: none; } #liveLink { margin-bottom: 8px; } #live.riding #liveLink { display: none; } #rideBar:not([hidden]) ~ .credit, .ride:has(#rideBar:not([hidden])) .credit { bottom: 18px; }
+  #rideBox:fullscreen.calm .train, #rideBox:fullscreen.calm #rideMap, #rideBox:fullscreen.calm #rideRiver { display: none; }
   #rideBox:fullscreen { --n: clamp(44px, 7.4vw, 170px); height: 100vh; border-radius: 0; }
   .rideBtns .full { display: none; } #rideBox:fullscreen .rideBtns .full { display: grid; }
   #hudStats { display: none; }
@@ -136,12 +137,17 @@
   #hudCount { position: absolute; inset: 38% 0 auto; text-align: center; font-size: clamp(44px, 9vw, 170px); font-weight: 800; line-height: 1; text-shadow: 0 3px 18px rgb(0 0 0 / .6); pointer-events: none; } #hudCount[hidden] { display: none; }
   #live.racing #pause, #live.racing #ridePause { display: none !important; }
   .plain td:nth-child(n) { text-align: left; } .plain td:last-child { text-align: right; } .plain td:only-child { text-align: left; } #lgTable td:first-child, #rList td:first-child, #rTable td:first-child { width: 2.6em; } .plain .me td { font-weight: 700; background: var(--tint); } .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; } .steps span { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); font-size: 14px; } .steps .past { background: var(--tint); } .steps .on { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 600; }
-  #doneBox, #tickBox, #backBox { width: min(620px, 94vw); } #kList { display: grid; gap: 8px; } #kList .btn { text-align: left; } .unit .link { white-space: nowrap; } .unit > span:last-child { white-space: nowrap; display: flex; gap: 10px; } .unit.done .link { color: var(--soft); font-weight: 400; text-decoration: none; } #oList p { margin: 8px 0; } #oRpe, #rRpe { margin-top: 18px; } .rpe { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0 8px; max-width: 620px; } .rpe button { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 17px; padding: 0; } .rpe button[aria-pressed=true] { background: var(--green2); border-color: var(--green2); color: #fff; font-weight: 700; } @media (max-width: 899px) { .rpe { grid-template-columns: repeat(5, 1fr); } }
+  #doneBox, #tickBox, #backBox { width: min(620px, 94vw); } #kList { display: grid; gap: 8px; } #kList .btn { text-align: left; } .unit .link { white-space: nowrap; } .unit > span:last-child { white-space: nowrap; display: flex; gap: 10px; } .unit.done .link { color: var(--soft); font-weight: 400; text-decoration: none; } body:has(#live:not([hidden])) #unlink { display: none; } #oList p { margin: 0; padding: 11px 14px 11px 44px; position: relative; background: var(--tint); border-radius: 12px; } #oList p + p { margin-top: 8px; } #oList p::before { content: ''; position: absolute; left: 17px; top: 14px; width: 7px; height: 13px; border: solid var(--green2); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+  #doneBox { padding: 0; border: 0; border-radius: 24px; overflow: hidden auto; box-shadow: 0 24px 70px rgb(8 30 25 / .45); } .oHead { display: flex; align-items: center; gap: 18px; padding: 24px 28px 22px; color: #fff; background: radial-gradient(circle at 88% -30%, rgb(255 211 122 / .55), transparent 52%), linear-gradient(120deg, #0f322b, #2c6148 70%, #4f7a26); }
+  .oMedal { width: 68px; height: 68px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #5a3b05; background: linear-gradient(145deg, #ffe7ae, #f2b43c 65%, #d8922a); box-shadow: 0 0 0 5px rgb(255 255 255 / .16), 0 6px 18px rgb(0 0 0 / .3); } .oMedal .ico { width: 36px; height: 36px; margin: 0; } #doneBox h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; color: #fff; } #oSub { margin: 5px 0 0; font-size: 17px; opacity: .92; }
+  .oBody { padding: 22px 28px 26px; } #oStats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-bottom: 14px; } #oStats div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 8px 11px; text-align: center; } #oStats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } #oStats span { font-size: 14px; color: var(--soft); } .oBody > .btn { width: 100%; margin-top: 20px; padding: 15px; font-size: 18px; border-radius: 14px; }
+  @media (max-width: 899px) { .oHead { padding: 16px 18px; gap: 14px; } .oMedal { width: 52px; height: 52px; } .oMedal .ico { width: 28px; height: 28px; } #doneBox h1 { font-size: 27px; } .oBody { padding: 16px 18px 18px; } #oStats { gap: 7px; } #oStats b { font-size: 21px; } #oStats span { font-size: 12px; } #oStats div { padding: 10px 4px 8px; } }
+  #oRpe, #rRpe { margin-top: 18px; } .rpe { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0 8px; max-width: 620px; } .rpe button { min-height: 48px; border-radius: 12px; border: 2px solid transparent; background: color-mix(in srgb, var(--c) 30%, #fff); color: var(--ink); font-size: 18px; font-weight: 600; padding: 0; transition: transform .15s; } .rpe button:hover { border-color: var(--c); } .rpe button[aria-pressed=true] { background: var(--c); border-color: var(--ink); font-weight: 800; transform: scale(1.07); } .rpeEnds { display: flex; justify-content: space-between; max-width: 620px; color: var(--soft); font-size: 14px; } .rpeEnds b { color: var(--ink); font-size: 16px; } @media (max-width: 899px) { .rpe { grid-template-columns: repeat(5, 1fr); } }
   #raceBox { width: min(620px, 94vw); } #rNotes p { font-weight: 600; margin: 10px 0; } #raceBox h2 { margin-top: 18px; } #lgName { font-size: 26px; font-weight: 700; } .modes button:disabled { opacity: .45; cursor: default; }
   #hudFin { position: absolute; inset: 17% 0 auto; text-align: center; pointer-events: none; text-shadow: 0 3px 18px rgb(0 0 0 / .6); animation: finIn .7s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .6s; } #hudFin[hidden] { display: none; } #hudFin b { display: block; font-size: clamp(44px, 8vw, 150px); line-height: 1.05; font-weight: 800; } #hudFin span { font-size: clamp(24px, 3.4vw, 62px); font-weight: 700; }
   @keyframes finIn { from { opacity: 0; transform: scale(.6); } } @media (prefers-reduced-motion: reduce) { #hudFin { animation: none; } }
-  .ride.finale #hudAll, .ride.finale #rideMap, .ride.finale #rideBar, .ride.finale .rideBtns button:not(#finSkip) { display: none !important; } .ride:not(.finale) #finSkip { display: none; } #live.finale > :not(#rideBox) { display: none; } #live.finale .ride { height: calc(100vh - 150px); }
-  #raceBox.over, #doneBox.over { margin-right: 4vw; background: rgb(250 247 241 / .94); animation: finIn .6s ease-out both; } #raceBox.over::backdrop, #doneBox.over::backdrop { background: none; } @media (max-width: 899px) { #raceBox.over, #doneBox.over { margin: auto auto 14px; max-height: 66vh; } }
+  .ride.finale #hudAll, .ride.finale #rideMap, .ride.finale #rideRiver, .ride.finale #rideBar, .ride.finale .rideBtns button:not(#finSkip) { display: none !important; } .ride:not(.finale) #finSkip { display: none; } #live.finale > :not(#rideBox) { display: none; } #live.finale .ride { height: calc(100vh - 150px); }
+  #raceBox.over, #doneBox.over { margin-right: 4vw; background: var(--bg); animation: finIn .6s ease-out both; } #raceBox.over::backdrop, #doneBox.over::backdrop { background: none; } @media (max-width: 899px) { #raceBox.over, #doneBox.over { margin: auto auto 14px; max-height: 66vh; } }
   .bar { height: 12px; border-radius: 6px; background: #e6ebe1; overflow: hidden; margin: 8px 0; }
   .bar i { display: block; height: 100%; background: var(--data); border-radius: 6px; }
   .spanHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .spanHead h2, .spanHead .modes { margin: 0; } .spanRow { display: flex; align-items: flex-end; gap: 20px 56px; flex-wrap: wrap; margin-top: 14px; } #spanMain b { display: block; font-size: 52px; line-height: 1.05; font-variant-numeric: tabular-nums; } #spanMain span { color: var(--soft); } #spanFacts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; } #spanFacts dt { color: var(--soft); font-size: 14px; } #spanFacts dd { margin: 0; font-size: 22px; font-weight: 700; } #spanBox { margin-bottom: 16px; }
@@ -174,6 +180,9 @@
   .chart text { font-size: 12px; fill: var(--soft); }
   .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; padding: 5px 9px; border-radius: 7px; white-space: nowrap; transform: translate(-50%, -100%); }
   dialog { border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: min(900px, 94vw); background: var(--bg); color: var(--ink); }
+  #lastPic { position: relative; min-height: 460px; margin-bottom: -84px; border-radius: 18px; overflow: hidden; background: #12382f center 45% / cover; color: #fff; display: flex; } #lastPic[hidden] { display: none; } #lastPic:not([hidden]) + #spanBox { position: relative; margin-inline: 22px; box-shadow: 0 14px 34px rgb(8 30 25 / .2); }
+  #lastPic > div { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 30px 38px 114px; width: 60%; background: linear-gradient(90deg, rgb(8 30 25 / .84), rgb(8 30 25 / .5) 58%, transparent); } #lpWhen { font-size: 17px; opacity: .92; } #lpName { margin: 0; font-size: clamp(28px, 2.6vw, 46px); line-height: 1.1; } #lpFacts { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-top: 10px; } #lpFacts b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; } #lpFacts span { font-size: 15px; } #lpCredit { position: absolute; right: 14px; top: 10px; font-size: 10px; opacity: .85; text-shadow: 0 0 3px #000; }
+  @media (max-width: 899px) { #lastPic { min-height: 450px; margin-bottom: -60px; } #lastPic > div { width: 100%; justify-content: flex-end; padding: 20px 18px 78px; background: linear-gradient(transparent 20%, rgb(8 30 25 / .82) 72%); } #lpFacts { gap: 6px 20px; } #lpFacts b { font-size: 22px; } #lpFacts span { font-size: 13px; } #lastPic:not([hidden]) + #spanBox { margin-inline: 10px; } }
   dialog::backdrop { background: rgb(38 48 31 / .5); }
   #toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; width: max-content; max-width: 90vw; z-index: 3; }
   @media (max-width: 899px) {
@@ -203,7 +212,7 @@
     .ride { height: 62vh; margin-bottom: 8px; }
     .hud { padding: 6px 10px; }
     #hudMsg { font-size: 15px; }
-    #hudLink { left: 8px; bottom: 106px; padding: 5px 10px; font-size: 13px; } #hudNext { font-size: 13px; } #rideMap, .ride:has(#rideBar:not([hidden])) #rideMap { right: 8px; bottom: 90px; width: 112px; } .rideBtns { bottom: 32px; } .credit { font-size: 8px; right: 8px; } .rideBtns button { min-width: 60px; padding: 7px 4px 5px; font-size: 11px; } .rideBtns .main { min-width: 64px; margin: 0 3px; } .tour .rideBtns { padding: 5px 4px; gap: 0; } .tour .rideBtns button { min-width: 50px; padding: 7px 3px 5px; } .tour .rideBtns .main { min-width: 54px; }
+    #hudLink { left: 8px; bottom: 106px; padding: 5px 10px; font-size: 13px; } #hudNext { font-size: 13px; } #rideMap { left: 8px; bottom: 142px; width: 158px; border-radius: 13px; } #rideRiver { right: 4px; top: 34%; width: 150px; height: 46%; } .rideBtns { bottom: 32px; } .credit { font-size: 8px; right: 8px; } .rideBtns button { min-width: 60px; padding: 7px 4px 5px; font-size: 11px; } .rideBtns .main { min-width: 64px; margin: 0 3px; } .tour .rideBtns { padding: 5px 4px; gap: 0; } .tour .rideBtns button { min-width: 50px; padding: 7px 3px 5px; } .tour .rideBtns .main { min-width: 54px; }
     .lane { height: 28px; margin-top: 4px; } .boat { top: 2px; }
     .sum { grid-template-columns: 1fr 1fr; }
     .sum b { font-size: 22px; }
@@ -215,10 +224,66 @@
     td::before { content: attr(data-l) ' '; color: var(--soft); font-size: 14px; }
     td button { padding: 8px 12px 8px 0; }
   }
+
+  /* ---------- Neuer Look der Seiten. Die Trainingsfahrt (#live) behält ihr Aussehen. ---------- */
+  :root { --lime: #bfe64a; --deep: #0a2528; --deep2: #12383a; }
+  #live { --green2: #4f7a26; } #live .btn { border-radius: 11px; } #live .grid > .card.card { border-color: var(--line); border-radius: 16px; box-shadow: none; } #live.rest .big > .card.card { border-color: var(--rest); } #live .bar i { background: var(--data); }
+  :not(#live *).btn.main { background: var(--lime); border-color: var(--lime); color: #10291f; font-weight: 700; } .btn { border-radius: 13px; }
+  .modes button { border-radius: 12px; background: #fff; font-weight: 500; } .modes button[aria-pressed=true] { background: var(--deep2); border-color: var(--deep2); color: #fff; }
+  #tabs { background: #ece8df; border-radius: 14px; padding: 5px; width: max-content; max-width: 100%; } #tabs button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 4px rgb(10 37 40 / .14); }
+  main > section > .card, main > section .grid > .card, .panel, #setup .card { border-color: #e7e2d7; border-radius: 20px; box-shadow: 0 2px 10px rgb(10 37 40 / .045); }
+  #sub { margin: 3px 0 0; color: var(--soft); font-size: 17px; } #foot { color: var(--soft); font-size: 11.5px; margin: 22px 0 0; } body:has(#live:not([hidden])) #foot, body:has(#live:not([hidden])) #sub { display: none; }
+  @media (min-width: 900px) {
+    body { grid-template-columns: 248px minmax(0, 1fr); }
+    nav { background: linear-gradient(var(--deep) 50%, rgb(10 37 40 / .25) 68%, rgb(10 37 40 / 0) 80%, rgb(10 37 40 / .72)), var(--deep) url(bilder/nav.jpg) center bottom / auto 52% no-repeat; padding: 28px 16px; gap: 7px; }
+    nav button { border-radius: 14px; padding: 13px 16px; } nav button[aria-current=page] { background: var(--lime); color: #10291f; font-weight: 700; } nav button[aria-current=page]:hover { background: #cbee60; }
+    .navFoot { margin-top: auto; padding: 0 12px; font-size: 14px; line-height: 1.35; text-shadow: 0 1px 6px rgb(0 0 0 / .7); } .navFoot b { display: block; font-size: 20px; }
+    .logo { letter-spacing: .01em; }
+  }
+  .hills { display: none; } @media (max-width: 899px) { nav { background: var(--deep); } nav button[aria-current=page] { background: var(--lime); color: #10291f; } .navFoot { display: none; } #sub { font-size: 14px; } }
+  /* Übersicht */
+  .hero { min-height: min(47vh, 520px); border-radius: 24px; align-items: center; background-position: center 62%; } .hero > .glass { background: rgb(9 34 37 / .74); backdrop-filter: blur(9px); border: 1px solid rgb(255 255 255 / .16); border-radius: 20px; width: min(430px, 100%); margin: 30px 36px; padding: 26px 28px; gap: 12px; } .glass small { font-size: 15px; opacity: .88; } .glass h2 { font-size: clamp(38px, 3vw, 54px); margin-top: -8px; } .hero .glass .bar { width: 100%; height: 11px; } .hero .bar i { background: var(--lime); } .glass .stop1 { display: flex; gap: 12px; align-items: center; } .glass .stop1 b { display: block; font-size: 20px; line-height: 1.2; } .glass .btn { width: 100%; margin-top: 6px; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; } .mini span, .mini small { display: block; color: var(--soft); font-size: 14px; line-height: 1.35; } .mini b { font-size: clamp(22px, 1.5vw, 28px); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; } .mini small.up { color: #3f7a1c; font-weight: 600; }
+  .head2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; } .head2 h2 { margin: 0; font-size: 20px; }
+  .goalRow { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; } .goalRow .head2 { margin: 0; }
+  .homeLow { grid-template-columns: 1fr 1fr; } .nextUp .btn { margin-top: auto; } .nextUp .links { margin: 0; }
+  .bar i { background: #8dbb35; }
+  .route { position: relative; } .stop { display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: center; padding: 9px 0; position: relative; } .stop::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: #dcd8cc; } .stop:first-child::before { top: 50%; } .stop:last-child::before { bottom: 50%; } .stop.done::before { background: #8dbb35; } .stop i { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #c9c4b6; position: relative; } .stop.done i { background: #8dbb35; border-color: #8dbb35; } .stop.next i { border-color: var(--deep2); background: var(--lime); box-shadow: 0 0 0 4px rgb(191 230 74 / .38); } .stop.next { font-weight: 700; } .stop > span:last-child { color: var(--soft); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; } .stop small { display: block; color: var(--soft); font-weight: 400; }
+  /* Training */
+  #modes.kinds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; } .kinds button { position: relative; padding: 0; border: 0; border-radius: 18px; overflow: hidden; aspect-ratio: .98; background: var(--deep) center / cover; color: #fff; display: flex; align-items: flex-end; font-weight: 700; font-size: clamp(16px, 1.05vw, 20px); text-align: left; box-shadow: 0 2px 10px rgb(10 37 40 / .12); } .kinds button::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 32%, rgb(6 27 29 / .86)); } .kinds button > * { position: relative; } .kinds button span { padding: 12px 14px; line-height: 1.2; } .kinds button span small { display: block; font-weight: 400; font-size: 13.5px; opacity: .92; }
+  .kinds button .ico { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: rgb(9 34 37 / .72); } .kinds button:hover::after, .kinds button[aria-pressed=true]::after { content: ''; position: absolute; inset: 0; border-radius: 18px; border: 2px solid rgb(255 255 255 / .75); } .modes.kinds button { font-weight: 700; } .kinds button[aria-pressed=true]::after { border: 5px solid var(--lime); } .kinds button[aria-pressed=true] .ico { background: var(--lime); color: #10291f; }
+  .setTwo { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); align-items: stretch; } #setup .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0; } #setup .fields select { width: 100%; } #setup .fields .wide { grid-column: 1 / -1; } #setup .fields label { font-size: 15px; } #setup input, #setup select, #plan select, #prefs select, #prefs input, #tour select { border-radius: 12px; }
+  .step { display: grid; grid-template-columns: 50px minmax(0, 1fr) 50px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; } .step button { border: 0; background: var(--tint); font-size: 25px; line-height: 1; color: var(--deep2); font-weight: 600; min-height: 50px; } .step button:hover { background: #dfe8ca; } #setup .step input, #setup .step select { border: 0; border-radius: 0; text-align: center; text-align-last: center; font-size: 21px; font-weight: 700; width: 100%; padding: 8px 4px; appearance: none; -moz-appearance: textfield; } .step input::-webkit-inner-spin-button { display: none; }
+  .phaseCard { display: flex; flex-direction: column; } #phases { margin: 4px 0 6px; } #phases svg { display: block; width: 100%; } #phases text { font-size: 13px; fill: var(--soft); } .legend { display: flex; gap: 20px; color: var(--soft); font-size: 14px; } .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 7px; vertical-align: -1px; } .phaseCard .btn { font-size: 20px; padding: 16px; margin-top: auto; } .legend { margin-bottom: 18px; } #modeNote { margin: 10px 0 14px; }
+  /* Trainingsplan */
+  .planTop { position: relative; border-radius: 24px; overflow: hidden; color: #fff; background: linear-gradient(90deg, rgb(9 34 37 / .92), rgb(9 34 37 / .66) 60%, rgb(9 34 37 / .35)), url(bilder/plan.jpg) center / cover; padding: 26px 30px; margin-bottom: 16px; } .planTop h2 { font-size: 28px; margin: 0 0 4px; } .planTop .bar { background: rgb(255 255 255 / .28); max-width: 560px; } .planTop .bar i { background: var(--lime); } .planTop p { margin: 8px 0 0; opacity: .92; max-width: 90ch; }
+  #planWeeks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; } #planWeeks button { border: 1px solid #e7e2d7; border-radius: 15px; background: #fff; padding: 10px 6px; font-weight: 700; } #planWeeks small { display: block; font-weight: 400; color: var(--soft); font-size: 13.5px; } #planWeeks .full { background: var(--tint); } #planWeeks [aria-pressed=true] { background: var(--deep2); color: #fff; border-color: var(--deep2); } #planWeeks [aria-pressed=true] small { color: #d6e2df; }
+  .planTwo { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); align-items: start; } #weeks { display: block; margin: 0; } .week { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 14px; } .week .unit { display: flex; flex-direction: column; align-items: stretch; gap: 10px; border: 1px solid #e7e2d7; border-radius: 18px; background: #fff; padding: 16px 18px; font-weight: 400; color: var(--ink); min-height: 172px; } .week .unit .u1 { display: flex; gap: 12px; align-items: center; color: var(--soft); } .week .unit .tile { width: 44px; height: 44px; } .week .unit .tile .ico { width: 25px; height: 25px; } .week .unit b { line-height: 1.35; } .week .unit .u2 { margin-top: auto; display: flex; gap: 16px; } .week .unit.done { background: #f3f6ea; } .week .unit.done .tile { background: #8dbb35; color: #fff; } .week .unit.next { border: 2px solid #8dbb35; } .week .unit.done .link { color: var(--green2); font-weight: 600; } .unit .tag { background: var(--lime); color: #10291f; border-radius: 99px; padding: 2px 11px; font-size: 13px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+  .pic { border-radius: 14px; min-height: 170px; background: var(--deep) center / cover; margin-bottom: 14px; } .stack { display: grid; gap: 10px; } .stack .btn { width: 100%; } #unitNow b { font-size: 21px; line-height: 1.3; display: block; } #unitNow p { margin: 2px 0 14px; color: var(--soft); }
+  /* Rennen */
+  .raceTop { grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr); align-items: stretch; } .raceHero { border-radius: 24px; overflow: hidden; background: var(--deep) url(bilder/rennen.jpg) center top / 112% auto no-repeat; min-height: 640px; display: flex; align-items: flex-end; } .raceHero > div { width: 100%; padding: 90px 28px 24px; color: #fff; background: linear-gradient(transparent, var(--deep) 84px); } .raceHero h2 { font-size: 30px; margin: 0 0 12px; } .raceHero .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 26px; } .raceHero .picks > div > span { font-size: 15px; display: block; margin-bottom: 6px; } .raceHero .modes button { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .3); color: #fff; } .raceHero .modes button[aria-pressed=true] { background: var(--lime); border-color: var(--lime); color: #10291f; } .raceHero p { margin: 4px 0 14px; } .raceHero .btn { font-size: 20px; padding: 15px 34px; } .raceHero .note { color: #d6e2df; margin: 12px 0 0; }
+  #regatta .steps { display: flex; flex-direction: column-reverse; gap: 0; margin: 10px 0 14px; } #regatta .steps span { border: 0; border-radius: 12px; padding: 9px 12px 9px 44px; position: relative; font-size: 16px; background: none; } #regatta .steps span::before { content: ''; position: absolute; left: 14px; top: 50%; margin-top: -8px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #c9c4b6; background: #fff; z-index: 1; } #regatta .steps span::after { content: ''; position: absolute; left: 20.500px; top: -50%; height: 100%; width: 3px; background: #dcd8cc; } #regatta .steps span:last-child::after { display: none; } #regatta .steps .past::before { background: #8dbb35; border-color: #8dbb35; } #regatta .steps .on { background: var(--deep2); color: #fff; } #regatta .steps .on::before { background: var(--lime); border-color: #fff; } #lgName { font-size: 26px; }
+  .bigNo { font-size: clamp(44px, 3.4vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; display: block; }
+  /* Reise */
+  .journey { grid-template-columns: minmax(0, 5fr) minmax(330px, 2fr); } #jPic { position: relative; border-radius: 24px; overflow: hidden; min-height: 280px; background: var(--deep) center / cover; color: #fff; display: flex; align-items: flex-end; margin-bottom: 16px; } #jPic > div { width: 100%; padding: 70px 22px 18px; background: linear-gradient(transparent, rgb(9 34 37 / .88) 60%); } #jPic b { display: block; font-size: 28px; line-height: 1.15; } #jPic .bar { background: rgb(255 255 255 / .3); } #jPic .bar i { background: var(--lime); } #stations { max-height: 520px; overflow: auto; padding: 4px 8px 4px 5px; } .journey > div > .card:last-child { margin-bottom: 0; } .journey #map { padding: 10px; margin-bottom: 16px; } #tour { align-items: flex-end; } #tour label { flex: 1 1 260px; } #tour select { width: 100%; }
+  /* Verlauf */
+  #spanFacts { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; } #spanFacts div { background: var(--bg); border-radius: 15px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; } #spanFacts .ico { grid-row: 1 / 3; width: 38px; height: 38px; padding: 7px; border-radius: 11px; background: var(--tint); color: var(--green2); } #spanFacts dd { line-height: 1.2; white-space: nowrap; } .spanRow { align-items: center; } #trends .modes, .head2 .modes { margin: 0; } .head2 .modes button { padding: 7px 14px; }
+  /* Einstellungen */
+  .prefs { display: grid; grid-template-columns: 330px minmax(0, 860px); gap: 20px; align-items: start; } #prefNav { background: #fff; border: 1px solid #e7e2d7; border-radius: 20px; padding: 10px; display: grid; gap: 4px; } #prefNav button { display: flex; gap: 14px; align-items: center; text-align: left; border: 0; background: none; border-radius: 14px; padding: 12px; font-weight: 600; } #prefNav button:hover { background: var(--bg); } #prefNav button[aria-pressed=true] { background: var(--tint); } #prefNav button[aria-pressed=true] .tile { background: var(--lime); color: #10291f; } #prefNav .tile { width: 46px; height: 46px; } #prefNav .tile .ico { width: 26px; height: 26px; } #prefNav small { display: block; font-weight: 400; color: var(--soft); font-size: 14px; line-height: 1.3; }
+  .set { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); } h2 + .set { border-top: 0; } .set > div:first-child { min-width: 0; } .set b { font-weight: 600; } .set small { display: block; color: var(--soft); font-size: 14px; } .set select, .set input { width: 230px; flex: none; } .topic .card h2 { font-size: 21px; }
+  .switch { flex: none; width: 62px; height: 36px; border-radius: 18px; border: 0; background: #9aa49c; position: relative; transition: background .2s; } .switch::after { content: ''; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: left .2s; } .switch[aria-checked=true] { background: #5d8f1f; } .switch[aria-checked=true]::after { left: 30px; }
+  @media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+  @media (max-width: 1350px) and (min-width: 900px) { .three { grid-template-columns: 1fr 1fr; } #modes.kinds { grid-template-columns: repeat(4, 1fr); } .kinds button { aspect-ratio: 1.4; } .prefs { grid-template-columns: 270px 1fr; } .raceTop, .planTwo, .journey { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 899px) {
+    .three, .homeLow, .setTwo, .planTwo, .raceTop, .journey, .prefs { grid-template-columns: minmax(0, 1fr); } .hero { min-height: 580px; align-items: flex-end; background: var(--deep) 52% top / auto 330px no-repeat; } nav button { font-size: 10.5px; } .hero > .glass { width: auto; flex: 1; margin: 12px; padding: 16px 18px; background: rgb(9 34 37 / .8); gap: 9px; }
+    #modes.kinds { grid-template-columns: 1fr 1fr; gap: 9px; } .kinds button { aspect-ratio: 1.6; } .kinds button:last-child { grid-column: 1 / -1; aspect-ratio: 3.2; } #setup .fields { gap: 12px; } .step { grid-template-columns: 42px minmax(0, 1fr) 42px; } #setup .step input, #setup .step select { font-size: 17px; padding: 8px 0; }
+    #planWeeks { grid-template-columns: repeat(4, 1fr); gap: 7px; } #planWeeks button { padding: 7px 4px; } .planTop { padding: 18px; } .planTop h2 { font-size: 22px; } .week .unit { min-height: 0; } .raceHero { min-height: 0; } .raceHero { background-size: auto 250px; } .raceHero > div { padding: 250px 16px 18px; background: linear-gradient(transparent 160px, var(--deep) 246px); } .raceHero .picks { grid-template-columns: 1fr; } .raceHero .btn { width: 100%; }
+    #spanFacts { grid-template-columns: 1fr 1fr; gap: 8px; } #spanFacts div { padding: 9px 10px; } #spanFacts dd { font-size: 18px; } #spanFacts dt { font-size: 13px; } #spanFacts .ico { width: 30px; height: 30px; padding: 5px; } #prefNav { grid-template-columns: 1fr 1fr; padding: 6px; } #prefNav small { display: none; } #prefNav button { padding: 7px; gap: 9px; font-size: 15px; line-height: 1.2; } #prefNav .tile { width: 36px; height: 36px; } .set { gap: 12px; } .set select, .set input { width: 46%; } #tabs { width: 100%; } #tabs button { flex: 1; } #stations { max-height: 380px; }
+  }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM8 5v14M16 5v14M3 9.500h5M3 14.500h5M16 9.500h5M16 14.500h5"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-stumm" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9.500l5 5M20.500 9.500l-5 5"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v4M8 20h8"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-dumb" viewBox="0 0 24 24"><path d="M3 9v6M6.5 6v12M17.500 6v12M21 9v6M6.500 12h11"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/></symbol><symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol><symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4M10 3h4M18.500 6l1 1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.300-7-11.500a7 7 0 0 1 14 0C19 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></symbol><symbol id="i-beat" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-12 3 9 1.500-2H22"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="2"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></symbol><symbol id="i-row" viewBox="0 0 24 24"><circle cx="13.500" cy="5" r="1.900" fill="currentColor"/><path d="M12 9 8.500 15H14l4.500-3.500M11.500 9.800l5.500 1M2.500 18.500h19M18.500 11.500V16"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1.500 1.500 2 1.500 2C10.500 8 10.500 5.500 12 3z"/></symbol><symbol id="i-steps" viewBox="0 0 24 24"><path d="M3 19h4v-5h4V9h4v5h3v5h3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10M8 10.500l4 4 4-4M4 16v4h16v-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM8 5v14M16 5v14M3 9.500h5M3 14.500h5M16 9.500h5M16 14.500h5"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-ton" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-stumm" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9.500l5 5M20.500 9.500l-5 5"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v4M8 20h8"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol><symbol id="i-dumb" viewBox="0 0 24 24"><path d="M3 9v6M6.5 6v12M17.500 6v12M21 9v6M6.500 12h11"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/></symbol><symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol><symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4M10 3h4M18.500 6l1 1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.300-7-11.500a7 7 0 0 1 14 0C19 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></symbol><symbol id="i-beat" viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 3-12 3 9 1.500-2H22"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="2"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></symbol><symbol id="i-row" viewBox="0 0 24 24"><circle cx="13.500" cy="5" r="1.900" fill="currentColor"/><path d="M12 9 8.500 15H14l4.500-3.500M11.500 9.800l5.500 1M2.500 18.500h19M18.500 11.500V16"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol></svg>
 <nav aria-label="Bereiche">
   <div class="logo"><svg viewBox="0 0 92 30" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 19C22 19 28 5 44 5s22 12 44 12" stroke="#b9d47f"/><path d="M14 26c14 0 20-9 32-9s16 7 32 7" stroke="#7fa9b5"/></svg>Ruderreise<small>Vom Neckar zur Nordsee</small></div>
   <button data-view="home" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Übersicht</button>
@@ -227,32 +292,32 @@
   <button data-view="journey"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>Reise</button>
   <button data-view="history"><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg>Verlauf</button>
   <button data-view="prefs"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen</button>
-  <svg class="hills" viewBox="0 0 230 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90c40-30 70-40 110-18s80 20 120 36v102H0z" fill="#1c463d"/><path d="M0 140c50-26 90 4 130 2s70-20 100-14v82H0z" fill="#153c33"/><path d="M0 178c40-10 60 8 110 2s80-8 120 0v30H0z" fill="#0c2923"/></svg>
+  <div class="navFoot"><b>Neckar</b>Von Plochingen nach Marbach</div>
 </nav>
 <main>
-  <header id="top"><h1 id="title"></h1>
+  <header id="top"><div><h1 id="title"></h1><p id="sub"></p></div>
     <div id="conn">
       <div id="hrBox"><span id="hrText" role="status"></span><button class="btn" id="hrConnect"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Puls verbinden</button></div>
-      <div id="connBox"><span id="connText" role="status"></span><button class="btn" id="connect"><svg class="ico" aria-hidden="true"><use href="#i-bt"/></svg>Rudergerät verbinden</button></div>
+      <div id="connBox"><span id="connText" role="status"></span><button class="btn" id="connect"><svg class="ico" aria-hidden="true"><use href="#i-bt"/></svg>Rudergerät verbinden</button><button class="btn" id="unlink" title="Beendet die Bluetooth-Verbindung, damit das Rudergerät ausgehen kann" hidden>Trennen</button></div>
     </div>
   </header>
   <div id="tabs" hidden></div>
 
   <section id="home">
-    <div class="grid homeTop">
-      <div class="hero" id="hero"><div><h2>Deine Reise<br>zur Nordsee</h2><p id="heroText"></p><div class="bar"><i id="heroBar"></i></div><button class="btn main" id="heroGo"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Weiter rudern</button></div></div>
-      <div class="card nextUp"><h2>Dein nächstes Training</h2>
+    <div class="grid"><div class="hero" id="hero"><div class="glass"><small>Streckenfortschritt</small><h2 id="heroKm"></h2><div class="bar"><i id="heroBar"></i></div>
+      <div class="stop1"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><div><small id="heroLbl">Nächster Halt</small><b id="heroNext"></b><small id="heroText"></small></div></div>
+      <button class="btn main" id="heroGo"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Weiter rudern</button></div></div></div>
+    <div class="grid three">
+      <div class="card"><div class="head2"><h2>Diese Woche</h2><button class="link" data-view="history">Zum Verlauf</button></div>
+        <div class="mini"><div><span>Zeit</span><b id="wTime"></b><small id="wTimeD"></small></div><div><span>Strecke</span><b id="wDist"></b><small id="wDistD"></small></div><div><span>Schläge</span><b id="wStrokes"></b><small id="wStrokesD"></small></div><div><span>Kalorien</span><b id="wKcal"></b><small id="wKcalD"></small></div></div>
+        <div class="goalRow"><div class="head2"><span>Wochenziel</span><b id="wCount"></b></div><div class="bar"><i id="wBar"></i></div></div></div>
+      <div class="card nextUp"><div class="head2" style="margin:0"><h2>Dein nächstes Training</h2><button class="link" data-view="plan">Zum Plan</button></div>
         <div class="what"><div class="tile blue"><svg class="ico" aria-hidden="true"><use href="#i-row"/></svg></div><div><b id="nextName"></b><span id="nextText"></span></div></div>
-        <button class="btn main" id="nextGo"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Training starten</button>
         <p class="note" id="nextNote"></p>
-        <div class="row links"><button class="link" data-view="plan">Trainingsplan ansehen</button><button class="link" data-view="train">Anderes Training wählen</button></div>
+        <button class="btn main" id="nextGo"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Training starten</button>
+        <div class="row links"><button class="link" data-view="train">Anderes Training wählen</button></div>
       </div>
-    </div>
-    <div class="grid four">
-      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg></div><div><span>Diese Woche</span><b id="wTime"></b></div></div>
-      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div><div><span>Strecke</span><b id="wDist"></b></div></div>
-      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-beat"/></svg></div><div><span>Schläge</span><b id="wStrokes"></b></div></div>
-      <div class="card"><div class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></div><div><span>Wochenziel</span><b id="wCount"></b></div></div>
+      <div class="card"><div class="head2"><h2>Deine Route</h2><button class="link" data-view="journey">Zur Karte</button></div><div class="route" id="homeRoute"></div></div>
     </div>
     <div class="grid homeLow">
       <div class="card"><h2>Minuten in dieser Woche</h2><div class="chart" id="cDays"></div></div>
@@ -266,42 +331,45 @@
         <span><b id="planTitle"></b><br><span id="planText"></span></span>
         <button class="btn" id="planLoad">Übernehmen</button>
       </div>
-      <div class="card">
-        <h2>Neues Training</h2>
-        <div class="modes" id="modes">
-          <button data-mode="free">Frei rudern</button>
-          <button data-mode="time">Zeitziel</button>
-          <button data-mode="dist">Streckenziel</button>
-          <button data-mode="interval">Intervalle</button>
-          <button data-mode="pyramid">Pyramide</button>
-          <button data-mode="hr">Pulstraining</button>
-          <button data-mode="test">Leistungstest</button>
-        </div>
+      <div class="modes kinds" id="modes">
+        <button data-mode="free" style="background-image:url(bilder/art-free.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-row"/></svg><span>Frei rudern<small>ohne Vorgabe</small></span></button>
+        <button data-mode="time" style="background-image:url(bilder/art-time.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg><span>Zeitziel<small>feste Minuten</small></span></button>
+        <button data-mode="dist" style="background-image:url(bilder/art-dist.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Streckenziel<small>feste Meter</small></span></button>
+        <button data-mode="interval" style="background-image:url(bilder/art-interval.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-beat"/></svg><span>Intervalle<small>schnell und langsam</small></span></button>
+        <button data-mode="pyramid" style="background-image:url(bilder/art-pyramid.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-steps"/></svg><span>Pyramide<small>rauf und runter</small></span></button>
+        <button data-mode="hr" style="background-image:url(bilder/art-hr.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>Pulstraining<small>im richtigen Bereich</small></span></button>
+        <button data-mode="test" style="background-image:url(bilder/art-test.jpg)"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg><span>Leistungstest<small>wirst du fitter?</small></span></button>
+      </div>
+      <div class="grid two setTwo">
+      <div class="card"><h2>Ziel und Einstellungen</h2>
         <div class="fields" id="fields">
-          <label data-for="time hr">Minuten<input type="number" id="goalMin" min="1" max="300"></label>
-          <label data-for="dist">Meter<input type="number" id="goalM" min="100" max="100000" step="100"></label>
-          <label data-for="interval">Runden<input type="number" id="rounds" min="1" max="50"></label>
-          <label data-for="interval">Rudern (Sekunden)<input type="number" id="work" min="5" max="3600" step="5"></label>
-          <label data-for="interval">Pause (Sekunden)<input type="number" id="rest" min="5" max="3600" step="5"></label>
+          <label data-for="time hr" for="goalMin">Minuten<span class="step"><button type="button" data-step="-1" aria-label="weniger">−</button><input type="number" id="goalMin" min="1" max="300"><button type="button" data-step="1" aria-label="mehr">+</button></span></label>
+          <label data-for="dist" for="goalM">Meter<span class="step"><button type="button" data-step="-1" aria-label="weniger">−</button><input type="number" id="goalM" min="100" max="100000" step="100"><button type="button" data-step="1" aria-label="mehr">+</button></span></label>
+          <label data-for="interval" for="rounds">Runden<span class="step"><button type="button" data-step="-1" aria-label="weniger">−</button><input type="number" id="rounds" min="1" max="50"><button type="button" data-step="1" aria-label="mehr">+</button></span></label>
+          <label data-for="interval" for="work">Rudern (Sekunden)<span class="step"><button type="button" data-step="-1" aria-label="weniger">−</button><input type="number" id="work" min="5" max="3600" step="5"><button type="button" data-step="1" aria-label="mehr">+</button></span></label>
+          <label data-for="interval" for="rest">Pause (Sekunden)<span class="step"><button type="button" data-step="-1" aria-label="weniger">−</button><input type="number" id="rest" min="5" max="3600" step="5"><button type="button" data-step="1" aria-label="mehr">+</button></span></label>
           <label>Widerstand am Gerät<select id="level"></select></label>
           <label data-for="hr">Pulsbereich<select id="hrZone"><option value="0">locker</option><option value="1">Ausdauer</option><option value="2">hart</option></select></label>
           <label data-for="pyramid">Länge<select id="pyr"></select></label>
           <label data-for="test">Takt beim Test<select id="testRate"><option value="20">20 pro Minute</option><option value="22">22 pro Minute</option><option value="24">24 pro Minute</option><option value="26">26 pro Minute</option></select></label>
-          <label data-for="free time dist interval pyramid">Taktgeber<select id="target"></select></label>
+          <label data-for="free time dist interval pyramid" for="target">Taktgeber<span class="step"><button type="button" data-step="-1" aria-label="langsamer">−</button><select id="target"></select><button type="button" data-step="1" aria-label="schneller">+</button></span></label>
           <label class="wide">Fluss für die 3D-Fahrt<select id="river"><option value="neckar">Neckar</option><option value="wild">Wildbachtal</option></select></label>
           <label class="wide" data-for="free time dist">Gegner<select id="ghost"></select></label>
         </div>
-        <p id="modeNote" hidden></p>
-        <div class="row"><button class="btn main" id="start"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Training starten</button></div>
-        <p class="note">Strecke, Tempo und Watt berechnet dein Rudergerät nur aus den Schlägen. Kraft und Widerstand fließen nicht ein.</p>
       </div>
+      <div class="card phaseCard"><div class="head2"><h2>So läuft dein Training</h2><span id="phaseSum"></span></div><div id="phases"></div><div class="legend" id="phaseKey"></div>
+        <p id="modeNote" hidden></p>
+        <button class="btn main" id="start"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Training starten</button></div>
+      </div>
+      <p class="note">Strecke, Tempo und Watt berechnet dein Rudergerät nur aus den Schlägen. Kraft und Widerstand fließen nicht ein.</p>
     </div>
 
     <div id="live" hidden>
       <div id="liveLink" class="link2"></div><div id="phase" role="status"></div>
       <div class="ride" id="rideBox" hidden>
         <canvas id="rideCanvas" role="img" aria-label="Animierte Flussfahrt"></canvas>
-        <canvas id="rideMap" width="416" height="304" aria-hidden="true"></canvas>
+        <canvas id="rideRiver" aria-hidden="true"></canvas>
+        <canvas id="rideMap" aria-hidden="true" hidden></canvas>
         <div id="hudAll">
           <div id="hudTop"><div><span id="hudLabel"></span><b id="hudClock"></b></div><div class="train"><span>Schläge pro Minute</span><b id="hudRate"></b></div><div class="run"><span id="hudDistLabel"></span><b id="hudDist"></b></div><div class="run train" id="hudHrBox"><span id="hudHrLabel"></span><b id="hudHr"></b><i class="pbar"><i><i></i><i></i></i><em></em></i></div></div>
           <div id="hudMid"><div class="hud" id="hudStats"></div><div id="hudInfo"><div class="hud" id="hudMsg"></div><div class="hud" id="hudNext"></div></div><div class="hud" id="hudBoard" hidden></div></div>
@@ -315,7 +383,7 @@
         <div class="card stat"><span id="clockLabel">Zeit</span><b id="vClock">0:00</b></div>
         <div class="card stat"><span>Schläge pro Minute</span><b id="vRate">–</b></div>
         <div class="card stat" id="distTile"><span id="distLabel">Strecke (m)</span><b id="vDist">0</b></div>
-        <div class="card stat" id="hrTile"><span>Puls</span><b id="vHr">–</b><small id="hrZone"></small><i class="pbar"><i><i></i><i></i></i><em></em></i></div>
+        <div class="card stat" id="hrTile"><span>Puls</span><b id="vHr">–</b><small id="vZone"></small><i class="pbar"><i><i></i><i></i></i><em></em></i></div>
       </div>
       <div class="card extra" id="coach">
         <div class="row"><span id="coachTarget"></span><b id="coachMsg"></b></div>
@@ -341,44 +409,49 @@
   </section>
 
   <section id="plan" hidden>
-    <h2 id="planHead"></h2>
-    <div class="card"><div id="planState"></div><div class="bar"><i id="planBar"></i></div><p id="planFit" style="margin:12px 0"></p>
-      <div class="row"><button class="btn main" id="planGo">Nächste Einheit übernehmen</button><button class="btn" id="planSkip">Einheit überspringen</button><button class="btn" id="planReset">Plan neu beginnen</button></div>
-      <div class="row" style="margin-top:14px"><label>Trainings pro Woche<select id="planDays"><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Schwierigkeit<select id="planHard"><option value="0">Sehr leicht</option><option value="1">Leicht</option><option value="2">Normal</option><option value="3">Schwer</option><option value="4">Sehr schwer</option></select></label><label>An meinen Verlauf anpassen<select id="autoPlan"><option value="on">ja</option><option value="off">nein</option></select></label><button class="btn" id="planOwn" hidden>Eigene Änderungen zurücksetzen</button></div>
-      <p class="note">Die Schwierigkeit ändert Dauer, Runden, Pausen und Takt. Die lockeren Einheiten bleiben immer ruhig. Erledigte Einheiten bleiben abgehakt, selbst geänderte bleiben, wie du sie eingestellt hast.</p>
-      <p class="note">Eine Einheit wird abgehakt, wenn dein Training zu ihr passt, egal wie du es gestartet hast. Mit „Abhaken“ geht es auch von Hand. Ab 4 Trainings pro Woche kommen lockere Einheiten dazu, damit du dich zwischen den harten erholst. Bleib dort wirklich locker und lass mindestens einen Tag pro Woche ganz frei. Bei Beschwerden oder Vorerkrankungen vorher ärztlich abklären.</p>
+    <div class="planTop"><h2 id="planHead"></h2><div id="planState"></div><div class="bar"><i id="planBar"></i></div><p id="planFit"></p></div>
+    <div id="planWeeks" role="group" aria-label="Woche wählen"></div>
+    <div class="grid planTwo">
+      <div><div class="weeks" id="weeks"></div>
+        <div class="card" style="margin:16px 0 0"><h2>Plan einstellen</h2>
+          <div class="set"><div><b>Trainings pro Woche</b><small>Ab 4 kommen lockere Einheiten dazu.</small></div><select id="planDays"><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="set"><div><b>Schwierigkeit</b><small>Ändert Dauer, Runden, Pausen und Takt.</small></div><select id="planHard"><option value="0">Sehr leicht</option><option value="1">Leicht</option><option value="2">Normal</option><option value="3">Schwer</option><option value="4">Sehr schwer</option></select></div>
+          <div class="set"><div><b>An meinen Verlauf anpassen</b><small>Der Plan richtet sich nach deinen letzten Trainings.</small></div><button type="button" class="switch" role="switch" data-s="autoPlan" aria-label="An meinen Verlauf anpassen"></button><select id="autoPlan" hidden><option value="on">an</option><option value="off">aus</option></select></div>
+          <div class="row" style="margin-top:8px"><button class="btn" id="planReset">Plan neu beginnen</button><button class="btn" id="planOwn" hidden>Eigene Änderungen zurücksetzen</button></div>
+          <p class="note">Die Schwierigkeit ändert Dauer, Runden, Pausen und Takt. Die lockeren Einheiten bleiben immer ruhig. Erledigte Einheiten bleiben abgehakt, selbst geänderte bleiben, wie du sie eingestellt hast.</p>
+          <p class="note">Eine Einheit wird abgehakt, wenn dein Training zu ihr passt, egal wie du es gestartet hast. Mit „Abhaken“ geht es auch von Hand. Ab 4 Trainings pro Woche kommen lockere Einheiten dazu, damit du dich zwischen den harten erholst. Bleib dort wirklich locker und lass mindestens einen Tag pro Woche ganz frei. Bei Beschwerden oder Vorerkrankungen vorher ärztlich abklären.</p></div></div>
+      <div class="card" id="unitNow"><h2>Nächste Einheit</h2><div class="pic" id="unitPic"></div><b id="unitName"></b><p id="unitSpot"></p>
+        <div class="stack"><button class="btn main" id="planGo">Nächste Einheit übernehmen</button><button class="btn" id="unitEdit">Einheit ändern</button><button class="btn" id="planSkip">Einheit überspringen</button></div></div>
     </div>
-    <div class="grid weeks" id="weeks"></div>
   </section>
 
   <section id="regatta" hidden>
-    <div class="grid two">
-      <div class="card"><h2>Einzelrennen</h2>
-        <div class="modes" id="rDist" role="group" aria-label="Strecke"></div><div class="modes" id="rFoe" role="group" aria-label="Gegner"></div>
-        <p id="rInfo"></p><button class="btn main" id="rStart"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Rennen starten</button>
-        <p class="note">Es zählt allein deine Schlagzahl, denn dein Gerät rechnet jeden Schlag mit 5 m. Rudere dich vorher ein paar Minuten locker ein. Im Rennen gibt es keine Pause, abbrechen geht immer.</p></div>
-      <div class="card"><h2>Rennserie</h2><div id="lgName"></div><div class="steps" id="lgSteps"></div><p id="lgNext"></p>
+    <div class="grid raceTop">
+      <div class="raceHero"><div><h2>Einzelrennen</h2><div class="picks"><div><span>Strecke</span><div class="modes" id="rDist" role="group" aria-label="Strecke"></div></div><div><span>Gegner</span><div class="modes" id="rFoe" role="group" aria-label="Gegner"></div></div></div>
+        <p id="rInfo"></p><button class="btn main" id="rStart"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Rennen starten</button><p class="note">Es zählt allein deine Schlagzahl, denn dein Gerät rechnet jeden Schlag mit 5 m. Rudere dich vorher ein paar Minuten locker ein. Im Rennen gibt es keine Pause, abbrechen geht immer.</p></div></div>
+      <div class="card"><h2>Rennserie</h2><div id="lgName"></div><p id="lgNext" style="margin:2px 0"></p><div class="steps" id="lgSteps"></div>
         <table class="plain"><tbody id="lgTable"></tbody></table>
-        <button class="btn main" id="leagueGo" style="margin-top:14px"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Rennen der Serie starten</button>
-        <p class="note">Hier zählen nur Rennen, die du mit diesem Knopf startest, Einzelrennen nicht. Eine Saison hat 3 Rennen: 500, 1.000 und 2.000 m. Punkte gibt es für Platz 1 bis 5: 10, 7, 5, 3, 1. Die ersten zwei steigen auf, der Letzte steigt ab. Ein abgebrochenes Rennen zählt nicht und kann wiederholt werden.</p></div>
+        <button class="btn main" id="leagueGo" style="margin-top:14px;width:100%"><svg class="ico play" aria-hidden="true"><use href="#i-play"/></svg>Rennen der Serie starten</button></div>
     </div>
-    <div class="grid two">
-      <div class="card"><h2>Deine Bestzeiten</h2><table class="plain"><tbody id="rBests"></tbody></table></div>
+    <div class="grid three">
+      <div class="card"><h2 id="rBestT">Deine Bestzeit</h2><b class="bigNo" id="rBest"></b><p id="rBestS" style="color:var(--soft)"></p><table class="plain"><tbody id="rAll"></tbody></table></div>
+      <div class="card"><h2 id="rTopT">Deine fünf besten Zeiten</h2><table class="plain"><tbody id="rBests"></tbody></table></div>
       <div class="card"><h2>Letzte Rennen</h2><table class="plain"><tbody id="rLast"></tbody></table></div>
     </div>
+    <p class="note">In der Rennserie zählen nur Rennen, die du mit „Rennen der Serie starten“ beginnst, Einzelrennen nicht. Eine Saison hat 3 Rennen: 500, 1.000 und 2.000 m. Punkte gibt es für Platz 1 bis 5: 10, 7, 5, 3, 1. Die ersten zwei steigen auf, der Letzte steigt ab. Ein abgebrochenes Rennen zählt nicht und kann wiederholt werden.</p>
   </section>
 
   <section id="journey" hidden>
-    <h2 id="jTitle"></h2>
-    <div class="card row" id="tour"><label>Probefahrt ohne Rudern ab<select id="tourFrom" style="min-width:min(270px,70vw)"><option value="0">Plochingen</option><option value="2500">Altbach</option><option value="8500">Esslingen</option><option value="10900">Weinberge bei Mettingen</option><option value="15300">Untertürkheim</option><option value="19000">Bad Cannstatt</option><option value="25200">Max-Eyth-See</option><option value="30500">Remseck</option><option value="34100">Waldbogen (km 34)</option><option value="44300">Marbach</option><option value="60000">Wildbachtal (erfunden, 5 km)</option><option value="62000">Wildbachtal: Burgschlucht</option><option value="63000">Wildbachtal: Inselsee</option><option value="64150">Wildbachtal: Mühlbach</option></select></label><button class="btn main" id="tourGo">Probefahrt starten</button><span class="note" style="margin:0">Dreifaches Tempo, zählt nicht als Training.</span></div>
-    <details class="card" id="lookBox"><summary>So siehst du im Boot aus</summary>
-      <div class="look"><canvas id="lookView" role="img" aria-label="Vorschau deiner Figur"></canvas><div class="fields" id="lookFields"></div></div>
-    </details>
     <div class="grid journey">
-      <div class="card" id="map"></div>
-      <div class="card"><h2>Stationen</h2><div id="stations"></div>
-        <p class="note">Alle deine Trainings zählen zusammen. Die 3D-Fahrt zeigt den echten Neckar von Plochingen bis Marbach, 46 km. Danach zählt deine Reise weiter, die 3D-Fahrt beginnt wieder in Plochingen. Luftbild, Gelände, Gebäude und Baumhöhen: Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0 (bearbeitet). Brücken, Wege und Bahnlinien: © OpenStreetMap-Mitwirkende. Figur: MakeHuman (CC0).</p></div>
+      <div><div class="card" id="map"></div>
+        <div class="card row" id="tour"><label>Probefahrt ohne Rudern ab<select id="tourFrom" style="min-width:min(270px,70vw)"><option value="0">Plochingen</option><option value="2500">Altbach</option><option value="8500">Esslingen</option><option value="10900">Weinberge bei Mettingen</option><option value="15300">Untertürkheim</option><option value="19000">Bad Cannstatt</option><option value="25200">Max-Eyth-See</option><option value="30500">Remseck</option><option value="34100">Waldbogen (km 34)</option><option value="44300">Marbach</option><option value="60000">Wildbachtal (erfunden, 5 km)</option><option value="62000">Wildbachtal: Burgschlucht</option><option value="63000">Wildbachtal: Inselsee</option><option value="64150">Wildbachtal: Mühlbach</option></select></label><button class="btn main" id="tourGo">Probefahrt starten</button><span class="note" style="margin:0">Dreifaches Tempo, zählt nicht als Training.</span></div>
+        <details class="card" id="lookBox"><summary>So siehst du im Boot aus</summary>
+      <div class="look"><canvas id="lookView" role="img" aria-label="Vorschau deiner Figur"></canvas><div class="fields" id="lookFields"></div></div>
+    </details></div>
+      <div><div id="jPic"><div><small>Nächster Halt</small><b id="jNext"></b><span id="jIn"></span><div class="bar"><i id="jBar"></i></div></div></div>
+        <div class="card"><h2 id="jTitle"></h2><div class="route" id="stations" tabindex="0" role="group" aria-label="Alle Halte"></div></div></div>
     </div>
+    <p class="note">Alle deine Trainings zählen zusammen. Die 3D-Fahrt zeigt den echten Neckar von Plochingen bis Marbach, 46 km. Danach zählt deine Reise weiter, die 3D-Fahrt beginnt wieder in Plochingen. Luftbild, Gelände, Gebäude und Baumhöhen: Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0 (bearbeitet). Brücken, Wege und Bahnlinien: © OpenStreetMap-Mitwirkende. Figur: MakeHuman (CC0).</p>
   </section>
 
   <section id="success" hidden>
@@ -391,10 +464,11 @@
   </section>
 
   <section id="history" hidden>
+    <div id="lastPic" hidden><div><small id="lpWhen"></small><h2 id="lpName"></h2><div id="lpFacts"></div></div><span id="lpCredit"></span></div>
     <div class="card" id="spanBox"><div class="spanHead"><h2>Deine Ruderzeit</h2><div class="modes" id="spanPick" role="group" aria-label="Zeitraum"></div></div><div class="spanRow"><div id="spanMain"><b id="spanTime"></b><span id="spanText"></span></div><dl id="spanFacts"></dl></div></div>
     <div class="grid sum" id="sum"></div>
     <div class="grid two" id="trends">
-      <div class="card"><h2>Minuten pro Woche</h2><div class="chart" id="cWeeks"></div></div>
+      <div class="card"><div class="head2"><h2 id="cWeeksT"></h2><div class="modes" id="perPick" role="group" aria-label="Zeitraum der Kurven"></div></div><div class="chart" id="cWeeks"></div></div>
       <div class="card"><h2>Ø Schläge pro Minute, je Tag</h2><div class="chart" id="cRates"></div><p class="note" id="rateNote"></p></div>
     </div>
     <div class="grid two" id="hearts">
@@ -413,14 +487,21 @@
   </section>
 
   <section id="prefs" hidden>
-    <div class="grid two">
-      <div class="card"><h2>Ton und Sprache</h2><div class="fields"><label>Sprachansagen<select id="voice"><option value="off">aus</option><option value="0">nur Wichtiges</option><option value="1">jede Minute</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option></select></label><label>Stimme<select id="voiceName"></select></label><label>Vögel, Wind und Regen<select id="nature"><option value="on">leise an</option><option value="off">aus</option></select></label><label>Wassergeräusche<select id="water"><option value="on">an</option><option value="low">leise</option><option value="off">aus</option></select></label><label>Takt-Ton<select id="tick"><option value="on">an</option><option value="off">aus</option></select></label></div><button class="btn" id="voiceTest">Stimme anhören</button></div>
-      <div class="card"><h2>Flussfahrt</h2><div class="fields"><label>Flussfahrt in 3D<select id="ride"><option value="on">an</option><option value="off">aus</option></select></label><label>Grafik<select id="gfx"><option value="auto">automatisch</option><option value="0">niedrig</option><option value="1">mittel</option><option value="2">hoch</option><option value="3">ultra</option></select></label><label>Licht und Wetter<select id="mood"><option value="auto">nach Uhrzeit</option><option value="tag">Sonniger Tag</option><option value="morgen">Morgensonne</option><option value="nebel">Frühnebel</option><option value="abend">Sonnenuntergang</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option></select></label><label>Jahreszeit<select id="season"><option value="sommer">Sommer</option><option value="fruehling">Frühling</option><option value="herbst">Herbst</option></select></label><label>Von allein umschauen<select id="glance"><option value="on">an</option><option value="off">aus</option></select></label><label>Kameraflüge<select id="flights"><option value="on">an</option><option value="off">aus</option></select></label></div><p class="note">Selbst umschauen: Maustaste gedrückt halten und ziehen, auf dem Handy mit dem Finger. Auch die Pfeiltasten gehen. Das Mausrad ändert im Vollbild den Abstand, ein Doppelklick stellt alles zurück.</p><p class="note">Wie du im Boot aussiehst, stellst du unter Reise ein.</p></div>
-      <div class="card"><h2>Puls und Wochenziel</h2><div class="fields"><label>Maximalpuls (freiwillig)<input type="number" id="maxHr" min="0" max="230" placeholder="z. B. 180"></label><label>Alter<input type="number" id="age" min="10" max="100" placeholder="z. B. 40"></label><label>Wochenziel<select id="weekGoal"></select></label></div><p class="note">Damit zeigt der Pulsbalken beim Training deinen optimalen Bereich. Ohne Maximalpuls schätzt die App ihn aus deinem Alter. Das ist nur ein Richtwert.</p></div>
-      <div class="card"><h2>Deine Daten</h2><div class="row"><button class="btn" id="export">Sicherung speichern</button><button class="btn" id="import">Sicherung laden</button><button class="btn" id="logCopy">Protokoll kopieren</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-        <p class="note">Die Trainings liegen nur in diesem Browser. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen. Im Protokoll steht, wann Training und Verbindung unterbrochen wurden.</p></div>
+    <div class="prefs"><div id="prefNav" role="group" aria-label="Themen"><button data-topic="ton"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-ton"/></svg></span><span>Ton und Sprache<small>Ansagen, Wasser, Takt</small></span></button><button data-topic="fahrt"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg></span><span>3D-Fahrt<small>Grafik, Licht, Kamera</small></span></button><button data-topic="puls"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span>Puls und Wochenziel<small>Alter, Maximalpuls, Ziel</small></span></button><button data-topic="geraet"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-bt"/></svg></span><span>Geräte<small>Rudergerät und Puls</small></span></button><button data-topic="daten"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg></span><span>Deine Daten<small>Sicherung speichern und laden</small></span></button></div>
+      <div>
+        <div class="topic" data-topic="ton"><div class="card"><h2>Ansagen</h2><div class="set"><div><b>Sprachansagen</b><small>Wie oft die Stimme etwas sagt</small></div><select id="voice" aria-label="Sprachansagen"><option value="off">aus</option><option value="0">nur Wichtiges</option><option value="1">jede Minute</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option></select></div><div class="set"><div><b>Stimme</b><small>Wer mit dir spricht</small></div><select id="voiceName" aria-label="Stimme"></select></div><button class="btn" id="voiceTest">Stimme anhören</button></div>
+        <div class="card"><h2>Geräusche</h2><div class="set"><div><b>Wassergeräusche</b><small>Ruder und Fluss</small></div><select id="water" aria-label="Wassergeräusche"><option value="on">an</option><option value="low">leise</option><option value="off">aus</option></select></div><div class="set"><div><b>Vögel, Wind und Regen</b><small>Leise im Hintergrund</small></div><button type="button" class="switch" role="switch" data-s="nature" aria-label="Vögel, Wind und Regen"></button><select id="nature" hidden><option value="on">an</option><option value="off">aus</option></select></div><div class="set"><div><b>Takt-Ton</b><small>Tickt, wenn du einen Takt vorgibst</small></div><button type="button" class="switch" role="switch" data-s="tick" aria-label="Takt-Ton"></button><select id="tick" hidden><option value="on">an</option><option value="off">aus</option></select></div></div></div>
+        <div class="topic" data-topic="fahrt"><div class="card"><h2>Darstellung</h2><div class="set"><div><b>Flussfahrt in 3D</b><small>Ausgeschaltet siehst du nur die Zahlen</small></div><button type="button" class="switch" role="switch" data-s="ride" aria-label="Flussfahrt in 3D"></button><select id="ride" hidden><option value="on">an</option><option value="off">aus</option></select></div><div class="set"><div><b>Grafik</b><small>Niedriger, wenn das Bild ruckelt</small></div><select id="gfx" aria-label="Grafik"><option value="auto">automatisch</option><option value="0">niedrig</option><option value="1">mittel</option><option value="2">hoch</option><option value="3">ultra</option></select></div><div class="set"><div><b>Licht und Wetter</b><small>Stimmung auf dem Fluss</small></div><select id="mood" aria-label="Licht und Wetter"><option value="auto">nach Uhrzeit</option><option value="tag">Sonniger Tag</option><option value="morgen">Morgensonne</option><option value="nebel">Frühnebel</option><option value="abend">Sonnenuntergang</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option></select></div><div class="set"><div><b>Jahreszeit</b><small>Farbe von Bäumen und Wiesen</small></div><select id="season" aria-label="Jahreszeit"><option value="sommer">Sommer</option><option value="fruehling">Frühling</option><option value="herbst">Herbst</option></select></div></div>
+        <div class="card"><h2>Kamera</h2><div class="set"><div><b>Von allein umschauen</b><small>Die Kamera schwenkt ab und zu ans Ufer</small></div><button type="button" class="switch" role="switch" data-s="glance" aria-label="Von allein umschauen"></button><select id="glance" hidden><option value="on">an</option><option value="off">aus</option></select></div><div class="set"><div><b>Kameraflüge</b><small>Rundflug bei Brücken, Städten und Sehenswertem</small></div><button type="button" class="switch" role="switch" data-s="flights" aria-label="Kameraflüge"></button><select id="flights" hidden><option value="on">an</option><option value="off">aus</option></select></div><p class="note">Selbst umschauen: Maustaste gedrückt halten und ziehen, auf dem Handy mit dem Finger. Auch die Pfeiltasten gehen. Das Mausrad ändert im Vollbild den Abstand, ein Doppelklick stellt alles zurück.</p><p class="note">Wie du im Boot aussiehst, stellst du unter Reise ein.</p></div></div>
+        <div class="topic" data-topic="puls"><div class="card"><h2>Puls</h2><div class="set"><div><b>Alter</b><small>Daraus schätzt die App deinen Maximalpuls</small></div><input type="number" id="age" aria-label="Alter" min="10" max="100" placeholder="z. B. 40"></div><div class="set"><div><b>Maximalpuls</b><small>Freiwillig, wenn du ihn kennst</small></div><input type="number" id="maxHr" aria-label="Maximalpuls" min="0" max="230" placeholder="z. B. 180"></div><p class="note">Damit zeigt der Pulsbalken beim Training deinen optimalen Bereich. Ohne Maximalpuls schätzt die App ihn aus deinem Alter. Das ist nur ein Richtwert.</p></div>
+        <div class="card"><h2>Wochenziel</h2><div class="set"><div><b>Trainings pro Woche</b><small>Zählt ab 5 Minuten</small></div><select id="weekGoal" aria-label="Trainings pro Woche"></select></div></div></div>
+        <div class="topic" data-topic="geraet"><div class="card"><h2>Bluetooth</h2><div class="set"><div><b>Rudergerät</b><small id="gRow"></small></div><button class="btn" id="gRowGo"></button></div><div class="set"><div><b>Pulsuhr oder Brustgurt</b><small id="gHr"></small></div><button class="btn" id="gHrGo">Verbinden</button></div><p class="note">Trenne das Rudergerät, wenn du fertig bist. Sonst bleibt es an und die Batterie wird leer.</p></div>
+        <div class="card"><h2>Wenn etwas abbricht</h2><div class="set"><div><b>Protokoll</b><small>Darin steht, wann Training und Verbindung unterbrochen wurden.</small></div><button class="btn" id="logCopy">Protokoll kopieren</button></div></div></div>
+        <div class="topic" data-topic="daten"><div class="card"><h2>Sicherung</h2><div class="set"><div><b>Sicherung speichern</b><small>Alle Trainings in eine Datei</small></div><button class="btn" id="export">Speichern</button></div><div class="set"><div><b>Sicherung laden</b><small>Zum Beispiel auf einem neuen Gerät</small></div><button class="btn" id="import">Laden</button></div><input type="file" id="file" accept=".json,application/json" hidden><p class="note">Die Trainings liegen nur in diesem Browser. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen.</p></div></div>
+      </div>
     </div>
   </section>
+  <p id="foot">Bilder aus deiner 3D-Fahrt, Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0 (bearbeitet) · © OpenStreetMap-Mitwirkende</p>
 </main>
 <dialog id="unitBox" aria-labelledby="uTitle"><form id="unitForm"><h2 id="uTitle"></h2>
   <div class="fields"><label>Art<select id="uMode"><option value="time">Gleichmäßig</option><option value="interval">Intervalle</option></select></label>
@@ -436,8 +517,8 @@
   <div class="row" style="margin-top:18px"><button class="btn main" id="backGo">Weiterrudern</button><button class="btn" onclick="this.closest('dialog').close()">So lassen</button></div></dialog>
 <dialog id="tickBox" aria-labelledby="kTitle"><h1 id="kTitle"></h1><p id="kText"></p><div id="kList"></div>
   <div class="row" style="margin-top:18px"><button class="btn" id="kPlain">Ohne Training abhaken</button><button class="btn" id="kOpen">Wieder offen</button><button class="btn" onclick="this.closest('dialog').close()">Abbrechen</button></div></dialog>
-<dialog id="doneBox" aria-labelledby="oTitle"><h1 id="oTitle"></h1><div id="oList"></div><div id="oRpe"></div>
-  <div class="row" style="margin-top:18px"><button class="btn main" onclick="this.closest('dialog').close()">Fertig</button></div></dialog>
+<dialog id="doneBox" aria-labelledby="oTitle"><div class="oHead"><div class="oMedal"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></div><div><h1 id="oTitle"></h1><p id="oSub"></p></div></div>
+  <div class="oBody"><div id="oStats"></div><div id="oList"></div><div id="oRpe"></div><button class="btn main" onclick="this.closest('dialog').close()">Fertig</button></div></dialog>
 <dialog id="detail" aria-labelledby="dTitle">
   <h1 id="dTitle"></h1><p id="dText"></p>
   <div class="card" id="dRateCard"><h2>Schläge pro Minute</h2><div class="chart" id="cDRate"></div></div>
@@ -496,11 +577,11 @@ const parseHr = dv => dv.getUint8(0) & 1 ? dv.getUint16(1, true) : dv.getUint8(1
 // Solange ein Training läuft, gibt sie nicht auf. Sie merkt auch, wenn das Gerät noch verbunden ist, aber nichts mehr schickt.
 const RETRY = 1500, SILENT = 8000, TRY_MAX = 12000;
 function sensor({ service, char, filters, name, onValue, onState, reject }) {
-  let dev = null, on = false, seen = 0, run = 0; // run: Nummer des laufenden Versuchs, ältere Versuche gelten nicht mehr
+  let dev = null, on = false, quit = false, seen = 0, run = 0; // run: Nummer des laufenden Versuchs, ältere Versuche gelten nicht mehr
   const listen = e => { seen = Date.now(); try { onValue(e.target.value); } catch (err) { console.warn('Paket nicht lesbar', err); } };
   const limit = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('Zeit abgelaufen')), TRY_MAX))]);
   async function open(my) {
-    const c = await limit((async () => { const c = await (await (await dev.gatt.connect()).getPrimaryService(service)).getCharacteristic(char); if (my !== run) throw new Error('überholt'); await c.startNotifications(); return c; })());
+    const c = await limit((async () => { const c = await (await (await dev.gatt.connect()).getPrimaryService(service)).getCharacteristic(char); if (quit) dev.gatt.disconnect(); if (my !== run) throw new Error('überholt'); await c.startNotifications(); return c; })());
     if (my !== run) throw new Error('überholt');
     c.removeEventListener('characteristicvaluechanged', listen); c.addEventListener('characteristicvaluechanged', listen);
     on = true; seen = Date.now();
@@ -520,6 +601,7 @@ function sensor({ service, char, filters, name, onValue, onState, reject }) {
   setInterval(() => { const t = Date.now(); if (t - tick > 2500) seen = t; tick = t; if (on && state !== 'idle' && Date.now() - seen > SILENT) { const q = lost('verbunden, aber seit ' + Math.round((Date.now() - seen) / 1000) + ' s keine Daten'); try { dev.gatt.disconnect(); } catch { /* schon weg */ } return q; } }, 1000);
   const self = {
     get device() { return dev; },
+    off() { run++; on = false; quit = true; try { dev?.gatt.disconnect(); } catch { /* schon weg */ } note(name + ': von Hand getrennt'); onState(false, name + ' getrennt', false); }, // bleibt getrennt, bis wieder jemand auf Verbinden drückt
     async pick() {
       if (!navigator.bluetooth) return onState(false, 'Dieser Browser kann kein Bluetooth. Bitte Chrome oder Edge benutzen.', false);
       try {
@@ -527,7 +609,7 @@ function sensor({ service, char, filters, name, onValue, onState, reject }) {
         if (reject?.(d)) return onState(false, 'Das ist das Rudergerät. Bitte den Pulsgurt auswählen.', false);
         if (on && d === dev) return;
         if (d !== dev) { dev = d; d.addEventListener('gattserverdisconnected', () => { if (d === dev) lost('Bluetooth-Verbindung abgerissen'); }); }
-        onState(false, name + ' wird verbunden …', true); on = false;
+        onState(false, name + ' wird verbunden …', true); on = false; quit = false;
         await open(++run);
       } catch (err) {
         console.warn(err); if (on) return;
@@ -555,9 +637,10 @@ const strap = sensor({
 let gone = 0; // seit wann das Rudergerät im Training fehlt
 function setConn(on, text, busy) {
   if (state !== 'idle') { if (!on && connected) { gone = Date.now(); beep(330); say('Die Verbindung zum Rudergerät ist weg. Ich verbinde neu.'); } else if (on && gone) { gone = 0; beep(880); say('Wieder verbunden. Weiter geht’s.'); toast('Wieder verbunden, dein Training läuft weiter.'); } } else gone = 0;
-  connected = on; connBusy = !!busy; $('connText').textContent = on ? 'Rudergerät verbunden' : text; $('connBox').className = on ? 'on' : ''; $('connect').hidden = on || busy; }
+  connected = on; connBusy = !!busy; $('connText').textContent = on ? 'Rudergerät verbunden' : text; $('connBox').className = on ? 'on' : ''; $('connect').hidden = on || busy; $('unlink').hidden = !on && !busy; }
 function setHr(on, text, busy) { hrOn = on; $('hrText').textContent = on ? 'Puls verbunden' : text; $('hrBox').className = on ? 'on' : ''; $('hrConnect').hidden = on || busy; }
 $('connect').onclick = () => demo ? startDemo() : rower.pick();
+$('unlink').onclick = () => { if (state !== 'idle') return toast('Beende erst das Training, dann kannst du trennen.'); if (demo) { clearInterval(demoTimer); setConn(false, 'Rudergerät getrennt', false); } else rower.off(); toast('Rudergerät getrennt.'); };
 $('hrConnect').onclick = () => demo ? startHrDemo() : strap.pick();
 
 /* ---------- Puls ---------- */
@@ -635,11 +718,12 @@ function testText(w) {
 const RPE = ['', 'sehr leicht', 'leicht', 'eher leicht', 'angenehm', 'etwas anstrengend', 'anstrengend', 'ziemlich hart', 'hart', 'sehr hart', 'alles gegeben'];
 function rpeRow(box, id) {
   const w = workouts.find(w => w.id === id); box.hidden = !w; if (!w) return;
-  const row = el('div', { className: 'rpe' }, ...RPE.slice(1).map((t, i) => { const b = el('button', { type: 'button', textContent: i + 1, title: t, onclick: () => { w.rpe = w.rpe === i + 1 ? undefined : i + 1; store('workouts', workouts); rpeRow(box, id); renderHistory(); } }); b.setAttribute('aria-pressed', w.rpe === i + 1); b.setAttribute('aria-label', i + 1 + ', ' + t); return b; }));
-  box.replaceChildren(el('h2', { textContent: 'Wie anstrengend war\u2019s?' }), row, el('small', { textContent: w.rpe ? w.rpe + ' von 10: ' + RPE[w.rpe] : '1 = sehr leicht, 10 = alles gegeben' }));
+  const row = el('div', { className: 'rpe' }, ...RPE.slice(1).map((t, i) => { const b = el('button', { type: 'button', textContent: i + 1, title: t, onclick: () => { w.rpe = w.rpe === i + 1 ? undefined : i + 1; store('workouts', workouts); rpeRow(box, id); renderHistory(); } }); b.style.setProperty('--c', `hsl(${Math.round(112 - i * 11.5)} 62% 58%)`); b.setAttribute('aria-pressed', w.rpe === i + 1); b.setAttribute('aria-label', i + 1 + ', ' + t); return b; }));
+  box.replaceChildren(el('h2', { textContent: 'Wie anstrengend war\u2019s?' }), row, el('div', { className: 'rpeEnds' }, ...(w.rpe ? [el('b', { textContent: w.rpe + ' von 10: ' + RPE[w.rpe] })] : [el('span', { textContent: 'sehr leicht' }), el('span', { textContent: 'alles gegeben' })])));
 }
 function showDone(w, msg) {
-  $('oTitle').textContent = finale?.done || msg[0].startsWith('Ziel') ? 'Geschafft!' : 'Training gespeichert'; const l = [w.label + ': ' + mmss(w.time) + ', ' + num(w.strokes) + ' Schläge, Ø ' + num(avgRate(w), 1) + ' pro Minute', ...msg.slice(1)];
+  $('oTitle').textContent = finale?.done || msg[0].startsWith('Ziel') ? 'Geschafft!' : 'Training gespeichert'; const l = msg.slice(1), stats = [[mmss(w.time), 'Zeit'], [num(w.strokes), 'Schläge'], [num(avgRate(w), 1), 'pro Minute']]; stats.push(w.hrAvg ? [num(w.hrAvg), 'Ø Puls'] : [num(w.dist) + ' m', 'Strecke']);
+  $('oSub').textContent = w.label; $('oStats').replaceChildren(...stats.map(([b, t]) => el('div', {}, el('b', { textContent: b }), el('span', { textContent: t }))));
   if (w.hrIn !== undefined) l.push('Im Pulsbereich: ' + w.hrIn + ' % der Zeit nach dem Aufwärmen'); if (w.test) l.push(...testText(w));
   $('oList').replaceChildren(...l.map(t => el('p', { textContent: t }))); rpeRow($('oRpe'), w.id); $('doneBox').showModal();
 }
@@ -669,6 +753,46 @@ function fillSettings() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === settings.mode);
   for (const l of document.querySelectorAll('[data-for]')) l.hidden = !l.dataset.for.split(' ').includes(settings.mode);
   $('modeNote').textContent = modeNote(); $('modeNote').hidden = !$('modeNote').textContent;
+  syncSwitches(); drawPhases();
+}
+/* Schalter: der sichtbare Knopf stellt das versteckte Auswahlfeld um */
+function syncSwitches() { for (const b of document.querySelectorAll('.switch')) b.setAttribute('aria-checked', $(b.dataset.s).value === 'on'); }
+document.addEventListener('click', e => { const b = e.target.closest('.switch'); if (!b) return; const s = $(b.dataset.s); s.value = s.value === 'on' ? 'off' : 'on'; s.dispatchEvent(new Event('change', { bubbles: true })); syncSwitches(); });
+/* Plus und Minus */
+const STEPS = { goalMin: 5, goalM: 500, rounds: 1, work: 10, rest: 10 };
+$('fields').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return; const f = b.parentNode.querySelector('input, select'), d = +b.dataset.step;
+  if (f.id === 'target') { if (!f.value) { if (d < 0) return; f.value = '24'; } else f.selectedIndex = clamp(f.selectedIndex + d, 0, f.length - 1); }
+  else { const n = STEPS[f.id], v = +f.value || 0; f.value = clamp(d > 0 ? (Math.floor(v / n) + 1) * n : (Math.ceil(v / n) - 1) * n, +f.min, +f.max); }
+  f.dispatchEvent(new Event('change', { bubbles: true }));
+});
+/* Vorschau: wie das Training abläuft. Höhe = Takt, Breite = Zeit */
+function phases() {
+  const m = settings.mode, t = +settings.target || 0, out = (l, end) => l.flatMap((x, i) => [{ len: x.work, rate: x.target || t }, ...(x.rest && (end || i < l.length - 1) ? [{ len: x.rest, rest: true }] : [])]);
+  if (m === 'interval') return out(Array.from({ length: settings.rounds }, () => settings));
+  if (m === 'pyramid') return out(pyrSteps(settings.pyr).map(x => ({ ...x, target: t || x.target })));
+  if (m === 'test') return out([{ work: TEST_WORK, rest: TEST_REST, target: +settings.testRate }], true);
+  if (m === 'dist') return [{ len: settings.goalM / M_PER_STROKE / (t || 24) * 60, rate: t || 0 }];
+  return [{ len: m === 'free' ? 1800 : settings.goalMin * 60, rate: m === 'hr' ? 0 : t }];
+}
+function drawPhases() {
+  const box = $('phases'), m = settings.mode, l = phases(), all = l.reduce((a, p) => a + p.len, 0), W = Math.max(280, box.clientWidth || 600), H = 230, B = 30, T = 24, min = s => num(s / 60, all < 600 ? 1 : 0);
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Ablauf: ' + $('phaseSum').textContent }); let at = 0;
+  for (const p of l) {
+    const x = at / all * W, w = p.len / all * W, h = (p.rest ? .2 : p.rate ? clamp((p.rate - 10) / 26, .3, 1) : .7) * (H - B - T), gap = w > 5 ? 2 : .6, g = svg('g');
+    g.append(svg('rect', { x: x + gap / 2, y: H - B - h, width: Math.max(1, w - gap), height: h, rx: Math.min(6, w / 4), fill: p.rest ? '#b9c9c6' : '#7fae2c' }), svg('title', {}, p.rest ? 'Pause ' + mmss(p.len) : 'Rudern ' + (m === 'free' ? '' : mmss(p.len)) + (p.rate ? ', Takt ' + p.rate : '')));
+    if (!p.rest && p.rate && w > 26) g.append(svg('text', { x: x + w / 2, y: H - B - h - 7, 'text-anchor': 'middle' }, String(p.rate)));
+    root.append(g); at += p.len;
+  }
+  root.append(svg('line', { x1: 0, x2: W, y1: H - B, y2: H - B, stroke: 'var(--line)' }));
+  if (m === 'free') root.append(svg('text', { x: W, y: H - 9, 'text-anchor': 'end' }, 'bis du aufhörst')); else for (const f of [.5, 1]) root.append(svg('text', { x: W * f, y: H - 9, 'text-anchor': f === 1 ? 'end' : 'middle' }, (m === 'dist' ? 'etwa ' : '') + min(all * f) + ' Min.'));
+  root.append(svg('text', { x: 0, y: H - 9 }, 'Start'));
+  const row = l.filter(p => !p.rest).reduce((a, p) => a + p.len, 0);
+  $('phaseSum').textContent = m === 'free' ? 'So lange du magst' : m === 'dist' ? num(settings.goalM) + ' m, ' + num(settings.goalM / M_PER_STROKE) + ' Schläge' : all === row ? count(Math.round(all / 60), 'Minute', 'Minuten') : 'Zusammen ' + mmss(all) + ', davon ' + mmss(row) + ' rudern';
+  root.setAttribute('aria-label', 'Ablauf: ' + $('phaseSum').textContent);
+  const key = (c, t) => { const i = el('i'); i.style.background = c; return el('span', {}, i, t); };
+  $('phaseKey').replaceChildren(key('#7fae2c', l.some(p => p.rate) ? 'Rudern, die Zahl ist der Takt' : 'Rudern'), ...(l.some(p => p.rest) ? [key('#b9c9c6', 'Pause')] : []));
+  box.replaceChildren(root);
 }
 function readSettings() {
   for (const id of FIELDS) { const e = $(id); settings[id] = clamp(Math.round(Number(e.value)) || +e.min, +e.min, +e.max); }
@@ -677,7 +801,7 @@ function readSettings() {
   settings.maxHr = m >= 100 && m <= 230 ? m : 0; { const a = Math.round(Number($('age').value)); settings.age = a >= 10 && a <= 100 ? a : 0; }
   store('settings', settings);
 }
-$('modes').onclick = e => { const m = e.target.dataset.mode; if (m) { readSettings(); settings.mode = m; planIndex = null; store('settings', settings); fillSettings(); } };
+$('modes').onclick = e => { const m = e.target.closest('[data-mode]')?.dataset.mode; if (m) { readSettings(); settings.mode = m; planIndex = null; store('settings', settings); fillSettings(); } };
 $('fields').onchange = e => { if (FIELDS.includes(e.target.id)) planIndex = null; readSettings(); fillSettings(); };
 $('prefs').onchange = () => { readSettings(); fillSettings(); if (ride) { ride.glances = settings.glance === 'on'; ride.flights = settings.flights === 'on'; dressRide(); } };
 $('voiceName').onchange = e => { settings.voiceName = e.target.value; store('settings', settings); $('voiceTest').click(); };
@@ -735,12 +859,12 @@ function loadRide() {
     await addScript('traum.js').catch(err => console.warn(err)); // erfundener Fluss, geht auch ohne
     await addScript('fluss.js');
     await addScript('ufer.js').then(() => Fluss.prep()).catch(err => console.warn(err)); // ohne ufer.js bleibt das Teststück wie der Rest
-    ride = Fluss.create($('rideCanvas'), $('rideMap'));
+    ride = Fluss.create($('rideCanvas'), $('rideMap'), $('rideRiver'));
     ride.look(look);
     $('rideCanvas').addEventListener('webglcontextlost', () => { rideDead = true; note('3D-Grafik ausgefallen'); if (!riding) return; closeRide(); toast(session ? 'Die 3D-Grafik ist ausgefallen. Dein Training läuft ohne sie weiter.' : 'Die 3D-Grafik ist ausgefallen. Lade die App neu.'); if (finale) endFinale(); });
     ride.onStroke = () => klang?.catch(ride.state.rate);
     ride.onFinish = () => klang?.finish(ride.state.rate);
-    ride.onFish = () => klang?.fish();
+    ride.onFish = (...a) => klang?.fish(...a);
   })().catch(err => { rideLoad = null; throw err; });
 }
 /* Wasser- und Rudergeräusche (klang.js), im Takt der Figur */
@@ -1147,7 +1271,7 @@ function finish(goalReached) {
   const r = record(), rc = session.rc, plan = session.plan !== null && (goalReached || unitFits(r, session.plan)) ? session.plan : session.plan ?? (rc ? null : unitFor(r)), ticked = plan !== null && (goalReached || unitFits(r, plan)), res = rc && r.strokes ? endRace(r, session, goalReached) : null;
   state = 'idle'; session = null; beat = null; renderRace(); $('live').classList.remove('racing');
   const feast = !rc && r.strokes && r.time >= 60 && (goalReached || ticked || r.mode === 'free' && r.time >= 300), party = (!!res || feast) && riding && ride && !ride.loading && !rideDead; // geschafft: erst feiern, dann das Ergebnis
-  if (party) startFinale(res, rc, feast ? { w: r, s: ride.state.target } : null); else if (riding) closeRide();
+  if (party) startFinale(res, rc, feast ? { w: r, s: ride.state.target } : null, r.id); else if (riding) { if (r.strokes && r.time >= 60) takePic(r.id); closeRide(); }
   store('draft', null); if (res) cheer(res.place < 4); else if (party) cheer(true);
   if (!party) { $('setup').hidden = false; $('live').hidden = true; }
   wakeLock?.release().catch(() => {}); wakeLock = null;
@@ -1189,7 +1313,7 @@ function render() {
   $('vStrokes').textContent = num(s.strokes);
   $('vKcal').textContent = num(s.kcal);
   $('hrTile').hidden = !hrOn;
-  $('vHr').textContent = pulse() || '–'; $('hrZone').textContent = zone(pulse()); renderPulseBar();
+  $('vHr').textContent = pulse() || '–'; $('vZone').textContent = zone(pulse()); renderPulseBar();
   if (s.target) {
     const d = fresh && now.rate ? now.rate - s.target : null, active = beatActive();
     $('coach').classList.toggle('good', active && d !== null && Math.abs(d) <= 1.5);
@@ -1290,19 +1414,20 @@ function endRace(r, s, reached) { // liefert das Ergebnis und schreibt Bestzeit 
 /* Zieleinlauf: Boot rollt aus, Kamera kreist, Jubel. Danach kommt die Ergebnistafel über das Bild. Gespeichert ist da schon alles. */
 let finale = null, crowd = null; const FIN_SEC = 9.5, PARTY_SEC = 13;
 async function cheer(big) { const f = finale; try { if (!audio) return; const b = await Klang.cheer(audio.sampleRate, big); if (finale !== f) return; const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = b; g.gain.value = .5 / (b.peak || 1); s.connect(g).connect(audio.destination); s.start(); crowd = { s, g }; s.onended = () => { if (crowd?.s === s) crowd = null; }; } catch { /* ohne Jubel */ } }
-function startFinale(res, rc, done) { // done: geschafftes Training ohne Rennen, mit { w: Training, s: Ort des Boots }
-  setKino(false, true); finale = { res, rc, done, t: 0, last: Date.now(), shown: false }; $('rideBox').classList.add('finale'); $('live').classList.add('finale');
+function startFinale(res, rc, done, id) { // done: geschafftes Training ohne Rennen, mit { w: Training, s: Ort des Boots }
+  setKino(false, true); finale = { res, rc, done, id, t: 0, last: Date.now(), shown: false }; $('rideBox').classList.add('finale'); $('live').classList.add('finale');
   $('hudFin').firstChild.textContent = done ? 'Geschafft!' : 'Im Ziel!'; $('finTime').textContent = done ? minutes(Math.max(1, Math.round(done.w.time / 60))) + ', ' + num(done.w.strokes) + ' Schläge' : rtime(rc.end); $('hudFin').hidden = false; $('hudFin').style.opacity = 1; ride.halt = false; ride.finale(done ? true : res.place < 4); finaleTick();
 }
 function finaleTick() {
   const f = finale, n = Date.now(), dt = (n - f.last) / 1000; f.last = n; f.t += dt; const roll = 20 * (1 - Math.exp(-f.t / 6));
   if (f.done) ride.set({ s: f.done.s + roll, rate: 0 }); else { f.rc.t += dt;
   ride.set({ s: RSTART + f.rc.goal + roll, rate: 0, field: f.rc.field.map(q => raceBoat(q, f.rc, true)) }); } klang?.speed(1.6 * Math.exp(-f.t / 5));
+  if (f.t > 4 && !f.pic) { f.pic = true; takePic(f.id); }
   if (f.t > 4.5) $('hudFin').style.opacity = 0; // danach freie Sicht
   if (f.t > (f.done ? PARTY_SEC : FIN_SEC) && !f.shown) finaleBoard();
 }
 function finaleBoard() {
-  const f = finale; if (!f || f.shown) return; f.shown = true; $('hudFin').style.opacity = 0; $('finSkip').hidden = true; ride.board(); const box = $(f.done ? 'doneBox' : 'raceBox'); box.classList.add('over'); if (f.done) showDone(f.done.w, f.msg); else showResult(f.res); say(f.talk); if (!f.done && f.msg) toast(f.msg);
+  const f = finale; if (!f || f.shown) return; f.shown = true; if (!f.pic) { f.pic = true; takePic(f.id); } $('hudFin').style.opacity = 0; $('finSkip').hidden = true; ride.board(); const box = $(f.done ? 'doneBox' : 'raceBox'); box.classList.add('over'); if (f.done) showDone(f.done.w, f.msg); else showResult(f.res); say(f.talk); if (!f.done && f.msg) toast(f.msg);
 }
 function endFinale() {
   if (!finale) return; finale = null; if (crowd) { crowd.g.gain.setTargetAtTime(0, audio.currentTime, .15); crowd.s.stop(audio.currentTime + 1); }
@@ -1332,7 +1457,10 @@ function renderRegatta() {
   $('lgTable').replaceChildren(...league.pts.map((p, i) => ({ p, name: i ? CREWS[i - 1] : 'Du', me: !i })).sort((a, b) => b.p - a.p).map((x, i) => { const t = raceRow(i + 1 + '.', x.name, x.p + ' Punkte'); if (x.me) t.className = 'me'; return t; }));
   $('leagueGo').onclick = () => { $('raceBox').open && $('raceBox').close(); goRace({ kind: 'league', lv: league.lv, dist: RDIST[league.round] }); };
   const day = id => new Date(id).toLocaleDateString('de-DE');
-  $('rBests').replaceChildren(...RDIST.map(d => { const b = raceBest(d); return raceRow(num(d) + ' m', b ? rtime(b.t) : 'noch keine', b ? num(d / M_PER_STROKE / b.t * 60, 1) + ' pro Minute' : '', b ? day(b.id) : ''); }));
+  const pace = b => num(b.dist / M_PER_STROKE / b.t * 60, 1) + ' pro Minute', top = races.filter(r => r.dist === rpick.dist).sort((a, b) => a.t - b.t).slice(0, 5);
+  $('rBestT').textContent = 'Deine Bestzeit über ' + num(rpick.dist) + ' m'; $('rBest').textContent = best ? rtime(best.t) : '–'; $('rBestS').textContent = best ? 'am ' + day(best.id) + ', Ø ' + pace(best) : 'Noch kein Rennen über diese Strecke.';
+  $('rAll').replaceChildren(...RDIST.filter(d => d !== rpick.dist).map(d => { const b = raceBest(d); return raceRow(num(d) + ' m', b ? rtime(b.t) : 'noch keine'); }));
+  $('rTopT').textContent = 'Deine fünf besten über ' + num(rpick.dist) + ' m'; $('rBests').replaceChildren(...(top.length ? top.map((b, i) => { const t = raceRow(i + 1 + '.', rtime(b.t), pace(b), day(b.id)); if (!i) t.className = 'me'; return t; }) : [raceRow('Noch kein Rennen über diese Strecke.')]));
   $('rLast').replaceChildren(...(races.length ? races.slice(0, 8).map(r => raceRow(day(r.id), num(r.dist) + ' m', raceKind(r), 'Platz ' + r.place + ' von ' + r.of, rtime(r.t))) : [raceRow('Noch kein Rennen gefahren.')]));
 }
 const cleanRace = r => r && RDIST.includes(r.dist) && ['level', 'league', 'best'].includes(r.kind) && [r.id, r.t, r.place, r.of, r.lv].every(Number.isFinite) && r.t > 0 && (r.kind === 'league' ? LEAGUES : RLEVELS)[r.lv] && Array.isArray(r.p) && r.p.every(Number.isFinite) ? { id: r.id, dist: r.dist, t: r.t, place: r.place, of: r.of, kind: r.kind, lv: r.lv, p: r.p } : null;
@@ -1418,6 +1546,7 @@ function loadUnit() {
   show('train');
   toast('Übernommen: ' + PLAN[i].text);
 }
+let weekPick = 1, weekFor = null; // gezeigte Woche; springt mit, sobald die nächste Einheit wechselt
 function renderPlan() {
   const i = planNext(), order = planOrder(), n = order.filter(j => j in planDone).length, u = PLAN[i];
   $('planHard').value = planCfg.hard; $('planDays').value = planCfg.days; $('planHead').textContent = '8 Wochen, ' + planCfg.days + '-mal pro Woche'; $('planOwn').hidden = !Object.keys(planCfg.own).length;
@@ -1431,9 +1560,16 @@ function renderPlan() {
   { const [, hf, , hb] = HARD[planCfg.hard], p = Math.round((fitNow?.f * hf - 1) * 100), tb = (fitNow?.beat ?? 0) + hb; $('planFit').textContent = settings.autoPlan !== 'on' ? '' : fitNow?.f ? 'An deinen Verlauf angepasst: ' + (Math.abs(p) < 3 ? 'Umfang wie im Grundplan' : num(Math.abs(p)) + ' % ' + (p > 0 ? 'mehr' : 'weniger') + ' Umfang als im Grundplan') + (tb ? ', Takt ' + Math.abs(tb) + (tb > 0 ? ' höher' : ' niedriger') : '') + '. ' + fitNow.why : 'Die Anpassung an deinen Verlauf startet nach ' + (fitNow?.few === 1 ? 'einem weiteren Training' : (fitNow?.few ?? 3) + ' weiteren Trainings') + ' ab 5 Minuten.'; }
   $('planBar').style.width = n / order.length * 100 + '%';
   $('planGo').disabled = $('planSkip').disabled = !u;
-  $('weeks').replaceChildren(...Array.from({ length: 8 }, (_, w) => el('div', { className: 'card' }, el('h2', { textContent: 'Woche ' + (w + 1) }),
-    ...planWeek(w + 1).map(j => { const d = planDone[j];
-      return el('div', { className: 'unit' + (d ? ' done' : '') + (j === i ? ' next' : '') }, el('span', {}, d && d !== 'skip' && workouts.find(x => x.id === d)?.label || PLAN[j].text, PLAN[j].own && !d ? el('small', { textContent: ' selbst geändert' }) : ''), d ? el('button', { className: 'link', textContent: d === 'skip' ? 'übersprungen' : '✓ geschafft', title: 'Zuordnung ändern', onclick: () => tickUnit(j) }) : el('span', {}, j === i ? el('button', { className: 'link', textContent: 'Abhaken', onclick: () => tickUnit(j) }) : '', el('button', { className: 'link', textContent: 'Ändern', ariaLabel: 'Ändern: ' + PLAN[j].text, onclick: () => editUnit(j) }))); }))));
+  $('unitNow').hidden = !u; if (u) { $('unitPic').style.backgroundImage = 'url(bilder/art-' + (u.mode === 'interval' ? 'interval' : u.easy ? 'hr' : 'time') + '.jpg)'; $('unitName').textContent = u.text; $('unitSpot').textContent = planSpot(i) + (rested ? '' : '. Heute hast du schon eine geschafft, für heute reicht das.'); }
+  if (weekFor !== i) { weekFor = i; weekPick = u ? u.week : 8; }
+  $('planWeeks').replaceChildren(...Array.from({ length: 8 }, (_, w) => { const l = planWeek(w + 1), d = l.filter(j => j in planDone).length, b = el('button', { type: 'button', className: d === l.length ? 'full' : '', onclick: () => { weekPick = w + 1; renderPlan(); $('planWeeks').children[w].focus(); } }, 'Woche ' + (w + 1), el('small', { textContent: d === l.length ? '✓ geschafft' : d + ' von ' + l.length })); b.setAttribute('aria-pressed', weekPick === w + 1); return b; }));
+  $('weeks').replaceChildren(...Array.from({ length: 8 }, (_, w) => el('div', { className: 'week', hidden: weekPick !== w + 1 }, ...planWeek(w + 1).map((j, at) => {
+    const d = planDone[j], p = PLAN[j], mark = el('span', { className: 'tile' }, icon(d && d !== 'skip' ? 'check' : p.mode === 'interval' ? 'beat' : 'row'));
+    return el('div', { className: 'unit' + (d ? ' done' : '') + (j === i ? ' next' : '') }, el('div', { className: 'u1' }, mark, 'Einheit ' + (at + 1), j === i ? el('span', { className: 'tag', textContent: 'als Nächstes' }) : ''),
+      el('b', { textContent: d && d !== 'skip' && workouts.find(x => x.id === d)?.label || p.text }), p.own && !d ? el('small', { textContent: 'selbst geändert' }) : '',
+      el('div', { className: 'u2' }, ...(d ? [el('button', { className: 'link', textContent: d === 'skip' ? 'übersprungen' : '✓ geschafft', title: 'Zuordnung ändern', onclick: () => tickUnit(j) })] : [j === i ? el('button', { className: 'link', textContent: 'Abhaken', onclick: () => tickUnit(j) }) : '', el('button', { className: 'link', textContent: 'Ändern', ariaLabel: 'Ändern: ' + p.text, onclick: () => editUnit(j) })])));
+  }))));
+  if (!$('train').hidden) drawPhases();
 }
 $('planHard').onchange = e => { planCfg.hard = +e.target.value; savePlan(); toast('Plan gestellt auf: ' + HARD[planCfg.hard][0]); };
 $('planDays').onchange = e => { planCfg.days = settings.weekGoal = +e.target.value; store('settings', settings); savePlan(); fillSettings(); toast('Plan und Wochenziel: ' + planCfg.days + ' Trainings pro Woche'); };
@@ -1449,6 +1585,7 @@ function unitFields() { for (const l of $('unitBox').querySelectorAll('[data-u]'
 $('uMode').onchange = unitFields; $('uCancel').onclick = () => $('unitBox').close();
 $('uReset').onclick = () => { delete planCfg.own[editing]; $('unitBox').close(); savePlan(); };
 $('unitForm').onsubmit = e => { e.preventDefault(); const u = unitOk({ mode: $('uMode').value, goalMin: +$('uMin').value, rounds: +$('uRounds').value, work: +$('uWork').value, rest: +$('uRest').value, target: $('uTarget').value }, editing); if (!u) return; planCfg.own[editing] = u; $('unitBox').close(); savePlan(); toast('Gespeichert: ' + PLAN[editing].text); };
+$('unitEdit').onclick = () => { const i = planNext(); if (i >= 0) editUnit(i); };
 $('planLoad').onclick = $('planGo').onclick = () => state === 'idle' ? loadUnit() : toast('Erst das laufende Training beenden.');
 $('planSkip').onclick = () => { planDone[planNext()] = 'skip'; planIndex = null; store('plan', planDone); renderPlan(); };
 $('planReset').onclick = () => { if (confirm('Den Plan von vorne beginnen? Deine Trainings bleiben erhalten.')) { planDone = {}; planIndex = null; store('plan', planDone); fit = null; store('plan-fit', null); buildPlan(); renderPlan(); } };
@@ -1541,13 +1678,17 @@ async function drawJourney(km, next, stage) { // echter Flusslauf auf einem Reli
   const head = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px' }, el('h2', { textContent: stage[0] === PLACES[0] ? 'Etappe 1: Neckar' : 'Etappe 2: Rhein bis zur Nordsee', style: 'margin:0' }), el('div', { className: 'row', style: 'margin:0' }, kindBtn('Straßenkarte', 'street'), btn));
   $('map').replaceChildren(head, root, el('p', { textContent: 'Flusslauf © OpenStreetMap-Mitwirkende, Relief: Terrain Tiles (SRTM, EU-DEM)', style: 'font-size:12px;opacity:.65;margin:8px 0 0' }));
 }
+const stopRow = (p, km, next) => el('div', { className: 'stop' + (p.km <= km ? ' done' : '') + (p === next ? ' next' : '') }, el('i'), el('span', {}, p.name, ...(p === next ? [el('small', { textContent: 'in ' + num(p.km - km, 1) + ' km' })] : [])), el('span', { textContent: 'km ' + num(p.km, 1) }));
+const scenePic = m => { const at = m % 46000; return 'bilder/fluss-' + PICS.reduce((a, b) => Math.abs(b - at) < Math.abs(a - at) ? b : a) + '.jpg'; };
 function renderJourney() {
   const km = Math.min((totalDist() + (session?.dist ?? 0)) / 1000, PLACES.at(-1).km), next = PLACES.find(p => p.km > km);
   const stage = km < PLACES[MOUTH].km ? PLACES.slice(0, MOUTH + 1) : PLACES.slice(MOUTH);
   $('jTitle').textContent = next ? num(km, 1) + ' km gerudert, noch ' + num(next.km - km, 1) + ' km bis ' + next.name : 'Du hast die Nordsee erreicht!';
+  const to = next ? PLACES.indexOf(next) : PLACES.length - 1, prev = PLACES[Math.max(0, to - 1)];
+  $('jPic').style.backgroundImage = 'url(' + scenePic(km * 1000) + ')'; $('jNext').textContent = next ? next.name : 'Nordsee erreicht'; $('jIn').textContent = next ? 'in ' + num(next.km - km, 1) + ' km' : ''; $('jBar').style.width = (next ? (km - prev.km) / (next.km - prev.km) * 100 : 100) + '%';
   drawJourney(km, next, stage);
-  $('stations').replaceChildren(...STATIONS.map(p => el('div', { className: 'unit' + (p.km <= km ? ' done' : '') + (p === next ? ' next' : '') },
-    el('span', { textContent: (p.km <= km ? '✓ ' : '') + p.name }), el('span', { textContent: 'km ' + num(p.km, 1) }))));
+  $('stations').replaceChildren(...PLACES.map(p => stopRow(p, km, next)));
+  const n = $('stations').querySelector('.next'); if (n) $('stations').scrollTop = n.offsetTop - $('stations').offsetTop - 90;
 }
 
 /* ---------- Erfolge ---------- */
@@ -1673,10 +1814,10 @@ function refresh() { fitReady = true; buildPlan(); renderHome(); fillGhosts(); r
 const PICS = [1200, 5000, 9000, 11500, 15300, 20700, 25500, 31000, 38000, 44300]; // Szenen aus der 3D-Fahrt (bilder/), nach Metern ab Plochingen
 const icon = name => { const s = svg('svg', { class: 'ico', 'aria-hidden': 'true' }); s.append(svg('use', { href: '#i-' + name })); return s; };
 function renderHome() {
-  const m = totalDist() + (session?.dist ?? 0), km = m / 1000, to = PLACES.findIndex(p => p.km > km), next = PLACES[to], prev = PLACES[to - 1], at = m % 46000;
-  const pic = PICS.reduce((a, b) => Math.abs(b - at) < Math.abs(a - at) ? b : a);
-  $('hero').style.backgroundImage = 'url(bilder/fluss-' + pic + '.jpg)';
-  $('heroText').textContent = next ? num(km, 1) + ' km gerudert · noch ' + num(next.km - km, 1) + ' km bis ' + next.name : 'Du hast die Nordsee erreicht!';
+  const m = totalDist() + (session?.dist ?? 0), km = m / 1000, to = PLACES.findIndex(p => p.km > km), next = PLACES[to], prev = PLACES[to - 1];
+  $('hero').style.backgroundImage = 'url(' + scenePic(m) + ')';
+  $('heroKm').textContent = num(km, 1) + ' km'; $('heroLbl').hidden = !next; $('heroNext').textContent = next ? next.name : 'Nordsee erreicht!'; $('heroText').textContent = next ? 'in ' + num(next.km - km, 1) + ' km' : 'Du hast die ganze Reise geschafft.';
+  { const a = Math.max(0, (next ? to : PLACES.length) - 2); $('homeRoute').replaceChildren(...PLACES.slice(a, a + 5).map(p => stopRow(p, km, next))); }
   $('heroBar').style.width = (next ? (km - prev.km) / (next.km - prev.km) * 100 : 100) + '%';
   $('heroGo').lastChild.textContent = state !== 'idle' ? 'Zum laufenden Training' : workouts.length ? 'Weiter rudern' : 'Losrudern';
   const i = planNext(), u = PLAN[i], today = new Date().toDateString();
@@ -1684,7 +1825,11 @@ function renderHome() {
   $('nextText').textContent = !u ? 'So lange du magst' : [u.target ? u.target + ' Schläge pro Minute' : 'ohne Taktvorgabe', u.mode === 'interval' && u.rest + ' s Pause'].filter(Boolean).join(', ');
   $('nextNote').textContent = !u ? 'Den Trainingsplan hast du komplett geschafft. Stark!' : workouts.some(w => Object.values(planDone).includes(w.id) && new Date(w.date).toDateString() === today) ? 'Heute hast du schon eine Einheit geschafft. Für heute reicht das.' : planSpot(i);
   const mon = monday(new Date()), week = workouts.filter(w => +monday(w.date) === +mon), sum = k => week.reduce((a, w) => a + w[k], 0);
-  $('wTime').textContent = mmss(sum('time')) + (sum('time') < 3600 ? ' min' : ' h'); $('wDist').textContent = num(sum('dist') / 1000, 1) + ' km'; $('wStrokes').textContent = num(sum('strokes')); $('wCount').textContent = streaks().now + ' von ' + settings.weekGoal;
+  $('wTime').textContent = mmss(sum('time')) + (sum('time') < 3600 ? ' min' : ' h'); $('wDist').textContent = num(sum('dist') / 1000, 1) + ' km'; $('wStrokes').textContent = num(sum('strokes')); $('wKcal').textContent = num(sum('kcal')); $('wCount').textContent = streaks().now + ' von ' + settings.weekGoal; $('wBar').style.width = Math.min(100, streaks().now / settings.weekGoal * 100) + '%';
+  { // Vergleich mit der letzten Woche, aber nur bis zum gleichen Wochentag und zur gleichen Uhrzeit
+    const from = weekBack(mon), till = weekBack(new Date()), old = workouts.filter(w => new Date(w.date) >= from && new Date(w.date) <= till);
+    for (const [id, k] of [['wTime', 'time'], ['wDist', 'dist'], ['wStrokes', 'strokes'], ['wKcal', 'kcal']]) { const o = add(old, k), p = o ? Math.round((sum(k) / o - 1) * 100) : 0; $(id + 'D').textContent = !o ? '' : (p > 0 ? '+' : p < 0 ? '−' : '±') + num(Math.abs(p)) + ' % zur Vorwoche'; $(id + 'D').className = p > 0 ? 'up' : ''; $(id + 'D').title = 'Verglichen mit der letzten Woche bis zum gleichen Tag'; }
+  }
   $('lastList').replaceChildren(...workouts.slice(0, 4).map(w => { const t = el('span', { className: 'tile blue' }, icon('row')), d = new Date(w.date);
     return el('button', { className: 'last', onclick: () => openDetail(w) }, t, el('span', {}, el('b', { textContent: w.label === 'Frei' ? 'Frei rudern' : w.label }), el('small', { textContent: d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + num(w.dist / 1000, 1) + ' km' + (w.hrAvg ? ', Ø Puls ' + w.hrAvg : '') })), el('b', { textContent: mmss(w.time) }), icon('next')); }));
   if (!workouts.length) $('lastList').append(el('p', { className: 'note', textContent: 'Noch kein Training gespeichert. Nach deiner ersten Fahrt steht sie hier.' }));
@@ -1709,10 +1854,20 @@ function renderSpan() {
   const [name, a, b] = SPANS[span], at = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; }, from = at(a), to = at(b - 1), l = workouts.filter(w => { const d = new Date(w.date); return d >= from && d < to; }), rate = rateOf(l), hr = dayMean(l, w => w.hrAvg || 0);
   $('spanTime').textContent = mmss(add(l, 'time')); $('spanText').textContent = l.length ? (add(l, 'time') < 3600 ? 'Minuten in ' : 'Stunden in ') + count(l.length, 'Training', 'Trainings') : name === 'Heute' ? 'Heute noch nicht gerudert' : 'Kein Training in diesem Zeitraum';
   const days = Math.max(1, a - b + 1), facts = l.length ? [['Strecke', num(add(l, 'dist')) + ' m'], ['Schläge', num(add(l, 'strokes'))], ['Ø pro Minute', rate ? num(rate, 1) : '–'], ['Ø Puls', hr ? num(hr) : '–'], ['kcal', num(add(l, 'kcal'))], ...(days > 1 ? [['Ø pro Tag', mmss(Math.round(add(l, 'time') / days))]] : [])] : [];
-  $('spanFacts').replaceChildren(...facts.map(([t, v]) => el('div', {}, el('dt', { textContent: t }), el('dd', { textContent: v }))));
+  $('spanFacts').replaceChildren(...facts.map(([t, v]) => el('div', {}, icon({ Strecke: 'pin', 'Schläge': 'row', 'Ø pro Minute': 'beat', 'Ø Puls': 'heart', kcal: 'fire' }[t] ?? 'watch'), el('dt', { textContent: t }), el('dd', { textContent: v }))));
 }
+const PERIODS = [['Woche', 7, 'Minuten pro Tag'], ['Monat', 30, 'Minuten pro Tag'], ['Jahr', 0, 'Minuten pro Monat']]; let period = load('period', 1); if (!PERIODS[period]) period = 1; // für die beiden Kurven
 const openDays = new Set();
+/* Zielbild: das letzte Bild aus der 3D-Fahrt, steht groß oben im Verlauf. Es bleibt nur auf diesem Gerät. */
+function takePic(id) { try { const img = ride && !ride.loading && !rideDead && ride.photo(); if (img) localStorage.setItem(KEY + 'pic', JSON.stringify({ id, img, wild: ride.s > 55000 })); } catch (err) { console.warn('Zielbild nicht gespeichert', err); } }
+function renderPic() {
+  const p = load('pic', null), w = p && workouts.find(w => w.id === p.id), box = $('lastPic'); box.hidden = !w; if (!w) return;
+  const last = !workouts.some(o => new Date(o.date) > new Date(w.date)); box.style.backgroundImage = 'url(' + p.img + ')';
+  $('lpWhen').textContent = (last ? 'Dein letztes Training, ' : 'Dein letztes Zielbild, ') + new Date(w.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); $('lpName').textContent = w.label; $('lpCredit').textContent = p.wild ? '' : 'LGL, www.lgl-bw.de, dl-de/by-2-0 · © OpenStreetMap-Mitwirkende';
+  $('lpFacts').replaceChildren(...[[mmss(w.time), 'Zeit'], [num(w.strokes), 'Schläge'], [num(w.dist) + ' m', 'Strecke'], ...(w.hrAvg ? [[num(w.hrAvg), 'Ø Puls']] : [])].map(([b, t]) => el('div', {}, el('b', { textContent: b }), el('span', { textContent: t }))));
+}
 function renderHistory() {
+  renderPic();
   renderSpan();
   const mon = monday(new Date()), prev = weekBack(mon), inWeek = (w, m) => +monday(w.date) === +m;
   const total = list => [mmss(list.reduce((a, w) => a + w.time, 0)), count(list.length, 'Training', 'Trainings') + ', ' + num(list.reduce((a, w) => a + w.strokes, 0)) + ' Schläge'];
@@ -1725,11 +1880,15 @@ function renderHistory() {
   $('sum').replaceChildren(...tiles.map(([a, b, c]) => el('div', { className: 'card' }, el('span', { textContent: a }), el('b', { textContent: b }), el('small', { textContent: c }))));
   $('empty').hidden = workouts.length > 0; $('table').hidden = $('trends').hidden = !workouts.length;
   if (workouts.length && !$('history').hidden) {
-    const weeks = Array.from({ length: 12 }, (_, i) => { const m = weekBack(mon, 11 - i), v = workouts.filter(w => inWeek(w, m)).reduce((a, w) => a + w.time, 0) / 60; return { v, tip: 'Woche ab ' + shortDay(m) + ': ' + num(v) + ' Minuten', m }; });
-    chart($('cWeeks'), weeks, { type: 'bar', max: niceMax(Math.max(10, ...weeks.map(w => w.v))), ticks: [0, 4, 8, 11].map(i => [i, shortDay(weeks[i].m)]) });
-    const recent = byDay(workouts).slice(0, 30).reverse().map(l => ({ v: rateOf(l), l })).filter(d => d.v).map(d => ({ ...d, tip: dayKey(d.l[0].date) + ': Ø ' + num(d.v, 1) + (d.l.length > 1 ? ' aus ' + d.l.filter(rateOk).length + ' Trainings' : '') })), odd = workouts.filter(w => w.time > 0 && !rateOk(w)).length;
+    const [, lang, title] = PERIODS[period], day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    $('perPick').replaceChildren(...PERIODS.map(([t], i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { period = i; store('period', i); renderHistory(); $('perPick').children[i].focus(); } }); b.setAttribute('aria-pressed', i === period); return b; }));
+    const cols = lang ? Array.from({ length: lang }, (_, i) => { const a = new Date(day0), b = new Date(day0); a.setDate(a.getDate() - lang + 1 + i); b.setDate(b.getDate() - lang + 2 + i); return { a, b, t: lang > 7 ? shortDay(a) : a.toLocaleDateString('de-DE', { weekday: 'short' }), long: a.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) }; })
+      : Array.from({ length: 12 }, (_, i) => { const a = new Date(day0.getFullYear(), day0.getMonth() - 11 + i, 1); return { a, b: new Date(a.getFullYear(), a.getMonth() + 1, 1), t: a.toLocaleDateString('de-DE', { month: 'short' }), long: a.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }) }; });
+    const inside = workouts.filter(w => new Date(w.date) >= cols[0].a), bars = cols.map(c => { const v = inside.filter(w => new Date(w.date) >= c.a && new Date(w.date) < c.b).reduce((a, w) => a + w.time, 0) / 60; return { v, tip: c.long + ': ' + num(v) + ' Minuten' }; });
+    $('cWeeksT').textContent = title; chart($('cWeeks'), bars, { type: 'bar', max: niceMax(Math.max(10, ...bars.map(w => w.v))), ticks: (lang > 7 ? [0, 7, 14, 21, 29] : cols.map((_, i) => i)).map(i => [i, cols[i].t]) });
+    const recent = byDay(inside).reverse().map(l => ({ v: rateOf(l), l })).filter(d => d.v).map(d => ({ ...d, tip: dayKey(d.l[0].date) + ': Ø ' + num(d.v, 1) + (d.l.length > 1 ? ' aus ' + d.l.filter(rateOk).length + ' Trainings' : '') })), odd = inside.filter(w => w.time > 0 && !rateOk(w)).length;
     if (recent.length) chart($('cRates'), recent, { type: 'line', ...range(recent.map(r => r.v), 5), ticks: [...new Set([0, recent.length - 1])].map(i => [i, shortDay(recent[i].l[0].date)]) }); else $('cRates').replaceChildren();
-    $('rateNote').textContent = odd ? count(odd, 'Training', 'Trainings') + ' mit mehr als ' + RATE_MAX + ' Schlägen pro Minute ' + (odd === 1 ? 'zählt' : 'zählen') + ' hier nicht mit, das kann nicht stimmen.' : '';
+    $('rateNote').textContent = odd ? count(odd, 'Training', 'Trainings') + ' mit mehr als ' + RATE_MAX + ' Schlägen pro Minute ' + (odd === 1 ? 'zählt' : 'zählen') + ' hier nicht mit, das kann nicht stimmen.' : recent.length ? '' : 'Kein Training in diesem Zeitraum.';
   }
   renderHeart(); renderLoad();
   const row = cells => el('tr', {}, ...cells.map(([l, t]) => { const td = el('td', { textContent: t }); td.dataset.l = l; return td; }));
@@ -1825,6 +1984,7 @@ $('file').onchange = async e => {
 
 const VIEWS = { home: renderHome, train: renderPlan, plan: renderPlan, regatta: renderRegatta, journey: renderJourney, success: renderSuccess, history: renderHistory, prefs: fillSettings };
 const TITLES = { home: 'Bereit für deine nächste Etappe?', train: 'Training', plan: 'Training', regatta: 'Rennen', journey: 'Deine Ruderreise', history: 'Verlauf', success: 'Verlauf', prefs: 'Einstellungen' };
+const SUBS = { home: 'Vom Neckar bis zur Nordsee, Schlag für Schlag', train: 'Stell dir dein Training zusammen', plan: 'Dein 8-Wochen-Plan für mehr Ausdauer und Tempo', regatta: 'Gegen Computergegner, deine Bestzeit oder um den Aufstieg', journey: 'Dein Weg von Plochingen bis zur Nordsee', history: 'Deine Ruderleistungen im Überblick', success: 'Wochenziel, Serie und Abzeichen', prefs: 'Ton, Fahrt und Geräte, wie du es magst' };
 const TABS = [[['train', 'Neues Training'], ['plan', 'Trainingsplan']], [['history', 'Trainings'], ['success', 'Erfolge']]];
 function show(view) {
   if (finale && view !== 'train') endFinale();
@@ -1833,21 +1993,30 @@ function show(view) {
   const tabs = TABS.find(t => t.some(([id]) => id === view)), main = tabs ? tabs[0][0] : view;
   for (const b of document.querySelectorAll('nav button')) b.dataset.view === main ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   $('title').textContent = view === 'train' && finale ? finale.done ? 'Geschafft!' : 'Im Ziel' : view === 'train' && state !== 'idle' ? session?.rc ? 'Rennen läuft' : 'Training läuft' : TITLES[view];
+  $('sub').textContent = SUBS[view];
   $('tabs').hidden = !tabs || view === 'train' && (state !== 'idle' || !!finale);
   if (tabs) $('tabs').replaceChildren(...tabs.map(([id, text]) => { const b = el('button', { textContent: text }); b.dataset.view = id; b.setAttribute('aria-pressed', id === view); return b; }));
   VIEWS[view]();
   scrollTo(0, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+let topic = 'ton';
+function showTopic(t) { topic = t; for (const b of $('prefNav').children) b.setAttribute('aria-pressed', b.dataset.topic === t); for (const p of document.querySelectorAll('.topic')) p.hidden = p.dataset.topic !== t; }
+$('prefNav').onclick = e => { const b = e.target.closest('button'); if (b) showTopic(b.dataset.topic); }; showTopic(topic);
+/* Geräte: dieselben Knöpfe wie oben rechts, mit dem Stand in Worten */
+function gears() {
+  $('gRow').textContent = connected ? 'Verbunden' : $('connText').textContent || 'Nicht verbunden'; $('gRowGo').textContent = connected ? 'Trennen' : 'Verbinden'; $('gRowGo').disabled = !connected && $('connect').disabled; $('gHr').textContent = hrOn ? 'Verbunden' : $('hrText').textContent || 'Nicht verbunden'; $('gHrGo').hidden = hrOn; $('gHrGo').disabled = $('hrConnect').disabled;
+}
+$('gRowGo').onclick = () => $(connected ? 'unlink' : 'connect').click(); $('gHrGo').onclick = () => $('hrConnect').click(); new MutationObserver(gears).observe($('conn'), { subtree: true, childList: true, characterData: true, attributes: true }); gears();
 let resizeTimer;
-addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!$('home').hidden) renderHome(); if (!$('history').hidden) renderHistory(); if (!$('journey').hidden) renderJourney(); if ($('detail').open) openDetail(shown); }, 150); });
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!$('home').hidden) renderHome(); if (!$('train').hidden && !$('setup').hidden) drawPhases(); if (!$('history').hidden) renderHistory(); if (!$('journey').hidden) renderJourney(); if ($('detail').open) openDetail(shown); }, 150); });
 
 /* ---------- Simulierte Geräte: gleiche Pakete wie das echte Q1S ---------- */
-let demoRate = 26;
+let demoRate = 26, demoTimer = 0;
 function startDemo() {
   let t = 80, exact = 34;
   setConn(true, 'Demo-Rudergerät', false);
-  setInterval(() => {
+  clearInterval(demoTimer); demoTimer = setInterval(() => {
     const rate = demoRate + 3 * Math.sin(t / 25);
     t++; exact += rate / 60;
     const strokes = Math.floor(exact), d = strokes * 5, k = Math.round(strokes / 7), p = Math.round(rate * 5.3), q = Math.round(5000 / rate);

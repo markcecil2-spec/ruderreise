@@ -303,7 +303,7 @@ const Fluss = (() => {
   /* Bilder für das Teststück vor dem Start entpacken */
   const BILD = {}; async function prep() { if (!window.UFER || BILD.blatt) return; await Promise.all(Object.entries(UFER.img).map(async ([k, v]) => { BILD[k] = await createImageBitmap(new Blob([bytes(v)], { type: 'image/webp' }), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); })); }
 
-  function create(canvas, map) {
+  function create(canvas, map, river) {
     THREE.ShaderChunk.fog_fragment = NEBEL; NOISE.t ??= noiseTex(); WAVE.t ??= waveTex(); DETAIL.t ??= detailTex();
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.info.autoReset = false;
@@ -746,11 +746,11 @@ const Fluss = (() => {
     const bend = m => patch(m, U, [['#include <common>', '#include <common>\nuniform float t;'], ['#include <begin_vertex>', '#include <begin_vertex>\ntransformed.x += sin(t * 24. - position.z * 4.2) * (.02 + .16 * pow(max(position.z + .35, 0.), 1.6));']], []);
     const fishM = bend(new THREE.MeshPhysicalMaterial({ vertexColors: true, map: scaleTex, roughness: .26, metalness: .3, clearcoat: 1, clearcoatRoughness: .1, side: 2 })), eyeM = bend(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .08, clearcoat: 1 }));
     const fish = Array.from({ length: 3 }, (_, i) => { const m = new THREE.Mesh(fishGeo, fishM); m.add(new THREE.Mesh(eyeGeo, eyeM)); m.scale.setScalar([.8, .62, .7][i]); m.visible = false; m.castShadow = true; scene.add(m); return m; });
-    let fishIn = 6;
-    function jump(f, s, d) { const q = side(s, d), a = Math.random() * 6.28; Object.assign(f.userData, { t: 0, y0: lev(s), x: q.x, z: q.z, vx: Math.cos(a) * 1.9, vz: Math.sin(a) * 1.9, vy: 4.4 + Math.random() * .9 }); f.visible = true; ripple(q.x - O.x, q.z - O.z, 1.2); spray(q.x - O.x, lev(s) + .1, q.z - O.z, 12, 2.4); api.onFish?.(); }
+    let fishIn = 6; const plop = (x, z, out) => { const dx = x - camera.position.x, dz = z - camera.position.z, d = Math.hypot(dx, dz) || 1, e = camera.matrixWorld.elements; api.onFish?.(clamp(11 / d, .15, 1), clamp((dx * e[0] + dz * e[2]) / d, -1, 1) * .7, out); }; // je weiter weg, desto leiser
+    function jump(f, s, d) { const q = side(s, d), a = Math.random() * 6.28; Object.assign(f.userData, { t: 0, y0: lev(s), x: q.x, z: q.z, vx: Math.cos(a) * 1.9, vz: Math.sin(a) * 1.9, vy: 4.4 + Math.random() * .9 }); f.visible = true; ripple(q.x - O.x, q.z - O.z, 1.2); spray(q.x - O.x, lev(s) + .1, q.z - O.z, 12, 2.4); plop(q.x - O.x, q.z - O.z, true); }
     function swim(dt) {
       if ((fishIn -= dt) < 0) { fishIn = 11 + Math.random() * 18; const s = st.s + 9 + Math.random() * 11, d = (Math.random() < .5 ? -1 : 1) * (3.8 + Math.random() * 6), n = Math.random() < .3 ? 3 : 1; for (let i = 0; i < n; i++) jump(fish[i], s + i * 1.6, d + i * .7); }
-      for (const f of fish) if (f.visible) { const u = f.userData; u.t += dt; const y = u.vy * u.t - 4.9 * u.t * u.t - .15; f.position.set(u.x - O.x + u.vx * u.t, u.y0 + y, u.z - O.z + u.vz * u.t); f.rotation.set(Math.atan2(u.vy - 9.8 * u.t, 1.9), Math.atan2(-u.vx, -u.vz), Math.sin(u.t * 5 + u.x) * .5, 'YXZ'); if (y < -.2 && u.t > .3) { f.visible = false; ripple(f.position.x, f.position.z, 1.4); spray(f.position.x, u.y0 + .1, f.position.z, 16, 2.3); } }
+      for (const f of fish) if (f.visible) { const u = f.userData; u.t += dt; const y = u.vy * u.t - 4.9 * u.t * u.t - .15; f.position.set(u.x - O.x + u.vx * u.t, u.y0 + y, u.z - O.z + u.vz * u.t); f.rotation.set(Math.atan2(u.vy - 9.8 * u.t, 1.9), Math.atan2(-u.vx, -u.vz), Math.sin(u.t * 5 + u.x) * .5, 'YXZ'); if (y < -.2 && u.t > .3) { f.visible = false; ripple(f.position.x, f.position.z, 1.4); spray(f.position.x, u.y0 + .1, f.position.z, 16, 2.3); plop(f.position.x, f.position.z, false); } }
       const L = me ? me.root.position.y - 1 : 0; let any = 0; DR.forEach((d, i) => { if (d.on) { d.v.y -= 9.8 * dt; d.p.addScaledVector(d.v, dt); if (d.v.y < 0 && d.p.y < L + .98) { d.on = false; if (d.r > .012 && Math.random() < .25) ripple(d.p.x, d.p.z, .12); } any = i + 1; } M4.makeScale(d.on ? d.r : 0, d.on ? d.r * 1.25 : 0, d.on ? d.r : 0).setPosition(d.p); drops.setMatrixAt(i, M4); }); drops.count = any; drops.instanceMatrix.needsUpdate = true;
     }
     const crew = (x, y, z, shirt) => limbs(shirt, 0x2c3440, x, y - .5, z).slice(2);
@@ -1037,7 +1037,7 @@ const Fluss = (() => {
     }
     function setLevel(n) { st.level = n; sun.castShadow = n > 0; const M = n > 2 ? 4096 : 2048; if (sun.shadow.mapSize.x !== M) { sun.shadow.mapSize.set(M, M); sun.shadow.map?.dispose(); sun.shadow.map = null; } renderer.setPixelRatio(n > 2 ? clamp(devicePixelRatio || 1, 1.35, 2) : Math.min(devicePixelRatio || 1, n > 1 ? 1.5 : n ? 1.2 : 1)); treesAt = null; grassAt = -1e9; }
     function watch(ms) { if (!st.auto || !st.level || ms > 250) return; st.slow += ms; if (++st.count < 110) return; if (st.slow / st.count > 28) setLevel(st.level - 1); st.slow = st.count = 0; } // zu langsam: erst Spiegelung, dann Schatten abschalten
-    function frame(t) { const ms = t - lastT, dt = clamp(ms / 1000 || 0, 0, .1); lastT = t; if (!fit()) return; if (manage(st.s) || queue.length) st.slow = st.count = 0; else watch(ms); step(dt); draw(); api.draws++; if (api.draws % 20 === 1) drawMap(); }
+    function frame(t) { const ms = t - lastT, dt = clamp(ms / 1000 || 0, 0, .1); lastT = t; if (!fit()) return; if (manage(st.s) || queue.length) st.slow = st.count = 0; else watch(ms); step(dt); draw(); api.draws++; if (api.draws % 20 === 1) { drawRiver(); drawMap(); } }
 
     /* Wasserfall am erfundenen Fluss */
     if (TR) for (const F of TR.falls) { const P = [], T = [], I = []; let v = 0; F.forEach(([x, y, z], i) => { const a = F[Math.max(0, i - 1)], b = F[Math.min(F.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, rx = -(b[2] - a[2]) / L, rz = (b[0] - a[0]) / L; if (i) v += Math.hypot(x - F[i - 1][0], y - F[i - 1][1], z - F[i - 1][2]); const w = 2.3 + 1.5 * hash(i >> 2, 61); for (const u of [-1, -.5, 0, .5, 1]) { P.push(x + rx * w * u, y + .32 + .25 * (1 - u * u), z + rz * w * u); T.push(u, v); } if (i) for (let j = 0; j < 4; j++) { const q = i * 5 + j, p = q - 5; I.push(p, q, p + 1, p + 1, q, q + 1); } });
@@ -1047,22 +1047,41 @@ const Fluss = (() => {
 
     /* Kleine Karte */
     let nMin = 0, nMap = 0, X0, X1, Z0, Z1; function mapOf(a, b) { nMin = a / STEP; nMap = Math.floor(b / STEP); X0 = Z0 = 1e9; X1 = Z1 = -1e9; for (let i = nMin; i <= nMap; i++) { X0 = Math.min(X0, PX[i]); X1 = Math.max(X1, PX[i]); Z0 = Math.min(Z0, PZ[i]); Z1 = Math.max(Z1, PZ[i]); } } mapOf(0, END);
-    const dotOn = (g, [x, y], r, c) => { g.fillStyle = c; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); };
-    function overview(g, x, y, W, H, r) {
-      const k = Math.min((W - 24) / (X1 - X0), (H - 24) / (Z1 - Z0)), at = (a, b) => [x + W / 2 + (a - (X0 + X1) / 2) * k, y + H / 2 + (b - (Z0 + Z1) / 2) * k], i = clamp(Math.round(st.s / STEP), nMin, nMap), line = (a, b, c) => { g.strokeStyle = c; g.beginPath(); for (let j = a; j <= b; j += nMin ? 2 : 20) g.lineTo(...at(PX[j], PZ[j])); g.stroke(); };
-      g.lineWidth = r * .6; g.lineJoin = g.lineCap = 'round'; line(nMin, nMap, '#dfeaee'); line(nMin, i, '#7fc36b'); if (st.lead !== null) { const p = pos(clamp(st.gs, nMin * STEP, nMap * STEP)); dotOn(g, at(p.x, p.z), r, '#e5342b'); } dotOn(g, at(PX[i], PZ[i]), r, '#ffb937');
+    // Zeichenfläche in echter Bildschirmgröße; null, solange sie nicht zu sehen ist
+    function sheet(c) { const w = c.clientWidth, h = c.clientHeight, q = Math.min(2, devicePixelRatio || 1); if (!w || !h) return null; if (c.width !== Math.round(w * q) || c.height !== Math.round(h * q)) { c.width = Math.round(w * q); c.height = Math.round(h * q); } const g = c.getContext('2d'); g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = g.lineCap = 'round'; return { g, w, h }; }
+    const ME = '#ffb937', FOE = '#ff5a4d', FONT = 'system-ui, sans-serif';
+    const spotOn = (g, [x, y], r, c) => { g.save(); g.shadowColor = 'rgba(6,26,21,.7)'; g.shadowBlur = r; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r + 2, 0, 7); g.fill(); g.restore(); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    // Großer Fluss am rechten Rand, ohne Hintergrund: ganze Strecke, gefahrener Teil hell, wenige Orte in matter Schrift
+    const CITIES = [[0, 'Plochingen'], [9250, 'Esslingen'], [20400, 'Bad Cannstatt'], [31690, 'Remseck'], [45100, 'Marbach']];
+    function drawRiver() {
+      if (!river) return; river.hidden = !!st.field; const c = sheet(river); if (!c) return; const { g, w, h } = c, small = w < 200, F = small ? 11 : clamp(w / 21, 13, 19), side = small ? 8 : 16, wide = small ? 4 : clamp(w / 48, 5, 9);
+      const wild = nMin > 0, DX = wild ? Z1 - Z0 : X1 - X0, DZ = wild ? X1 - X0 : Z1 - Z0, k = Math.min((w - side * 2) / DX, (h - F * 3) / DZ), ox = w - side - DX * k - (wild ? F * 3 : 0), oy = (h - DZ * k) / 2, at = i => wild ? [ox + (PZ[i] - Z0) * k, oy + (X1 - PX[i]) * k] : [ox + (PX[i] - X0) * k, oy + (PZ[i] - Z0) * k], // das Tal liegt quer und wird aufgestellt
+        here = clamp(Math.round(st.s / STEP), nMin, nMap), skip = nMin ? 2 : 16;
+      const line = (a, b, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let j = a; j < b; j += skip) g.lineTo(...at(j)); g.lineTo(...at(b)); g.stroke(); };
+      g.save(); g.shadowColor = 'rgba(6,26,21,.55)'; g.shadowBlur = wide * 1.6; line(nMin, nMap, 'rgba(236,246,249,.5)', wide); g.restore(); if (here > nMin) line(nMin, here, 'rgba(255,214,130,.85)', wide * .62);
+      g.font = `600 ${F}px ${FONT}`; g.textBaseline = 'middle'; const names = nMin ? [[T0, 'Start'], [endOf(T0), 'Ziel']] : CITIES;
+      for (const [s, n] of names) {
+        const [x, y] = at(clamp(Math.round(s / STEP), nMin, nMap)); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(x, y, wide * .5, 0, 7); g.fill();
+        const tw = g.measureText(n).width, gap = wide + 6, left = x - gap - tw > 2 && x > w * .3 || x + gap + tw > w - 2, X = left ? Math.max(2, x - gap - tw) : x + gap, Y = clamp(y, F, h - F); g.save(); g.shadowColor = 'rgba(6,26,21,.8)'; g.shadowBlur = 5; g.fillStyle = 'rgba(255,255,255,.72)'; g.fillText(n, X, Y); g.restore();
+      }
+      if (st.lead !== null) spotOn(g, at(clamp(Math.round(st.gs / STEP), nMin, nMap)), small ? 3.5 : 5, FOE); spotOn(g, at(here), small ? 5 : 7.5, ME);
     }
+    // Boot von oben, Bug nach rechts
+    function shell(g, [x, y], a, l, c, bold) {
+      g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6; for (const q of [-1, 1]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(-l * .16, q * l * .5); g.stroke(); g.fillStyle = c; g.beginPath(); g.ellipse(-l * .17, q * l * .53, 2, l * .1, 0, 0, 7); g.fill(); }
+      g.shadowColor = 'rgba(0,20,25,.6)'; g.shadowBlur = 5; g.fillStyle = c; g.beginPath(); g.moveTo(l * .62, 0); g.quadraticCurveTo(0, -l * .2, -l * .55, 0); g.quadraticCurveTo(0, l * .2, l * .62, 0); g.fill(); g.shadowBlur = 0; g.strokeStyle = '#fff'; g.lineWidth = bold ? 1.8 : 1; g.stroke(); g.restore();
+    }
+    // Gegnerkarte: der Fluss von oben, gedreht, sodass es immer nach rechts vorwärts geht
     function drawMap() {
-      const g = map.getContext('2d'), W = map.width, H = map.height; g.clearRect(0, 0, W, H); if (st.field) { // Rennen: alle Boote rund um das eigene
-        const L = st.field.map(q => q.s), half = clamp(Math.max(...L.map(s => Math.abs(s - st.s))) * 1.25, 45, 600), k = Math.min(W, H) / 2 / half * .95, m = pos(st.s), at = p => [W / 2 + (p.x - m.x) * k, H / 2 + (p.z - m.z) * k];
-        g.lineJoin = g.lineCap = 'round'; g.lineWidth = Math.max(10, 56 * k); g.strokeStyle = 'rgba(120,175,200,.85)'; g.beginPath(); for (let s = st.s - half * 2; s <= st.s + half * 2; s += half / 15) g.lineTo(...at(pos(s))); g.stroke();
-        st.field.forEach((q, i) => dotOn(g, at(side(q.s, LANE[i])), 10, '#e5342b')); dotOn(g, at(m), 13, '#ffb937'); return;
-      } if (st.lead === null) return overview(g, 0, 0, W, H, 8);
-      const half = clamp(Math.abs(st.s - st.gs) * 1.7, 38, 4000), k = Math.min(W, H) / 2 / half * .95, mid = (st.s + st.gs) / 2, m = pos(mid), at = p => [W / 2 + (p.x - m.x) * k, H / 2 + (p.z - m.z) * k]; // Ausschnitt passt sich dem Abstand an
-      g.lineJoin = g.lineCap = 'round'; g.lineWidth = Math.max(6, 62 * k); g.strokeStyle = 'rgba(120,175,200,.85)'; g.beginPath(); for (let s = mid - half * 2; s <= mid + half * 2; s += half / 15) g.lineTo(...at(pos(s))); g.stroke();
-      const a = at(side(st.gs, -7)), b = at(side(st.s, 0)); dotOn(g, a, 13, '#e5342b'); dotOn(g, b, 13, '#ffb937'); g.font = '700 26px system-ui, sans-serif'; g.lineWidth = 6; g.strokeStyle = 'rgba(20,34,26,.85)'; g.fillStyle = '#fff';
-      const flip = b[1] < a[1] ? 1 : -1; for (const [t, p, o] of [['Du', b, -flip], ['Gegner', a, flip]]) { g.textAlign = p[0] > W * .7 ? 'right' : p[0] < W * .3 ? 'left' : 'center'; const y = clamp(p[1] + o * 32 + 9, 26, H - 8); g.strokeText(t, p[0], y); g.fillText(t, p[0], y); }
-      g.fillStyle = 'rgba(20,34,26,.72)'; g.fillRect(W - 132, 0, 132, 104); overview(g, W - 132, 0, 132, 104, 5);
+      const duel = st.lead !== null, L = st.field ? st.field.map((q, i) => [q.s, LANE[i]]) : duel ? [[st.gs, -7]] : null; map.hidden = !L; if (!L) return;
+      const c = sheet(map); if (!c) return; const { g, w, h } = c, small = w < 200, top = small ? 30 : 46, all = [st.s, ...L.map(q => q[0])], lo = Math.min(...all), hi = Math.max(...all), mid = (lo + hi) / 2, half = clamp((hi - lo) * .72, 34, 4500), k = w / 2 / half, m = pos(mid), p0 = pos(mid - half * .8), p1 = pos(mid + half * .8), A = -Math.atan2(p1.z - p0.z, p1.x - p0.x), ca = Math.cos(A), sa = Math.sin(A), cy = top + (h - top) * .5;
+      const at = p => { const x = (p.x - m.x) * k, z = (p.z - m.z) * k; return [w / 2 + x * ca - z * sa, cy + x * sa + z * ca]; }, W = clamp(58 * k, small ? 12 : 18, (h - top) * .62), way = (col, lw, dash = []) => { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); for (let i = -36; i <= 36; i++) g.lineTo(...at(pos(mid + half * i / 24))); g.stroke(); g.setLineDash([]); };
+      g.save(); g.beginPath(); g.rect(0, top - 6, w, h - top + 6); g.clip(); way('rgba(150,184,112,.55)', W + 10); way('#2f7f97', W); way('rgba(120,196,214,.35)', W * .55); way('rgba(255,255,255,.35)', 1.2, [7, 9]); 
+      const lane = d => st.field ? d / 15 * W * .4 : clamp(d * k, -W * .3, W * .3), boat = (s, d, col, bold) => { const p = pos(s), [x, y] = at(p), a = Math.atan2(p.dz, p.dx) + A, o = lane(d); return [[x - Math.sin(a) * o, y + Math.cos(a) * o], a, col, bold]; }, size = small ? 17 : 26, own = boat(st.s, duel && !st.field ? 7 : 0, ME, true), rest = L.map(([s, d]) => boat(s, d, FOE));
+      for (const b of [...rest, own]) shell(g, b[0], b[1], size * (st.field ? .62 : 1), b[2], b[3]); g.restore();
+      const gap = Math.round(st.field ? st.s - Math.max(...L.map(q => q[0])) : st.lead), place = 1 + L.filter(q => q[0] > st.s).length, a = st.field ? 'Platz ' + place + ' von ' + (L.length + 1) : gap > 0 ? 'Du führst' : gap < 0 ? 'Gegner führt' : 'Gleichauf', b = (gap > 0 ? '+' : gap < 0 ? '\u2212' : '') + Math.abs(gap).toLocaleString('de-DE') + ' m', f = small ? 11.5 : 17, pad = small ? 9 : 16;
+      g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.font = `600 ${f}px ${FONT}`; g.textAlign = 'left'; g.fillText(a, pad, top / 2 + 1); g.textAlign = 'right'; g.font = `800 ${f * 1.2}px ${FONT}`; g.fillStyle = gap >= 0 ? '#ffd37a' : '#ffa79e'; g.fillText(b, w - pad, top / 2 + 1); g.textAlign = 'left';
+      if (!small) { g.font = `600 13px ${FONT}`; let x = pad; for (const [col, t] of [[ME, 'Du'], [FOE, 'Gegner']]) { g.fillStyle = col; g.beginPath(); g.arc(x + 5, h - 14, 5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText(t, x + 15, h - 13); x += 24 + g.measureText(t).width + 10; } }
     }
     const marks = [...STRECKE.bridges.filter(b => b.n).map(b => [b.s, b.n]), ...STRECKE.places, ...STRECKE.locks].filter(m => m[0] < endOf(m[0])).sort((a, b) => a[0] - b[0]);
     function go(s) { ahead(); st.tr = null;  { const a = startOf(s), b = endOf(s); if (a !== nMin * STEP) { mapOf(a, b); if (RICH) U.uZ.value.set(...ZC[a ? 1 : 0]); } s = clamp(s, a + 5, b); } st.s = st.target = s; snap = true; FLUG.seen.clear(); FLUG.last = -1e9; FLUG.rest = 20; wantAt = -1e9; actorsAt = -1e9; treesAt = null; manage(s); launch(traffic[0], 170); launch(traffic[1], 420); launch(traffic[2], 260); launch(traffic[3], 95); traffic.slice(4).forEach((b, i) => launch(b, [115, 240, 350, 60, 480][i])); traffic[0].d = traffic[1].d = -13; traffic[0].dir = traffic[1].dir = -1; }
@@ -1072,6 +1091,8 @@ const Fluss = (() => {
       jump: go, level: setLevel, quality(q) { st.auto = q === 'auto'; st.slow = st.count = 0; setLevel(st.auto ? 2 : clamp(+q || 0, 0, 3)); }, sky: setMood, fade: fadeMood, get mood() { return mood; }, get zone() { return WALD; }, moodNow,
       look(o) { lookNow = o; if (me) fitOut(); },
       start() { if (!st.on) { st.on = true; lastT = performance.now(); requestAnimationFrame(loop); } }, stop() { st.on = false; }, set halt(on) { st.halt = on; }, get halt() { return !!st.halt; }, get me() { return me; },
+      // Foto des aktuellen Bildes als JPEG, direkt nach dem Zeichnen abgegriffen
+      photo() { if (!fit()) return null; draw(); const a = canvas.width, b = canvas.height, tall = a < b * 1.2, w = tall ? 1000 : 1600, h = tall ? 1100 : 760, k = Math.max(w / a, h / b), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, (w - a * k) / 2, (h - b * k) * (tall ? .85 : .5), a * k, b * k); return c.toDataURL('image/jpeg', .82); },
       nextView() { change((st.view + 1) % 5, 1.8); return st.view; }, set kino(on) { if (on === !!st.kino) return; st.kino = on; st.shot = 0; st.shotT = 0; change(on ? SHOTS[0][0] : 0, on ? 3 : 1.8); }, get kino() { return !!st.kino; },
       next() { if (FLUG.now) return FLUG.now.n ? FLUG.now.n : ''; if (V.auto?.mark) return ''; const m = marks.find(m => m[0] > st.s + 5 && dream(m[0]) === dream(st.s)); return m ? m[1] + ' in ' + Math.max(10, Math.round((m[0] - st.s) / 10) * 10).toLocaleString('de-DE') + ' m' : ''; },
       get loading() { return !me || !tileAt(pos(st.s).x, pos(st.s).z); }, get s() { return st.s; }, get state() { return st; }, get traffic() { return traffic; }, get pending() { return queue.length + busy.size + ready.length; }, get tiles() { return tiles; },
