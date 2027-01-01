@@ -415,7 +415,7 @@
       <div><div class="weeks" id="weeks"></div>
         <div class="card" style="margin:16px 0 0"><h2>Plan einstellen</h2>
           <div class="set"><div><b>Trainings pro Woche</b><small>Ab 4 kommen lockere Einheiten dazu.</small></div><select id="planDays"><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-          <div class="set"><div><b>Schwierigkeit</b><small>Ändert Dauer, Runden, Pausen und Takt.</small></div><select id="planHard"><option value="0">Sehr leicht</option><option value="1">Leicht</option><option value="2">Normal</option><option value="3">Schwer</option><option value="4">Sehr schwer</option></select></div>
+          <div class="set"><div><b>Schwierigkeit</b><small>Ändert Dauer, Runden, Pausen und Takt.</small></div><select id="planHard"><option value="0">Sehr leicht</option><option value="1">Leicht</option><option value="2">Normal</option><option value="3">Schwer</option><option value="4">Sehr schwer</option><option value="5">Extrem</option><option value="6">Wahnsinn</option></select></div>
           <div class="set"><div><b>An meinen Verlauf anpassen</b><small>Der Plan richtet sich nach deinen letzten Trainings.</small></div><button type="button" class="switch" role="switch" data-s="autoPlan" aria-label="An meinen Verlauf anpassen"></button><select id="autoPlan" hidden><option value="on">an</option><option value="off">aus</option></select></div>
           <div class="row" style="margin-top:8px"><button class="btn" id="planReset">Plan neu beginnen</button><button class="btn" id="planOwn" hidden>Eigene Änderungen zurücksetzen</button></div>
           <p class="note">Die Schwierigkeit ändert Dauer, Runden, Pausen und Takt. Die lockeren Einheiten bleiben immer ruhig. Erledigte Einheiten bleiben abgehakt, selbst geänderte bleiben, wie du sie eingestellt hast.</p>
@@ -1473,10 +1473,10 @@ const BASE = [
 // Nummer 0 bis 23: drei Haupteinheiten pro Woche. Ab 24: je Woche drei lockere Zusatzeinheiten, für 4 bis 6 Trainings pro Woche.
 for (let w = 0; w < 8; w++) for (const f of [.75, .7, .6]) BASE.push({ mode: 'time', goalMin: Math.round(BASE[w * 3].goalMin * f), target: 20, easy: true });
 // Schwierigkeit: Umfang mal Faktor, Pause in Sekunden und Takt dazu
-const HARD = [['Sehr leicht', .6, 30, -4], ['Leicht', .8, 15, -2], ['Normal', 1, 0, 0], ['Schwer', 1.3, -15, 2], ['Sehr schwer', 1.7, -25, 3]];
+const HARD = [['Sehr leicht', .6, 30, -4], ['Leicht', .8, 15, -2], ['Normal', 1, 0, 0], ['Schwer', 1.3, -15, 2], ['Sehr schwer', 1.7, -25, 3], ['Extrem', 2.2, -35, 4], ['Wahnsinn', 2.8, -40, 5]];
 const LIMITS = { goalMin: [1, 300], rounds: [1, 50], work: [10, 1800], rest: [10, 1800], target: [16, 40] };
 const unitOk = (u, i) => { if (!u || !BASE[i] || !['time', 'interval'].includes(u.mode)) return null; const o = { mode: u.mode }; for (const k of u.mode === 'time' ? ['goalMin'] : ['rounds', 'work', 'rest']) { if (!Number.isFinite(+u[k]) || !u[k]) return null; o[k] = clamp(Math.round(u[k]), ...LIMITS[k]); } o.target = u.target === '' ? '' : clamp(Math.round(u.target) || 24, ...LIMITS.target); return o; };
-const cleanPlan = p => ({ hard: HARD[p?.hard] ? +p.hard : 2, days: [3, 4, 5, 6].includes(p?.days) ? p.days : 5, own: Object.fromEntries(Object.entries(p?.own ?? {}).map(([i, u]) => [i, unitOk(u, i)]).filter(e => e[1])) });
+const cleanPlan = p => ({ hard: HARD[p?.hard] ? +p.hard : 2, days: [3, 4, 5, 6].includes(p?.days) ? p.days : 5, gone: Array.isArray(p?.gone) ? p.gone.filter(i => BASE[i]?.easy) : null, own: Object.fromEntries(Object.entries(p?.own ?? {}).map(([i, u]) => [i, unitOk(u, i)]).filter(e => e[1])) });
 let planCfg = cleanPlan(load('plan-cfg', null)), PLAN = [];
 /* Plan an den Verlauf anpassen: Der Anfangswert kommt aus den letzten Trainings, danach lernt er mit jedem Training ein kleines Stück dazu */
 let fit = load('plan-fit', null); // f und beat gelten für „Normal“, die Schwierigkeit kommt in buildPlan dazu
@@ -1503,22 +1503,26 @@ function fitPlan() {
 }
 function buildPlan() {
   let [, f, pause, beat] = HARD[planCfg.hard]; fitNow = fitReady ? fitPlan() : null; if (fitNow?.f) { f *= fitNow.f; beat += fitNow.beat; }
+  const top = planCfg.hard > 4; // ab „Extrem“ liegen auch die Obergrenzen höher
   PLAN = BASE.map((b, i) => {
     const own = planCfg.own[i], u = own ? { ...own } : b.easy ? { ...b, goalMin: clamp(Math.round(b.goalMin * Math.min(f, 1.4)), 5, 40), target: Math.min(24, b.target + beat) } // locker bleibt locker
-      : b.mode === 'time' ? { ...b, goalMin: clamp(Math.round(b.goalMin * f), 5, 60), target: b.target + beat } : { ...b, rounds: clamp(Math.round(b.rounds * f), 2, 12), rest: b.rest + pause, target: b.target + beat };
-    u.target = String(u.target); u.target = u.target && String(clamp(+u.target, 16, 36)); u.own = !!own; u.week = Math.floor(i % 24 / 3) + 1; const t = u.target ? ', Takt ' + u.target : '';
+      : b.mode === 'time' ? { ...b, goalMin: clamp(Math.round(b.goalMin * f), 5, top ? 90 : 60), target: b.target + beat } : { ...b, rounds: clamp(Math.round(b.rounds * f), 2, top ? 20 : 12), rest: b.rest + pause, target: b.target + beat };
+    u.target = String(u.target); u.target = u.target && String(clamp(+u.target, 16, top ? 38 : 36)); u.own = !!own; u.week = Math.floor(i % 24 / 3) + 1; const t = u.target ? ', Takt ' + u.target : '';
     u.text = u.mode === 'time' ? count(u.goalMin, 'Minute', 'Minuten') + (b.easy && !own ? ' ganz locker' : ' gleichmäßig') + t : `${u.rounds} × ${u.work} s rudern, ${u.rest} s Pause${t}`; return u;
   });
 }
 buildPlan();
 function savePlan() { store('plan-cfg', planCfg); planIndex = null; buildPlan(); renderPlan(); }
 let planDone = load('plan', {}); // Nummer der Einheit → Trainings-ID oder 'skip'
-// Reihenfolge der Einheiten. Zusatzeinheiten, an denen man schon vorbei ist, kommen nicht nachträglich dazu.
-function planOrder() {
-  const all = Array.from({ length: 8 }, (_, w) => [w * 3, w * 3 + 1, 24 + w * 3, w * 3 + 2, 25 + w * 3, 26 + w * 3]).flat(), last = all.findLastIndex(i => i in planDone);
-  return all.filter((i, at) => i in planDone || i < 24 || (i - 24) % 3 < planCfg.days - 3 && at > last);
-}
-const planNext = () => planOrder().find(i => !(i in planDone)) ?? -1;
+const planAll = Array.from({ length: 8 }, (_, w) => [w * 3, w * 3 + 1, 24 + w * 3, w * 3 + 2, 25 + w * 3, 26 + w * 3]).flat();
+// Zusatzeinheiten in planCfg.gone gehören zu Wochen, die schon fertig waren: Sie kommen nicht nachträglich dazu.
+const planOrder = () => planAll.filter(i => i in planDone || i < 24 || (i - 24) % 3 < planCfg.days - 3 && !planCfg.gone?.includes(i));
+function oldGone() { if (!planCfg.gone) { const last = planAll.findLastIndex(i => i in planDone); planCfg.gone = planAll.filter((i, at) => i >= 24 && at <= last && !(i in planDone)); store('plan-cfg', planCfg); } } // Stand von früher übernehmen
+oldGone();
+let planPick = load('plan-pick', null); // selbst gewählte Einheit der laufenden Woche, sonst der Reihe nach
+function planOpen() { const l = planOrder().filter(i => !(i in planDone)); return l.filter(i => PLAN[i].week === PLAN[l[0]].week); }
+const planNext = () => { const l = planOpen(); return l.includes(planPick) ? planPick : l[0] ?? -1; };
+function pickUnit(i) { planPick = i; planIndex = null; store('plan-pick', i); renderHome(); renderPlan(); $('weeks').querySelector('.next .link')?.focus(); toast('Als Nächstes: ' + PLAN[i].text); }
 const planWeek = w => planOrder().filter(i => PLAN[i].week === w);
 const planSpot = i => { const l = planWeek(PLAN[i].week); return 'Woche ' + PLAN[i].week + ', Einheit ' + (l.indexOf(i) + 1) + ' von ' + l.length; };
 if (!load('plan-cfg', null)?.days) { if (settings.weekGoal === 3) { settings.weekGoal = planCfg.days; store('settings', settings); } store('plan-cfg', planCfg); }
@@ -1527,7 +1531,8 @@ function unitFits(r, i) {
   const u = PLAN[i]; if (!u || r.regatta) return false;
   return u.mode === 'time' ? r.time >= u.goalMin * 57 && r.mode !== 'interval' : r.mode === 'interval' && !r.kind && r.label === u.rounds + ' × ' + u.work + '/' + u.rest + ' s' && r.time >= u.rounds * u.work * .9;
 }
-const unitFor = r => { const i = planNext(); return i >= 0 && unitFits(r, i) ? i : null; };
+// zuerst die gewählte Einheit, sonst die längste offene der Woche, die passt
+const unitFor = r => { const i = planNext(); return i >= 0 && unitFits(r, i) ? i : planOpen().filter(j => unitFits(r, j)).sort((a, b) => (PLAN[b].goalMin || 0) - (PLAN[a].goalMin || 0))[0] ?? null; };
 function tickUnit(i) { // Einheit nachträglich abhaken, einem Training zuordnen oder wieder öffnen
   const used = new Set(Object.entries(planDone).filter(([k]) => +k !== i).map(([, v]) => v)), set = (v, text) => { if (v === null) delete planDone[i]; else planDone[i] = v; store('plan', planDone); planIndex = null; $('tickBox').close(); refresh(); toast(text); };
   const list = workouts.filter(w => !used.has(w.id) && w.id !== planDone[i] && w.time >= 60).slice(0, 8);
@@ -1548,7 +1553,7 @@ function loadUnit() {
 }
 let weekPick = 1, weekFor = null; // gezeigte Woche; springt mit, sobald die nächste Einheit wechselt
 function renderPlan() {
-  const i = planNext(), order = planOrder(), n = order.filter(j => j in planDone).length, u = PLAN[i];
+  const i = planNext(), open = planOpen(), order = planOrder(), n = order.filter(j => j in planDone).length, u = PLAN[i];
   $('planHard').value = planCfg.hard; $('planDays').value = planCfg.days; $('planHead').textContent = '8 Wochen, ' + planCfg.days + '-mal pro Woche'; $('planOwn').hidden = !Object.keys(planCfg.own).length;
   const today = new Date().toDateString(), rested = !workouts.some(w => Object.values(planDone).includes(w.id) && new Date(w.date).toDateString() === today);
   $('planHint').hidden = !u;
@@ -1567,12 +1572,12 @@ function renderPlan() {
     const d = planDone[j], p = PLAN[j], mark = el('span', { className: 'tile' }, icon(d && d !== 'skip' ? 'check' : p.mode === 'interval' ? 'beat' : 'row'));
     return el('div', { className: 'unit' + (d ? ' done' : '') + (j === i ? ' next' : '') }, el('div', { className: 'u1' }, mark, 'Einheit ' + (at + 1), j === i ? el('span', { className: 'tag', textContent: 'als Nächstes' }) : ''),
       el('b', { textContent: d && d !== 'skip' && workouts.find(x => x.id === d)?.label || p.text }), p.own && !d ? el('small', { textContent: 'selbst geändert' }) : '',
-      el('div', { className: 'u2' }, ...(d ? [el('button', { className: 'link', textContent: d === 'skip' ? 'übersprungen' : '✓ geschafft', title: 'Zuordnung ändern', onclick: () => tickUnit(j) })] : [j === i ? el('button', { className: 'link', textContent: 'Abhaken', onclick: () => tickUnit(j) }) : '', el('button', { className: 'link', textContent: 'Ändern', ariaLabel: 'Ändern: ' + p.text, onclick: () => editUnit(j) })])));
+      el('div', { className: 'u2' }, ...(d ? [el('button', { className: 'link', textContent: d === 'skip' ? 'übersprungen' : '✓ geschafft', title: 'Zuordnung ändern', onclick: () => tickUnit(j) })] : [j === i ? el('button', { className: 'link', textContent: 'Übernehmen', onclick: () => $('planGo').click() }) : open.includes(j) ? el('button', { className: 'link', textContent: 'Auswählen', ariaLabel: 'Auswählen: ' + p.text, onclick: () => pickUnit(j) }) : '', open.includes(j) ? el('button', { className: 'link', textContent: 'Abhaken', onclick: () => tickUnit(j) }) : '', el('button', { className: 'link', textContent: 'Ändern', ariaLabel: 'Ändern: ' + p.text, onclick: () => editUnit(j) })])));
   }))));
   if (!$('train').hidden) drawPhases();
 }
 $('planHard').onchange = e => { planCfg.hard = +e.target.value; savePlan(); toast('Plan gestellt auf: ' + HARD[planCfg.hard][0]); };
-$('planDays').onchange = e => { planCfg.days = settings.weekGoal = +e.target.value; store('settings', settings); savePlan(); fillSettings(); toast('Plan und Wochenziel: ' + planCfg.days + ' Trainings pro Woche'); };
+$('planDays').onchange = e => { for (let w = 1; w < 9; w++) if (planWeek(w).every(i => i in planDone)) planCfg.gone.push(...planAll.filter(i => i >= 24 && PLAN[i].week === w && !(i in planDone) && !planCfg.gone.includes(i))); planCfg.days = settings.weekGoal = +e.target.value; store('settings', settings); savePlan(); fillSettings(); toast('Plan und Wochenziel: ' + planCfg.days + ' Trainings pro Woche'); };
 $('autoPlan').onchange = e => { settings.autoPlan = e.target.value; fit = null; store('plan-fit', null); store('settings', settings); planIndex = null; buildPlan(); renderPlan(); toast(e.target.value === 'on' ? 'Der Plan richtet sich nach deinen Trainings.' : 'Der Plan bleibt fest.'); };
 $('planOwn').onclick = () => { if (confirm('Alle selbst geänderten Einheiten zurücksetzen?')) { planCfg.own = {}; savePlan(); } };
 let editing = 0;
@@ -1588,7 +1593,7 @@ $('unitForm').onsubmit = e => { e.preventDefault(); const u = unitOk({ mode: $('
 $('unitEdit').onclick = () => { const i = planNext(); if (i >= 0) editUnit(i); };
 $('planLoad').onclick = $('planGo').onclick = () => state === 'idle' ? loadUnit() : toast('Erst das laufende Training beenden.');
 $('planSkip').onclick = () => { planDone[planNext()] = 'skip'; planIndex = null; store('plan', planDone); renderPlan(); };
-$('planReset').onclick = () => { if (confirm('Den Plan von vorne beginnen? Deine Trainings bleiben erhalten.')) { planDone = {}; planIndex = null; store('plan', planDone); fit = null; store('plan-fit', null); buildPlan(); renderPlan(); } };
+$('planReset').onclick = () => { if (confirm('Den Plan von vorne beginnen? Deine Trainings bleiben erhalten.')) { planDone = {}; planIndex = null; planCfg.gone = []; store('plan-cfg', planCfg); store('plan', planDone); fit = null; store('plan-fit', null); buildPlan(); renderPlan(); } };
 
 /* ---------- Reise: Neckar ab Plochingen, dann Rhein bis zur Nordsee ---------- */
 // Kilometer aus den Flusskilometern (Neckar 202 → 0, Rhein ab 428), gerundet. Fünfter Wert, Beschriftung: 1 links, 2 darüber, 3 darunter, sonst rechts.
@@ -1973,7 +1978,7 @@ $('file').onchange = async e => {
   try {
     const data = JSON.parse(await f.text()), list = (Array.isArray(data) ? data : data.workouts).map(cleanWorkout), n = workouts.length;
     for (const [k, v] of Object.entries(data.plan ?? {})) if (PLAN[k] && !(k in planDone) && (v === 'skip' || v === 'done' || Number.isFinite(v))) planDone[k] = v;
-    if (data.planCfg && !Object.keys(planCfg.own).length && planCfg.hard === 2) { planCfg = cleanPlan(data.planCfg); store('plan-cfg', planCfg); buildPlan(); }
+    if (data.planCfg && !Object.keys(planCfg.own).length && planCfg.hard === 2) { planCfg = cleanPlan(data.planCfg); oldGone(); store('plan-cfg', planCfg); buildPlan(); }
     planIndex = null;
     store('plan', planDone);
     { const ids = new Set(races.map(r => r.id)), more = (data.races ?? []).map(cleanRace).filter(r => r && !ids.has(r.id)); if (more.length) { races = [...races, ...more].sort((a, b) => b.id - a.id); store('races', races); } if (leagueOk(data.league) && !league.top && !league.round) { league = { lv: data.league.lv, round: data.league.round, pts: data.league.pts, str: data.league.str, top: clamp(+data.league.top || 0, data.league.lv, LEAGUES.length - 1) }; store('league', league); } }
